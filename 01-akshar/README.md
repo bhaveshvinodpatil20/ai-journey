@@ -2,7 +2,7 @@
 
 Reads one handwritten Devanagari consonant or digit and shows the three most likely answers.
 
-**Status:** trained, tested and ready to publish · **Demo:** not published yet · **Model:** not published yet
+**Status:** published, `v0.1.0` · **Demo:** [try it](https://huggingface.co/spaces/ai-journey-india/akshar) · **Models:** [CNN](https://huggingface.co/ai-journey-india/akshar-cnn), [MLP](https://huggingface.co/ai-journey-india/akshar-mlp-numpy)
 
 **Baseline and demo app:** Raj · **Challenger, evaluation and README:** Bhavesh
 
@@ -76,12 +76,14 @@ From this folder, with the virtual environment active:
 pip install -e .. -r requirements.txt
 python -m src.data                 # download the dataset (80 MB), only needed for the notebooks
 pytest                             # fast tests, no weights needed
-$env:MODEL_REPO = "outputs/akshar-cnn"   # a local folder, or a repo on the Hub
-python app/app.py                  # demo at http://localhost:7860
+$env:MODEL_REPO = "ai-journey-india/akshar-cnn"
+$env:MODEL_VERSION = "v0.1.0"
+python app/app.py                  # Gradio app at http://localhost:7860
 uvicorn api.main:app --reload      # API docs at http://localhost:8000/docs
 ```
 
-Docker, Spaces and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
+The public demo is the static page in [`web/`](web). It runs the same CNN inside the browser. Docker, the
+Space and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Results
 
@@ -166,10 +168,15 @@ The criteria are the ones we committed before training. None was changed.
 | Golden set | at least 0.94 | 1.00 | yes |
 | Speed, p95 of `/predict` on a CPU | under 200 ms | 32 ms on our laptop | yes |
 | Size | at most 5 MB | 1.18 MB | yes |
-| Phone | the Space works on a 375 px screen | the app works on an emulated 375 px screen, running locally; the Space is not published yet | **not yet** |
+| Phone | the Space works on a 375 px screen | draw, read and clear work in the live Space on an emulated 375 px screen; not tried on a real phone | yes |
 | Usefulness | 4 of 5 people finish without help | not tested with anyone | **no** |
 
+- **Changed on the way:** the public demo is a static page, not a Gradio Space, because Hugging Face now
+  asks for a paid plan to host Gradio. The same CNN runs in the visitor's browser: on 2,300 test images it
+  gave the same answer as the Python code every time. We gain privacy and lose the feedback button, which
+  now exists only in the local Gradio app.
 - **Gaps:**
+  - We don't know how fast it is on a low-end Android phone. On our laptop the page takes 60 to 90 ms.
   - No teacher has tried it, and the customer brief is still our own guess.
   - It has never been measured on phone photos of children's sheets. The test images are clean scans,
     and the same writers may be in both training and test. Expect a lower score in a classroom.
@@ -179,7 +186,8 @@ The criteria are the ones we committed before training. None was changed.
   - The golden labels still need a check by both of us.
 - **Found while testing the demo:** the sketchpad opened without a brush, so the first stroke did
   nothing, and again after Clear. Gradio also kept every picture in a temporary folder. Both are fixed.
-- **Next steps:** publish the models and the Space; watch five people use it, a teacher among them;
+  The browser version cut 12 of 2,300 letters one pixel differently until we compared it with Python.
+- **Next steps:** try it on a cheap Android phone; watch five people use it, a teacher among them;
   collect about 200 phone photos, with consent, as a second test set; then add the vowels.
 
 ## Customer conversation
@@ -202,8 +210,8 @@ How we would explain this to a client who isn't technical, in about two minutes.
 > whole words. It can't tell you whether a letter is neat. And please don't use it to give marks: a child
 > should never lose a point because a computer misread a letter.
 >
-> We take privacy seriously. Photograph only the letter, never a face or a name. The picture is deleted
-> within about ten minutes. We keep only the guess and whether you said it was right.
+> We take privacy seriously. The work happens on your own phone. The picture is never sent to us, and we
+> keep nothing. Still, photograph only the letter, never a face or a name.
 >
 > What we need from you: twenty minutes to watch you try it, and, if the parents agree, some photos of
 > real practice sheets. That is what will make it better.

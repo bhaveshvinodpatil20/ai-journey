@@ -13,7 +13,7 @@ shared notebook decides which model ships. Then we swap roles.
 
 | Project | What it does | AI-For-Beginners lessons | Concepts | Baseline | Challenger | Demo | Model |
 |---|---|---|---|---|---|---|---|
-| [01 Akshar](01-akshar/README.md) | Reads a handwritten Devanagari character from a photo. | 03 Perceptron · 04 Own framework · 05 Frameworks · 07 ConvNets | backpropagation and SGD written by hand, CNNs, augmentation, overfitting | Raj | Bhavesh | TODO | TODO |
+| [01 Akshar](01-akshar/README.md) | Reads one handwritten Devanagari letter or digit. | 03 Perceptron · 04 Own framework · 05 Frameworks · 07 ConvNets | backpropagation and SGD written by hand, CNNs, augmentation, overfitting | Raj | Bhavesh | [Demo](https://huggingface.co/spaces/ai-journey-india/akshar) | [CNN](https://huggingface.co/ai-journey-india/akshar-cnn) · [MLP](https://huggingface.co/ai-journey-india/akshar-mlp-numpy) |
 | [02 Fasal Doctor](02-fasal-doctor/README.md) | Spots crop disease from a phone photo of a leaf. | 07 ConvNets · 08 Transfer learning | CNNs from scratch, fine-tuning, Grad-CAM, class imbalance, the gap between lab and field | Bhavesh | Raj | TODO | TODO |
 | [03 Kolam Kala](03-kolam-kala/README.md) | Draws new kolam patterns in the style of the traditional dot grids. | 09 Autoencoders and VAEs · 10 GANs | latent spaces, VAEs, adversarial training, judging generated images | Raj | Bhavesh | TODO | TODO |
 | [04 Sadak Suraksha](04-sadak-suraksha/README.md) | Finds potholes and other hazards in road photos. | 06 Intro to computer vision · 11 Object detection | bounding boxes, IoU, non-maximum suppression, mAP | Bhavesh | Raj | TODO | TODO |
@@ -23,7 +23,8 @@ shared notebook decides which model ships. Then we swap roles.
 | [08 Dabbawala DQN](08-dabbawala-dqn/README.md) | Learns a good lunchbox delivery round, inspired by Mumbai's dabbawalas. | 21 Genetic algorithms · 22 Deep reinforcement learning | search heuristics, genetic algorithms, Q-learning, replay buffers, target networks | Bhavesh | Raj | TODO | TODO |
 | [09 Kisan Mitra](09-kisan-mitra/README.md) | Ask a farming question aloud in Hindi and hear the answer in Hindi. | 24 AI ethics, plus the lessons behind projects 02, 05, 06 and 07 | combining models, serving, privacy, running a pilot with real users | Shared | Shared | TODO | TODO |
 
-All nine are at the planning stage: the folders hold templates and no trained models yet.
+01 is published. The other eight are at the planning stage: their folders hold templates and no trained
+models yet.
 
 ## What's in a project folder
 
