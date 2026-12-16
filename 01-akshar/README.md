@@ -128,8 +128,31 @@ showed up, and one last layer turns that into 46 scores.
 We also turn, move and zoom every training picture a little, so it can't learn them by heart. We never
 mirror them: a mirrored letter is not the same letter.
 
-- **Bhavesh explains the baseline:** TODO
-- **What surprised us:** TODO
+### Bhavesh explains backpropagation
+
+> **Draft.** Bhavesh still has to rewrite this without notes.
+
+The network makes a guess, and the loss says how bad the guess was. To get better, we need to know for
+each of the 548,398 weights: if I make you a tiny bit bigger, does the loss go up or down?
+
+Trying them one by one would take forever. Backpropagation gets all the answers in one walk from the end
+to the start. At the end the blame is simple: the probability we gave minus the one we should have given.
+A weight in the last layer gets blame in proportion to two things: how active its input was, and how
+wrong its output was. Then we send the blame back through the same weights to the hidden layer. A hidden
+unit that ReLU had switched off gets none, because it had no part in the guess. The first layer then
+uses the same rule.
+
+Each weight then takes a small step against its blame. Momentum keeps some of the last step's speed, so
+that one odd batch doesn't throw us off course.
+
+To be sure the formulas are right, we nudge a few weights by hand and compare. The largest gap was
+0.000006.
+
+### What we did not expect
+
+- The gradient check first reported a gap of 0.06 although the gradients were right. One nudge had pushed
+  a hidden unit across the corner of ReLU, where the slope is not defined. The check now skips those.
+- Some of the CNN's "mistakes" look like wrong labels in the dataset: three त्र images look like ब.
 
 ## Deployment report
 
