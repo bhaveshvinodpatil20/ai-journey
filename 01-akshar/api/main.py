@@ -3,9 +3,11 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request, UploadFile
+from PIL import Image
 
 from common import get_logger, timed
 from src.predictor import ModelNotReadyError, Predictor
+from src.preprocess import NoInkError
 from src.settings import Settings
 
 settings = Settings.from_env()
@@ -49,6 +51,9 @@ def version() -> dict:
         "model_repo": settings.model_repo,
         "model_version": settings.model_version,
         "model_file": settings.model_file,
+        # Read from the downloaded file itself, so this is what is really being served.
+        "model_commit": predictor.commit,
+        "architecture": predictor.arch,
     }
 
 
@@ -63,6 +68,11 @@ def predict(file: UploadFile) -> dict:
             prediction = predictor.predict(data)
     except ModelNotReadyError as exc:
         raise HTTPException(503, str(exc)) from exc
+    except NoInkError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (OSError, Image.DecompressionBombError) as exc:
+        raise HTTPException(415, "the file is not an image we can read") from exc
+    log.info("predict took %.1f ms with %s", t.ms, settings.model_version)
     return {
         "prediction": prediction,
         "model_version": settings.model_version,
