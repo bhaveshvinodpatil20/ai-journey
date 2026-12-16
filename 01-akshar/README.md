@@ -1,8 +1,8 @@
 # 01 · Akshar: handwritten Devanagari characters
 
-Reads a handwritten Devanagari character from a photo.
+Reads one handwritten Devanagari consonant or digit and shows the three most likely answers.
 
-**Status:** in progress · **Demo:** TODO · **Model:** TODO
+**Status:** trained, tested and ready to publish · **Demo:** not published yet · **Model:** not published yet
 
 **Baseline and demo app:** Raj · **Challenger, evaluation and README:** Bhavesh
 
@@ -44,7 +44,7 @@ pull request.
 Both models meet in one shared notebook, [03_evaluation.ipynb](notebooks/03_evaluation.ipynb): same test
 split, same metric, same machine.
 
-The baseline uses no PyTorch and no autograd, as in lessons 03 and 04. Check the gradients numerically before training.
+The baseline uses no PyTorch and no autograd, as in lessons 03 and 04. Its gradients are checked numerically before training.
 
 Lessons behind it: 03 Perceptron · 04 Own framework · 05 Frameworks · 07 ConvNets.
 
@@ -74,7 +74,9 @@ From this folder, with the virtual environment active:
 
 ```powershell
 pip install -e .. -r requirements.txt
+python -m src.data                 # download the dataset (80 MB), only needed for the notebooks
 pytest                             # fast tests, no weights needed
+$env:MODEL_REPO = "outputs/akshar-cnn"   # a local folder, or a repo on the Hub
 python app/app.py                  # demo at http://localhost:7860
 uvicorn api.main:app --reload      # API docs at http://localhost:8000/docs
 ```
@@ -83,14 +85,24 @@ Docker, Spaces and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Results
 
-| | Baseline | Challenger |
-|---|---|---|
-| Quality (macro-F1 over all character classes) | TODO | TODO |
-| Golden set score | TODO | TODO |
-| CPU latency, p95 | TODO | TODO |
-| Size | TODO | TODO |
+Both models on the same 13,800 test images, measured once in
+[03_evaluation.ipynb](notebooks/03_evaluation.ipynb) on a laptop CPU (8 cores, 16 threads).
 
-**Which one ships, and why:** TODO
+| | Baseline: MLP in NumPy | Challenger: CNN in PyTorch |
+|---|---|---|
+| Test accuracy | 95.20% | **99.48%** |
+| Macro-F1 over all 46 classes | 0.9520 | **0.9948** |
+| Mistakes on 13,800 images | 663 | **72** |
+| Worst class | ध, 89.3% | ब, 97.3% |
+| Most common mix-up | ध read as थ, 14 of 300 | ब read as व, 6 of 300 |
+| Golden set score | 0.94 | **1.00** |
+| Parameters | 548,398 | **292,814** |
+| Size | 2.19 MB | **1.18 MB** |
+| CPU latency, p95, with preprocessing | **24.0 ms** | 29.6 ms |
+
+**Which one ships, and why:** the CNN. It makes about nine times fewer mistakes with half the weights.
+It is 6 ms slower, which nobody will notice. The MLP has to learn each stroke again for every position;
+the CNN slides one small filter over the whole picture.
 
 ## Teach-back
 
@@ -103,17 +115,54 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ## Deployment report
 
+The criteria are the ones we committed before training. None was changed.
+
 | Criterion | Target | Result | Met? |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| Baseline quality | at least 90% | 95.20% | yes |
+| Challenger quality | at least 98% | 99.48% | yes |
+| Shipped quality, macro-F1 | at least 0.98 | 0.9948 | yes |
+| Golden set | at least 0.94 | 1.00 | yes |
+| Speed, p95 of `/predict` on a CPU | under 200 ms | 32 ms on our laptop | yes |
+| Size | at most 5 MB | 1.18 MB | yes |
+| Phone | the Space works on a 375 px screen | the app works on an emulated 375 px screen, running locally; the Space is not published yet | **not yet** |
+| Usefulness | 4 of 5 people finish without help | not tested with anyone | **no** |
 
-- **Gaps:** TODO
-- **Next steps:** TODO
+- **Gaps:**
+  - No teacher has tried it, and the customer brief is still our own guess.
+  - It has never been measured on phone photos of children's sheets. The test images are clean scans,
+    and the same writers may be in both training and test. Expect a lower score in a classroom.
+  - It does not know vowels or matras, but it answers anyway when it sees one.
+  - Below 95% confidence the demo asks the teacher to check by eye. On the test split that catches 59 of
+    the 72 mistakes; the other 13 look certain and are wrong.
+  - The golden labels still need a check by both of us.
+- **Found while testing the demo:** the sketchpad opened without a brush, so the first stroke did
+  nothing, and again after Clear. Gradio also kept every picture in a temporary folder. Both are fixed.
+- **Next steps:** publish the models and the Space; watch five people use it, a teacher among them;
+  collect about 200 phone photos, with consent, as a second test set; then add the vowels.
 
 ## Customer conversation
 
-How we would explain this to a client who isn't technical, in about two minutes (roughly 250 words).
-Cover what it does, how often it gets things wrong, what it must not be used for, and what we need
-from them. No jargon.
+How we would explain this to a client who isn't technical, in about two minutes.
 
-> TODO
+> You told us that checking handwriting takes hours every week. This tool helps with one small part of
+> that. You show it one letter, drawn on the screen or photographed up close, and it tells you which
+> letter it sees, with its second and third guess.
+>
+> How good is it? We tested it on almost fourteen thousand letters it had never seen. It read about 199
+> out of every 200 correctly. But those were clean scans. Your photos will have shadows, ruled lines and
+> faint pencil, so please expect more mistakes. We don't know yet how many more, and we would like to
+> find out together with you.
+>
+> Its mistakes are the ones you would expect: ब and व, or ध and घ. When it is unsure, it says "please
+> check this one by eye". Now and then it is wrong and sounds sure. So you always have the last word.
+>
+> There are things it can't do. It knows the consonants and the digits, but no vowels, no matras and no
+> whole words. It can't tell you whether a letter is neat. And please don't use it to give marks: a child
+> should never lose a point because a computer misread a letter.
+>
+> We take privacy seriously. Photograph only the letter, never a face or a name. The picture is deleted
+> within about ten minutes. We keep only the guess and whether you said it was right.
+>
+> What we need from you: twenty minutes to watch you try it, and, if the parents agree, some photos of
+> real practice sheets. That is what will make it better.
