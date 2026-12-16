@@ -2,34 +2,35 @@
 
 Reads a handwritten Devanagari character from a photo.
 
-**Status:** not started · **Demo:** TODO · **Model:** TODO
+**Status:** in progress · **Demo:** TODO · **Model:** TODO
 
 **Baseline and demo app:** Raj · **Challenger, evaluation and README:** Bhavesh
 
 ## Customer brief
 
-Write this first, before any modelling. The first two rows are a draft to argue with.
-
 | | |
 |---|---|
-| **User persona** | A primary-school teacher checking handwriting practice sheets (draft) |
-| **Problem** | Checking every child's letters by hand takes hours each week (draft) |
-| **What they do today** | TODO |
-| **Constraints** | Hindi first; a low-end Android phone with 2-3 GB of RAM; weak or patchy internet; TODO |
-| **Not in scope** | TODO |
+| **User persona** | A primary-school teacher (classes 1 to 3, about 40 children) who checks Devanagari handwriting practice sheets on their own phone |
+| **Problem** | Checking every child's letters by hand takes hours each week, so feedback reaches the child days later |
+| **What they do today** | Read each sheet with a red pen and circle the letters that can't be read. This is our assumption: we have not interviewed a teacher yet |
+| **Constraints** | Hindi first; a low-end Android phone with 2-3 GB of RAM; weak or patchy internet; no children's names or photos may be stored |
+| **Not in scope** | Vowels and matras (the dataset has none), whole words or sentences, giving marks, judging how neat a letter is |
 
 ## Success criteria
 
-Agree on these numbers **before** building and commit them before the first training run. If a target
-changes later, say why in the pull request.
+Agreed and committed **before** the first training run. If a target changes later, we say why in the
+pull request.
 
 | Criterion | How we measure it | Target |
 |---|---|---|
-| Quality | macro-F1 over all character classes | TODO |
-| Golden set | mean score in `tests/golden` | TODO (the template starts at 0.80) |
-| Speed | p95 latency of `/predict` on a CPU | TODO ms |
-| Size | model file on disk | TODO MB |
-| Usefulness | people who finish the task without help | TODO of 5 |
+| Baseline quality | accuracy of the NumPy MLP on the test split | at least 90% |
+| Challenger quality | accuracy of the CNN on the test split | at least 98% |
+| Shipped quality | macro-F1 over all 46 classes, test split | at least 0.98 |
+| Golden set | mean score in `tests/golden` (50 images) | at least 0.94 |
+| Speed | p95 latency of `/predict` on a CPU, one image | under 200 ms |
+| Size | model file on disk | at most 5 MB |
+| Phone | draw a letter in the Space on a phone-sized screen (375 px) and read the top 3 | works |
+| Usefulness | people who finish the task without help | 4 of 5 |
 
 ## Baseline vs Challenger
 
@@ -38,9 +39,9 @@ changes later, say why in the pull request.
 | **Owner** | Raj | Bhavesh |
 | **Idea** | an MLP written from scratch in NumPy: our own forward pass, backpropagation and SGD | a small CNN in PyTorch, with augmentation |
 | **Also does** | demo app | evaluation and this README |
-| **Notebook** | [baseline.ipynb](notebooks/baseline.ipynb) | [challenger.ipynb](notebooks/challenger.ipynb) |
+| **Notebook** | [01_mlp_from_scratch.ipynb](notebooks/01_mlp_from_scratch.ipynb) | [02_cnn_pytorch.ipynb](notebooks/02_cnn_pytorch.ipynb) |
 
-Both models meet in one shared notebook, [evaluation.ipynb](notebooks/evaluation.ipynb): same test
+Both models meet in one shared notebook, [03_evaluation.ipynb](notebooks/03_evaluation.ipynb): same test
 split, same metric, same machine.
 
 The baseline uses no PyTorch and no autograd, as in lessons 03 and 04. Check the gradients numerically before training.
