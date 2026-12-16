@@ -85,7 +85,7 @@ Docker, Spaces and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Results
 
-Both models on the same 13,800 test images, measured once in
+Both models on the same 13,800 test images, measured in
 [03_evaluation.ipynb](notebooks/03_evaluation.ipynb) on a laptop CPU (8 cores, 16 threads).
 
 | | Baseline: MLP in NumPy | Challenger: CNN in PyTorch |
