@@ -90,7 +90,7 @@ Its most common mistakes are look-alikes: ब read as व, ध as घ, द as �
   word. The demo says so when the model is less than 95% sure, but 13 of its 72 test mistakes were made
   with more confidence than that.
 - Children's handwriting is personal. Crop to the letter, leave out names and faces, and don't keep the
-  pictures. The demo app deletes them within about 10 minutes.
+  pictures. The public demo works inside the browser and never receives them.
 
 ## How to use it
 
