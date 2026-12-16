@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshar</title>
+<meta name="description" content="Reads one handwritten Devanagari consonant or digit, on your own device.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f6f4ee; --card: #ffffff; --ink: #1d2330; --soft: #5b6272; --line: #d9d5c9;
+    --main: #1f5f4a; --on-main: #ffffff; --bar: #2f8467; --warn-ink: #7a3d00; --warn: #fdebd3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #14181f; --card: #1e242e; --ink: #eef0f4; --soft: #a7afbe; --line: #364050;
+      --main: #7fd0b2; --on-main: #10251d; --bar: #7fd0b2; --warn-ink: #ffd9a3; --warn: #46310f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.5 system-ui, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  }
+  main { max-width: 26rem; margin: 0 auto; padding: 1rem; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  p { margin: .5rem 0; }
+  .soft { color: var(--soft); font-size: .9rem; }
+  #pad {
+    display: block; width: min(100%, 18rem); aspect-ratio: 1; margin: .75rem auto; background: #fff;
+    border: 1px solid var(--line); border-radius: .75rem; touch-action: none; cursor: crosshair;
+  }
+  .row { display: flex; gap: .5rem; }
+  .row > * { flex: 1; }
+  button, .button {
+    min-height: 3rem; padding: .5rem; border: 1px solid var(--line); border-radius: .75rem;
+    background: var(--card); color: var(--ink); font: inherit; font-weight: 600; line-height: 1.2;
+    display: grid; place-content: center; text-align: center; cursor: pointer;
+  }
+  button.main { background: var(--main); border-color: var(--main); color: var(--on-main); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible + .button, #pad:focus-visible, a:focus-visible {
+    outline: 3px solid var(--bar); outline-offset: 2px;
+  }
+  input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  label { display: grid; }
+  #answer { margin: .75rem 0; padding: .75rem 1rem; background: var(--card); border-radius: .75rem; }
+  #answer:empty { display: none; }
+  #answer ol { list-style: none; margin: 0; padding: 0; }
+  #answer li { display: grid; grid-template-columns: 3.25rem 3rem 1fr 3.25rem; align-items: center; gap: .5rem; }
+  #answer .letter { font-size: 1.4rem; line-height: 1.6; }
+  #answer li:first-child .letter { font-size: 2.4rem; }
+  #answer .track { height: .5rem; border-radius: .25rem; background: var(--line); overflow: hidden; }
+  #answer .track i { display: block; height: 100%; background: var(--bar); }
+  #answer .percent { text-align: right; font-variant-numeric: tabular-nums; }
+  .warn { margin: .5rem 0; padding: .5rem .75rem; border-radius: .5rem; background: var(--warn); color: var(--warn-ink); }
+  #examples button { padding: .25rem; background: #fff; min-height: 0; }
+  #examples img { display: block; width: 100%; max-width: 4rem; height: auto; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span lang="hi">अ</span> Akshar</h1>
+  <p>Write <strong>one</strong> consonant (<span lang="hi">क</span> to <span lang="hi">ज्ञ</span>) or digit
+    (<span lang="hi">०</span> to <span lang="hi">९</span>) in the box.<br>
+    <span lang="hi">बॉक्स में एक व्यंजन या अंक लिखें।</span></p>
+
+  <canvas id="pad" width="320" height="320" aria-label="Drawing box"></canvas>
+
+  <div class="row">
+    <button id="clear" type="button"><span lang="hi">मिटाएँ</span> Clear</button>
+    <label><input id="photo" type="file" accept="image/*"><span class="button"><span lang="hi">फ़ोटो</span> Photo</span></label>
+    <button id="read" type="button" class="main" disabled><span lang="hi">पढ़ें</span> Read it</button>
+  </div>
+
+  <div id="answer" aria-live="polite"></div>
+  <p id="status" class="soft" role="status">Loading the model (1.2 MB)…</p>
+
+  <p class="soft">Or try one of these:</p>
+  <div id="examples" class="row">
+    <button type="button"><img src="examples/1-ka.png" alt="Example 1" width="64" height="64"></button>
+    <button type="button"><img src="examples/2-bha.png" alt="Example 2" width="64" height="64"></button>
+    <button type="button"><img src="examples/3-sha.png" alt="Example 3" width="64" height="64"></button>
+    <button type="button"><img src="examples/4-seven.png" alt="Example 4" width="64" height="64"></button>
+  </div>
+
+  <p class="soft">Photos: one letter, close up, dark ink on plain paper. Your drawing or photo stays on this
+    device and is never uploaded.</p>
+  <p class="soft">It does not know vowels, matras or whole words, and it can be wrong and still look sure. Use it
+    to help with checking, not to give marks.</p>
+  <p class="soft"><a href="https://huggingface.co/ai-journey-india/akshar-cnn" target="_blank" rel="noopener">About the model</a> ·
+    <a href="https://huggingface.co/spaces/ai-journey-india/akshar/discussions" target="_blank" rel="noopener">Tell us about a wrong answer</a></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

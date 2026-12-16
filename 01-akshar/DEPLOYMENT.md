@@ -2,7 +2,8 @@
 
 ## Settings
 
-The API and the demo app read the same environment variables.
+The API and the local Gradio app read the same environment variables. The public demo has one setting,
+`VERSION` at the top of `web/app.js`.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -56,27 +57,33 @@ docker build -f 01-akshar/api/Dockerfile -t akshar-api:v0.1.0 .
 docker run --rm -p 8000:8000 -e MODEL_REPO=ai-journey-india/akshar-cnn -e MODEL_VERSION=v0.1.0 akshar-api:v0.1.0
 ```
 
-## Run the demo as a Hugging Face Space
+## Publish the demo as a Hugging Face Space
 
-From this folder. The Space needs its own layout, so collect the files first:
+The public demo, [ai-journey-india/akshar](https://huggingface.co/spaces/ai-journey-india/akshar), is a
+static page in `web/`. It downloads the CNN from the Hub, at the tag in `web/app.js`, and runs it in the
+browser with our own JavaScript. `tests/test_web.py` checks that it gives the same answers as the Python
+code.
 
 ```powershell
 Remove-Item build/space -Recurse -Force -ErrorAction SilentlyContinue
 New-Item build/space -ItemType Directory -Force | Out-Null
-Copy-Item app/README.md, app/requirements.txt build/space
-Copy-Item app, src build/space -Recurse
-Copy-Item ../src/common build/space/common -Recurse
-# A free Space has no GPU: take the small CPU build of PyTorch.
-$cpu = "--extra-index-url https://download.pytorch.org/whl/cpu"
-Set-Content build/space/requirements.txt (@($cpu) + (Get-Content app/requirements.txt))
+Copy-Item web/* build/space
+Copy-Item app/examples build/space -Recurse
 
-hf repos create ai-journey-india/akshar --repo-type space --space-sdk gradio --exist-ok
-hf spaces variables add ai-journey-india/akshar -e MODEL_REPO=ai-journey-india/akshar-cnn -e MODEL_VERSION=v0.1.0
-hf upload ai-journey-india/akshar build/space . --repo-type space --exclude "**/__pycache__/**"
+hf repos create ai-journey-india/akshar --repo-type space --space-sdk static --exist-ok
+hf upload ai-journey-india/akshar build/space . --repo-type space
 ```
 
-`MODEL_REPO` and `MODEL_VERSION` are also under the Space's **Settings > Variables**. A free Space loses
-its local files on restart, so download `feedback.jsonl` before you restart it.
+To try it first, run `python -m http.server 8090` in `build/space` and open http://localhost:8090. Stop
+the server before you build again: on Windows it keeps the folder locked.
+
+**Why not Gradio?** Hugging Face now asks for a paid plan to host a Gradio Space (Team for an
+organisation, PRO for a personal account; checked on 2026-12-17). Static Spaces are free. The Gradio app
+in `app/` still runs locally, and its README has the settings for a Space if we ever pay for one.
+
+What we gain: drawings never leave the phone, nothing has to wake up, and there is no server to look
+after. What we lose: the feedback button, because there is nowhere to store the answers. People can
+write in the Space's Community tab instead.
 
 ## Budget
 
@@ -86,12 +93,14 @@ was a 1000 x 1000 picture, sent 200 times over HTTP, one at a time.
 | | Budget | Measured |
 |---|---|---|
 | p95 latency of `/predict` | 200 ms | 32 ms in the API, 36 ms seen by the caller |
+| One letter in the public demo, in the browser | none set | 60 to 90 ms on our laptop; not measured on a phone |
+| First visit to the public demo | none set | about 1.3 MB to download |
 | Cold start (start to `model_loaded: true`) | none set | 5 s, weights already downloaded |
 | Model file | 5 MB | 1.18 MB |
 | Docker image | none set | not built yet |
-| Memory in use | none set | about 250 MB for the API, 690 MB for the demo |
+| Memory in use | none set | about 250 MB for the API, 690 MB for the Gradio app |
 
-A free Space has 2 slower cores, so measure it there too. The very first request takes about 0.1 s.
+A small server has slower cores, so measure there too. The very first request takes about 0.1 s.
 
 ## Check after every deploy
 
@@ -103,10 +112,11 @@ A free Space has 2 slower cores, so measure it there too. The very first request
 
 ## Roll back
 
-1. Set `MODEL_VERSION` back to the last good tag, then restart the API or the Space.
+1. API: set `MODEL_VERSION` back to the last good tag and restart it. Demo: set `VERSION` in `web/app.js`
+   back and upload the page again.
 2. If the code is at fault, run the previous Docker image tag, or revert the commit and upload the
    Space again.
 3. Check `/version` and one real example.
 4. Open a `bug` issue: what broke, how we noticed, and which golden row would have caught it.
 
-Last good version: none yet. `v0.1.0` is the first release.
+Last good version: `v0.1.0`, the first release (2026-12-17).

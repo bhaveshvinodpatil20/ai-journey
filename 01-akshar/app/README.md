@@ -14,6 +14,9 @@ models:
 
 Draw or photograph one handwritten Devanagari consonant or digit and see the three most likely readings.
 
+This Gradio app runs on your own computer. The public demo is the static page in `web/`, because a
+Gradio Space needs a paid plan. The settings above are for the day we have one.
+
 Built by Raj and Bhavesh Patil as part of
 [ai-journey](https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/01-akshar).
 
