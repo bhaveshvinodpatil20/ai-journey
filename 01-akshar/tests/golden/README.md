@@ -3,7 +3,11 @@
 A small set of examples with answers we are sure of. It catches a model that got worse; it does not
 replace the test split.
 
-**Status:** empty. Add real image files with a clear licence, so the quality test has something to check.
+**Status:** 50 images from the test split of the UCI Devanagari set (CC BY 4.0), so no model has trained
+on them. One per class, drawn at random (seed 42), plus a second ङ, ध, प and म: the letters that the
+baseline mixed up most on the validation split. They were drawn before either model had seen them.
+
+To do: both of us still have to go through the labels by eye.
 
 ## Format
 
@@ -26,7 +30,7 @@ golden example in the training data. Both of us check every label.
 `MODEL_REPO` is not set. From the project folder:
 
 ```powershell
-$env:MODEL_REPO = "ai-journey-india/akshar"
+$env:MODEL_REPO = "ai-journey-india/akshar-cnn"
 $env:MODEL_VERSION = "v0.1.0"
 pytest tests/golden -rs
 ```

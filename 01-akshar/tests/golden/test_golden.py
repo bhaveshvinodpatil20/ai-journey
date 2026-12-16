@@ -9,7 +9,7 @@ from src.predictor import Predictor
 from src.settings import Settings
 
 HERE = Path(__file__).parent
-MIN_SCORE = 0.80  # TODO: use the number from "Success criteria" in the project README
+MIN_SCORE = 0.94  # "Golden set" in the success criteria of the project README
 ROWS = [
     json.loads(line)
     for line in (HERE / "golden.jsonl").read_text(encoding="utf-8").splitlines()
