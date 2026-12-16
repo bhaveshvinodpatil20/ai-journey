@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_SYSTEM_PYTHON: "1"
+  UV_TORCH_BACKEND: cpu
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uvx ruff@0.17.7 check .
+      - run: uvx ruff@0.17.7 format --check .
+
+  common:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv pip install -e . pytest
+      - run: pytest
+
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      projects: ${{ steps.find.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - id: find
+        name: Find changed projects
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          all=$(ls -d [0-9][0-9]-*/ | tr -d / | grep -v '^00-')
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            files=$(git diff --name-only "$BASE...HEAD")
+          else
+            files=pyproject.toml  # first push: there is nothing to compare with
+          fi
+          # A change to shared code or to CI itself tests every project.
+          if grep -qE '^(src/|pyproject\.toml|conftest\.py|\.github/workflows/)' <<< "$files"; then
+            changed=$all
+          else
+            changed=$(grep -xF -f <(cut -d/ -f1 <<< "$files" | sort -u) <<< "$all" || true)
+          fi
+          echo "projects=$(jq -cRn '[inputs | select(. != "")]' <<< "$changed")" | tee -a "$GITHUB_OUTPUT"
+
+  project:
+    needs: changes
+    if: needs.changes.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.changes.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "**/requirements.txt"
+      - run: uv pip install -e . -r "${{ matrix.project }}/requirements.txt"
+      - run: pytest "${{ matrix.project }}" -rs
+
+  apps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "**/requirements.txt"
+      - run: uv pip install -e . $(printf -- '-r %s ' */app/requirements.txt)
+      - name: Import every app
+        run: |
+          for app in */app/app.py; do
+            echo "$app"
+            python -c "import runpy, sys; runpy.run_path(sys.argv[1], run_name='smoke')" "$app"
+          done
+
+  # One stable check name for the branch protection rule.
+  ci-ok:
+    if: always()
+    needs: [lint, common, changes, project, apps]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: test "$FAILED" = "false"

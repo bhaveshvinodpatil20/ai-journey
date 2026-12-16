@@ -1,0 +1,71 @@
+"""Inference API for Dabbawala DQN. Run from the project folder: uvicorn api.main:app"""
+
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException, Request
+from pydantic import BaseModel, Field
+
+from common import get_logger, timed
+from src.predictor import ModelNotReadyError, Predictor
+from src.settings import Settings
+
+settings = Settings.from_env()
+log = get_logger("dabbawala-dqn.api", settings.log_level)
+predictor = Predictor(settings)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # A missing model is fine during development. Any other error stops the start-up,
+    # so a bad release fails at once instead of serving errors.
+    try:
+        predictor.load()
+        log.info("loaded %s at %s", settings.model_repo, settings.model_version)
+    except ModelNotReadyError as exc:
+        log.warning("running without a model: %s", exc)
+    yield
+
+
+app = FastAPI(title="Dabbawala DQN", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def log_latency(request: Request, call_next):
+    # Log the route and the time only, never the body: it may hold personal data.
+    with timed("request") as t:
+        response = await call_next(request)
+    path = request.url.path
+    log.info("%s %s -> %s in %.1f ms", request.method, path, response.status_code, t.ms)
+    return response
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok", "model_loaded": predictor.ready}
+
+
+@app.get("/version")
+def version() -> dict:
+    return {
+        "model_repo": settings.model_repo,
+        "model_version": settings.model_version,
+        "model_file": settings.model_file,
+    }
+
+
+class PredictRequest(BaseModel):
+    input: str = Field(min_length=1, max_length=2000)
+
+
+@app.post("/predict")
+def predict(request: PredictRequest) -> dict:
+    try:
+        with timed("predict") as t:
+            prediction = predictor.predict(request.input)
+    except ModelNotReadyError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    return {
+        "prediction": prediction,
+        "model_version": settings.model_version,
+        "latency_ms": round(t.ms, 1),
+    }

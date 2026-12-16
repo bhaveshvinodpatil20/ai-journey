@@ -1,0 +1,4 @@
+# What the Space installs. Keep gradio equal to sdk_version in app/README.md.
+gradio==6.33.1
+huggingface_hub>=1.0
+safetensors>=0.5

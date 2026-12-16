@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-journey-common"
+version = "0.1.0"
+description = "Helpers shared by every ai-journey project: private logging, feedback, timing"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/common"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["api", "common", "src"]
+
+[tool.pytest.ini_options]
+# Plain `pytest` runs the shared tests. Run a project with `pytest 01-akshar`:
+# one project per run, because every project has its own `src` and `api`.
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+markers = [
+    "heavy: downloads a large model or dataset, or needs a GPU (always skipped in CI)",
+]

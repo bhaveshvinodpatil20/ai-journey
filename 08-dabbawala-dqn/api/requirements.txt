@@ -1,0 +1,5 @@
+# Serving only. The Dockerfile installs CPU-only PyTorch first.
+fastapi>=0.115
+huggingface_hub>=1.0
+safetensors>=0.5
+uvicorn>=0.34

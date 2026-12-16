@@ -1,0 +1,34 @@
+# Model weights never go in git: push them to the Hugging Face Hub instead
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.onnx
+
+# Raw data and local outputs
+**/data/raw/
+runs/
+outputs/
+build/
+dist/
+feedback.jsonl
+
+# Secrets
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
