@@ -14,15 +14,19 @@ Both of us work on every project.
 
 | Project | Baseline + demo app | Challenger + evaluation + README |
 |---|---|---|
-| 01 Akshar | Raj | Bhavesh |
-| 02 Fasal Doctor | Bhavesh | Raj |
-| 03 Kolam Kala | Raj | Bhavesh |
-| 04 Sadak Suraksha | Bhavesh | Raj |
-| 05 Bhasha Bodh | Raj | Bhavesh |
-| 06 Samvidhan Saathi | Bhavesh | Raj |
-| 07 Awaaz | Raj | Bhavesh |
-| 08 Dabbawala DQN | Bhavesh | Raj |
+| 01 Akshar | **Raj:** MLP from scratch in NumPy | **Bhavesh:** CNN in PyTorch, with augmentation |
+| 02 Fasal Doctor | **Bhavesh:** small CNN trained from scratch | **Raj:** fine-tuned EfficientNet-B0 with Grad-CAM |
+| 03 Kolam Kala | **Raj:** convolutional VAE | **Bhavesh:** DCGAN |
+| 04 Sadak Suraksha | **Bhavesh:** SSDLite with MobileNetV3 | **Raj:** RT-DETRv2 with R18 |
+| 05 Bhasha Bodh | **Raj:** TF-IDF + logistic regression → word embeddings → small GRU | **Bhavesh:** fine-tuned MuRIL |
+| 06 Samvidhan Saathi | **Bhavesh:** BM25 that quotes the Article | **Raj:** e5 embeddings + small instruct model with citations |
+| 07 Awaaz | **Raj:** Whisper tiny | **Bhavesh:** Whisper small with LoRA, on Colab |
+| 08 Dabbawala DQN | **Bhavesh:** nearest-stop rule → genetic algorithm → tabular Q-learning | **Raj:** Double DQN |
 | 09 Kisan Mitra (capstone) | shared by component | shared by component |
+
+A baseline with several steps counts as one track: every step goes in the evaluation, and the best one
+meets the challenger. **Stretch goals** start only when the rest of the project is finished. The capstone
+split is in [its README](09-kisan-mitra/README.md).
 
 ### Teach-back
 
@@ -89,6 +93,8 @@ organisation on the Hugging Face Hub and tag the version, for example `v0.1.0`. 
 - A licence tag on a copy can be wrong, so check the original source too.
 - Write the dataset, link and licence in the project README before training on it.
 - Never commit data whose licence forbids sharing it.
+- Check the licence of code and pre-trained weights too, not only data.
+  [ADR 0001](docs/adr/0001-detectors-with-permissive-licences.md) shows how we decide.
 - Share-alike and non-commercial terms can also apply to the trained model. Note them in the model card.
 - Photos, recordings and messages from real people need their consent, and they never go in git.
 

@@ -36,12 +36,14 @@ changes later, say why in the pull request.
 | | Baseline | Challenger |
 |---|---|---|
 | **Owner** | Raj | Bhavesh |
-| **Idea** | Whisper tiny, first as it is and then lightly fine-tuned | Whisper small fine-tuned with LoRA |
+| **Idea** | Whisper tiny, first as it is and then lightly fine-tuned | Whisper small fine-tuned with LoRA, on Colab |
 | **Also does** | demo app | evaluation and this README |
 | **Notebook** | [baseline.ipynb](notebooks/baseline.ipynb) | [challenger.ipynb](notebooks/challenger.ipynb) |
 
 Both models meet in one shared notebook, [evaluation.ipynb](notebooks/evaluation.ipynb): same test
 split, same metric, same machine.
+
+**Stretch goal**, only once everything else is done: search photos with a Hindi or English sentence, using CLIP (lesson 25).
 
 Lessons behind it: 16 RNNs · 17 Generative networks · 18 Transformers.
 
@@ -49,9 +51,9 @@ Lessons behind it: 16 RNNs · 17 Generative networks · 18 Transformers.
 
 `google/fleurs`, config `hi_in` (CC BY 4.0). `ai4bharat/IndicVoices` (CC BY 4.0) is larger, but you must accept its terms on the Hub.
 
-| Dataset | Link | Licence | Rows used | Splits |
-|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| Dataset | Licence | Used for | Rows used |
+|---|---|---|---|
+| [google/fleurs](https://huggingface.co/datasets/google/fleurs), `hi_in` | CC BY 4.0 (checked 2026-12-16) | Training and test | TODO |
 
 Raw files go in `data/raw/`, which git ignores.
 
