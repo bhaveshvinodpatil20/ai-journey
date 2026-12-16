@@ -30,10 +30,17 @@ class Predictor:
         return self.model is not None
 
     def load(self) -> None:
-        """Download the weights for the configured version and build the model."""
+        """Download the weights for the configured version and build the model.
+
+        MODEL_REPO can also be a local folder, to try a model before it is published.
+        """
         s = self.settings
         if not s.model_repo:
             raise ModelNotReadyError("MODEL_REPO is not set")
+        local = Path(s.model_repo) / s.model_file
+        if local.is_file():
+            self.model, self.commit = self.build(str(local)), None
+            return
         weights = hf_hub_download(s.model_repo, s.model_file, revision=s.model_version)
         self.model = self.build(weights)
         self.commit = Path(weights).parent.name  # the cache keeps files under their commit
