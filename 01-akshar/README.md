@@ -54,9 +54,19 @@ The UCI set by Shailesh Acharya and Prashnna Gyawali (2015, [doi:10.24432/C5XS53
 
 | Dataset | Licence | Used for | Rows used |
 |---|---|---|---|
-| [UCI Devanagari Handwritten Character Dataset](https://archive.ics.uci.edu/dataset/389/devanagari+handwritten+character+dataset) | CC BY 4.0 (on its UCI page, checked 2026-12-16) | Training and test | TODO |
+| [UCI Devanagari Handwritten Character Dataset](https://archive.ics.uci.edu/dataset/389/devanagari+handwritten+character+dataset) | CC BY 4.0 (on its UCI page, checked 2026-12-16) | Training and test | 91,987 of 92,000 |
 
-Raw files go in `data/raw/`, which git ignores.
+`python -m src.data` downloads the images to `data/raw/`, which git ignores. The split is fixed and
+committed in [`data/splits.csv.gz`](data/splits.csv.gz), so both models see exactly the same images:
+
+| Split | Images | Per class | Where it comes from |
+|---|---|---|---|
+| Train | 68,987 | 1,487 to 1,500 | the authors' training set |
+| Validation | 9,200 | 200 | drawn from the authors' training set, class by class, seed 42 |
+| Test | 13,800 | 300 | the authors' own test set, untouched |
+| Left out | 13 | 0 to 13 | training images that are exact copies of a validation or test image |
+
+The set does not say who wrote which image, so the same person may appear in both training and test.
 
 ## Run it
 
