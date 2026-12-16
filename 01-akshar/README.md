@@ -109,7 +109,25 @@ the CNN slides one small filter over the whole picture.
 Each of us explains the part the **other** person built, in our own words and without notes. If it
 doesn't make sense yet, we go through the code together and write it again.
 
-- **Raj explains the challenger:** TODO
+### Raj explains the CNN
+
+> **Draft.** Raj still has to rewrite this without notes.
+
+The MLP gets the picture as one long row of 1024 numbers, so it has no idea which pixels are next to
+each other. If it learns a curve on the left, it has to learn the same curve again on the right.
+
+The CNN looks through a small 3 x 3 window and slides it over the whole picture. One window is one
+filter, and a filter looks for one thing, such as a vertical stroke. Because the same filter goes
+everywhere, it finds the stroke wherever it is, and it needs few weights to do it.
+
+After two rounds of filters we keep only the strongest answer in each 2 x 2 square. The picture gets
+half as wide and half as high, so the next filters see a bigger part of the letter: first strokes, then
+corners and loops, then pieces such as the knot of क. At the end we ask how strongly each of 128 pieces
+showed up, and one last layer turns that into 46 scores.
+
+We also turn, move and zoom every training picture a little, so it can't learn them by heart. We never
+mirror them: a mirrored letter is not the same letter.
+
 - **Bhavesh explains the baseline:** TODO
 - **What surprised us:** TODO
 
