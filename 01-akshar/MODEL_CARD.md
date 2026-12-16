@@ -35,7 +35,9 @@ Copy this file to `README.md` in the Hub repo `ai-journey-india/akshar`.
 
 ## Training data
 
-TODO: dataset, link, licence, number of rows, splits, and how it was cleaned.
+UCI Devanagari Handwritten Character Dataset, Acharya and Gyawali, 2015, CC BY 4.0. It has no vowels.
+
+TODO: number of rows, splits, and how it was cleaned.
 
 ## Training
 

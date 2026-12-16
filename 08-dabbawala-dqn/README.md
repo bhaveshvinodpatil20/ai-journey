@@ -36,22 +36,24 @@ changes later, say why in the pull request.
 | | Baseline | Challenger |
 |---|---|---|
 | **Owner** | Bhavesh | Raj |
-| **Idea** | a nearest-stop rule, then tabular Q-learning | a Double DQN |
+| **Idea** | three steps: a nearest-stop rule, then a genetic algorithm for the stop order, then tabular Q-learning | a Double DQN |
 | **Also does** | demo app | evaluation and this README |
 | **Notebook** | [baseline.ipynb](notebooks/baseline.ipynb) | [challenger.ipynb](notebooks/challenger.ipynb) |
 
 Both models meet in one shared notebook, [evaluation.ipynb](notebooks/evaluation.ipynb): same test
 split, same metric, same machine.
 
-Lessons behind it: 22 Deep reinforcement learning (21 Genetic algorithms is a useful comparison).
+**Stretch goal**, only once everything else is done: several workers who share one area, as a multi-agent problem (lesson 23).
+
+Lessons behind it: 21 Genetic algorithms · 22 Deep reinforcement learning.
 
 ## Data
 
 None to download: write a small Gymnasium environment and generate the stops.
 
-| Dataset | Link | Licence | Rows used | Splits |
-|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| Dataset | Licence | Used for | Rows used |
+|---|---|---|---|
+| Our own simulator | Ours (MIT) | Training and test | TODO |
 
 Raw files go in `data/raw/`, which git ignores.
 

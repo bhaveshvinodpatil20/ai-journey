@@ -8,3 +8,4 @@ A short record of each decision that would be hard to undo: what we chose, and w
 
 | Number | Decision | Status |
 |---|---|---|
+| [0001](0001-detectors-with-permissive-licences.md) | Detectors with permissive licences for Sadak Suraksha | accepted |
