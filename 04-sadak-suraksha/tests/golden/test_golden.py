@@ -19,7 +19,8 @@ ROWS = [
 
 def score(prediction, row) -> float:
     """Score one prediction from 0 (wrong) to 1 (right)."""
-    return float(len(prediction["boxes"]) == row["label"])
+    potholes = [box for box in prediction["boxes"] if box["label"] == "pothole"]
+    return float(len(potholes) == row["label"])  # cracks are ignored here
 
 
 def test_golden_rows_are_complete():

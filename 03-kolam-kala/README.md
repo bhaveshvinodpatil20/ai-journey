@@ -43,15 +43,17 @@ changes later, say why in the pull request.
 Both models meet in one shared notebook, [evaluation.ipynb](notebooks/evaluation.ipynb): same test
 split, same metric, same machine.
 
+**Stretch goal**, only once everything else is done: Bhavesh trains a small DDPM diffusion model on Colab with Hugging Face Diffusers, and adds it to the evaluation.
+
 Lessons behind it: 09 Autoencoders and VAEs · 10 GANs.
 
 ## Data
 
 Write a small generator that draws dot-grid (pulli) kolams. We own the result, so there is no licence question. The few kolam sets on the Hub are tiny or have no clear licence.
 
-| Dataset | Link | Licence | Rows used | Splits |
-|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| Dataset | Licence | Used for | Rows used |
+|---|---|---|---|
+| Our own generated kolams | Ours (MIT) | Training and test | TODO |
 
 Raw files go in `data/raw/`, which git ignores.
 

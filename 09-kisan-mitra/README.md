@@ -54,9 +54,9 @@ Before the pilot, copy [the runbook](../docs/RUNBOOK_TEMPLATE.md) and
 
 Reuses the data from earlier projects. Pilot recordings are personal data: ask for consent, mask them, and never commit them.
 
-| Dataset | Link | Licence | Rows used | Splits |
-|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| Dataset | Licence | Used for | Rows used |
+|---|---|---|---|
+| TODO | TODO | TODO | TODO |
 
 Raw files go in `data/raw/`, which git ignores.
 

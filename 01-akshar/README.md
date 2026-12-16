@@ -36,22 +36,24 @@ changes later, say why in the pull request.
 | | Baseline | Challenger |
 |---|---|---|
 | **Owner** | Raj | Bhavesh |
-| **Idea** | a two-layer MLP on the flattened pixels | a small CNN with augmentation |
+| **Idea** | an MLP written from scratch in NumPy: our own forward pass, backpropagation and SGD | a small CNN in PyTorch, with augmentation |
 | **Also does** | demo app | evaluation and this README |
 | **Notebook** | [baseline.ipynb](notebooks/baseline.ipynb) | [challenger.ipynb](notebooks/challenger.ipynb) |
 
 Both models meet in one shared notebook, [evaluation.ipynb](notebooks/evaluation.ipynb): same test
 split, same metric, same machine.
 
+The baseline uses no PyTorch and no autograd, as in lessons 03 and 04. Check the gradients numerically before training.
+
 Lessons behind it: 03 Perceptron · 04 Own framework · 05 Frameworks · 07 ConvNets.
 
 ## Data
 
-The UCI Devanagari Handwritten Character Dataset is the likely source. The copies on the Hub are tagged `other` or have no licence, so confirm the terms on the original UCI page first.
+The UCI set by Shailesh Acharya and Prashnna Gyawali (2015, [doi:10.24432/C5XS53](https://doi.org/10.24432/C5XS53)) has 92,000 grayscale images: 36 consonants and 10 digits, but **no vowels**. Say so in the model card. Download it from UCI: the copies on the Hub are tagged `other` or have no licence. CC BY 4.0 asks us to credit the authors.
 
-| Dataset | Link | Licence | Rows used | Splits |
-|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| Dataset | Licence | Used for | Rows used |
+|---|---|---|---|
+| [UCI Devanagari Handwritten Character Dataset](https://archive.ics.uci.edu/dataset/389/devanagari+handwritten+character+dataset) | CC BY 4.0 (on its UCI page, checked 2026-12-16) | Training and test | TODO |
 
 Raw files go in `data/raw/`, which git ignores.
 

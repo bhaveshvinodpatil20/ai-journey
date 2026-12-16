@@ -1,5 +1,5 @@
 ---
-license: other # TODO: choose one that the dataset and base model licences allow
+license: cc-by-sa-4.0 # same as RDD2022, which is share-alike
 language:
   - hi
 library_name: pytorch
@@ -35,7 +35,9 @@ Copy this file to `README.md` in the Hub repo `ai-journey-india/sadak-suraksha`.
 
 ## Training data
 
-TODO: dataset, link, licence, number of rows, splits, and how it was cleaned.
+RDD2022, **CC BY-SA 4.0**. This licence is share-alike, so we credit the dataset and release these weights under the same licence.
+
+TODO: number of rows, splits, and how it was cleaned.
 
 ## Training
 
@@ -43,7 +45,7 @@ TODO: hardware, epochs, batch size, learning rate, fp16 or not, training time.
 
 ## Evaluation
 
-| Model | Split | mAP@50 on the held-out test split | CPU latency, p95 |
+| Model | Split | mAP@50 on Indian road photos the models have not seen | CPU latency, p95 |
 |---|---|---|---|
 | TODO | TODO | TODO | TODO |
 

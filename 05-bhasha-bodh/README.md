@@ -36,7 +36,7 @@ changes later, say why in the pull request.
 | | Baseline | Challenger |
 |---|---|---|
 | **Owner** | Raj | Bhavesh |
-| **Idea** | TF-IDF with logistic regression, then a small GRU | MuRIL fine-tuned for intent classification |
+| **Idea** | three steps: TF-IDF with logistic regression, then word embeddings with a plot of the vectors, then a small GRU | MuRIL fine-tuned for intent classification |
 | **Also does** | demo app | evaluation and this README |
 | **Notebook** | [baseline.ipynb](notebooks/baseline.ipynb) | [challenger.ipynb](notebooks/challenger.ipynb) |
 
@@ -47,11 +47,11 @@ Lessons behind it: 13 Text representation · 14 Embeddings · 16 RNNs · 18 Tran
 
 ## Data
 
-`AmazonScience/massive`, the `hi-IN` split (CC BY 4.0).
+Use the `hi-IN` part of MASSIVE. The same intent classifier will route questions in the capstone, so keep its API stable.
 
-| Dataset | Link | Licence | Rows used | Splits |
-|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| Dataset | Licence | Used for | Rows used |
+|---|---|---|---|
+| [AmazonScience/massive](https://huggingface.co/datasets/AmazonScience/massive) | CC BY 4.0 (checked 2026-12-16) | Training and test | TODO |
 
 Raw files go in `data/raw/`, which git ignores.
 

@@ -1,5 +1,5 @@
 ---
-license: other # TODO: choose one that the dataset and base model licences allow
+license: cc-by-sa-3.0 # same as PlantVillage, which is share-alike
 language:
   - hi
 library_name: pytorch
@@ -35,7 +35,9 @@ Copy this file to `README.md` in the Hub repo `ai-journey-india/fasal-doctor`.
 
 ## Training data
 
-TODO: dataset, link, licence, number of rows, splits, and how it was cleaned.
+PlantVillage, **CC BY-SA 3.0**. This licence is share-alike, so we credit the dataset and release these weights under the same licence. PlantDoc (CC BY 4.0) was used for testing only.
+
+TODO: number of rows, splits, and how it was cleaned.
 
 ## Training
 
@@ -43,7 +45,7 @@ TODO: hardware, epochs, batch size, learning rate, fp16 or not, training time.
 
 ## Evaluation
 
-| Model | Split | macro-F1 | CPU latency, p95 |
+| Model | Split | macro-F1 on lab photos and on field photos | CPU latency, p95 |
 |---|---|---|---|
 | TODO | TODO | TODO | TODO |
 

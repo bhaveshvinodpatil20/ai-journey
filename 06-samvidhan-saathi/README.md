@@ -47,11 +47,11 @@ Lessons behind it: 14 Embeddings · 18 Transformers · 20 Language models.
 
 ## Data
 
-Use the official text. `GSMS-B/constitution-of-india-json` (CC BY 4.0) is a convenient copy: compare it with the official version and record the amendment date.
+**Check the text before indexing it.** Compare every Article in the Hub copy with the official text from the [Legislative Department](https://legislative.gov.in/constitution-of-india/), fix or drop what differs, and write down which amendment the text is current to. An assistant that quotes the wrong law is worse than none.
 
-| Dataset | Link | Licence | Rows used | Splits |
-|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| Dataset | Licence | Used for | Rows used |
+|---|---|---|---|
+| [GSMS-B/constitution-of-india-json](https://huggingface.co/datasets/GSMS-B/constitution-of-india-json) | CC BY 4.0 (Hub tag, checked 2026-12-16) | Search index, after the check | TODO |
 
 Raw files go in `data/raw/`, which git ignores.
 
