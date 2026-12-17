@@ -1,8 +1,9 @@
 # Training, tests and demo. On a machine with an NVIDIA GPU, install the CUDA build of
 # PyTorch first (see CONTRIBUTING.md): this file then leaves it alone.
 -r app/requirements.txt
-numpy>=2
+matplotlib>=3.9
+pandas>=2
 pytest>=8
 scikit-learn>=1.5
-torch>=2.6
+scipy>=1.14
 torchvision>=0.21
