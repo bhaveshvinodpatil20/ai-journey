@@ -14,6 +14,7 @@ from sklearn.metrics import f1_score
 from torch import nn
 
 from src.data import Photos
+from src.preprocess import as_input
 
 
 def batches(photos: Photos, size: int, rng=None) -> Iterator[tuple[np.ndarray, np.ndarray]]:
@@ -32,13 +33,6 @@ def batches(photos: Photos, size: int, rng=None) -> Iterator[tuple[np.ndarray, n
                 yield images.result(), y
         for images, y in waiting:
             yield images.result(), y
-
-
-def as_input(images, side: int, device="cpu") -> torch.Tensor:
-    """uint8 images (n x 256 x 256 x 3) to the floats from 0 to 1 that the models take."""
-    x = torch.as_tensor(np.ascontiguousarray(images)).to(device, non_blocking=True)
-    x = x.permute(0, 3, 1, 2).float() / 255
-    return F.interpolate(x, (side, side), mode="bilinear", antialias=True)
 
 
 def augment(x: torch.Tensor, degrees=30.0, zoom=0.25, jitter=0.3) -> torch.Tensor:

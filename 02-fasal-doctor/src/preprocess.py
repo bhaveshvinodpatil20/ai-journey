@@ -3,6 +3,8 @@
 import io
 
 import numpy as np
+import torch
+import torch.nn.functional as F
 from PIL import Image, ImageOps
 
 
@@ -21,3 +23,10 @@ def to_square(image: Image.Image, side: int) -> np.ndarray:
 def open_square(data: bytes, side: int) -> np.ndarray:
     """The same, from the raw bytes of one image file. Raises OSError if it is not an image."""
     return to_square(Image.open(io.BytesIO(data)), side)
+
+
+def as_input(images, side: int, device="cpu") -> torch.Tensor:
+    """uint8 images (n x 256 x 256 x 3) to the floats from 0 to 1 that the models take."""
+    x = torch.tensor(np.asarray(images)).to(device, non_blocking=True)
+    x = x.permute(0, 3, 1, 2).float() / 255
+    return F.interpolate(x, (side, side), mode="bilinear", antialias=True)
