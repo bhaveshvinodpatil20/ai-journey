@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fasal Doctor</title>
+<meta name="description" content="Names the most likely disease on a corn, pepper, potato or tomato leaf, on your own device.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f3f6ee; --card: #ffffff; --ink: #1c2a1e; --soft: #566357; --line: #d3dccb;
+    --main: #2b6331; --on-main: #ffffff; --bar: #4b8f3f; --warn-ink: #7a3d00; --warn: #fdebd3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #131a14; --card: #1d271f; --ink: #edf3ec; --soft: #a5b3a5; --line: #35443a;
+      --main: #9bd48b; --on-main: #14260f; --bar: #9bd48b; --warn-ink: #ffd9a3; --warn: #46310f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.5 system-ui, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  }
+  main { max-width: 28rem; margin: 0 auto; padding: 1rem; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  p { margin: .5rem 0; }
+  .soft { color: var(--soft); font-size: .9rem; }
+  .button {
+    display: grid; place-content: center; text-align: center; min-height: 3.25rem; margin: .75rem 0; padding: .5rem;
+    border-radius: .75rem; background: var(--main); color: var(--on-main); font-weight: 600; cursor: pointer;
+  }
+  input:disabled + .button { opacity: .55; cursor: default; }
+  input:focus-visible + .button, button:focus-visible, a:focus-visible { outline: 3px solid var(--bar); outline-offset: 2px; }
+  input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #pictures { display: flex; gap: .5rem; }
+  #pictures[hidden] { display: none; }
+  figure { flex: 1; min-width: 0; margin: 0; }
+  canvas { display: block; width: 100%; height: auto; border-radius: .75rem; background: var(--line); }
+  figcaption { color: var(--soft); font-size: .85rem; }
+  #answer { margin: .75rem 0; padding: .75rem 1rem; background: var(--card); border-radius: .75rem; }
+  #answer:empty { display: none; }
+  #answer ol { list-style: none; margin: 0; padding: 0; }
+  #answer li { margin: .5rem 0; }
+  #answer li:first-child { font-size: 1.15rem; font-weight: 600; }
+  #answer .names { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+  #answer .names [lang] { display: block; }
+  #answer .percent { font-variant-numeric: tabular-nums; }
+  #answer .track { height: .5rem; border-radius: .25rem; background: var(--line); overflow: hidden; }
+  #answer .track i { display: block; height: 100%; background: var(--bar); }
+  .warn { margin: .5rem 0; padding: .5rem .75rem; border-radius: .5rem; background: var(--warn); color: var(--warn-ink); }
+  #examples { display: flex; gap: .5rem; }
+  #examples button { flex: 1; min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; background: none; cursor: pointer; }
+  #examples button:disabled { opacity: .55; cursor: default; }
+  #examples img { display: block; width: 100%; height: auto; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🌿 Fasal Doctor <span lang="hi">फ़सल डॉक्टर</span></h1>
+  <p>Photograph <strong>one leaf</strong> of corn, bell pepper, potato or tomato.<br>
+    <span lang="hi">मक्का, शिमला मिर्च, आलू या टमाटर की <strong>एक पत्ती</strong> की फ़ोटो लें।</span></p>
+
+  <label><input id="photo" type="file" accept="image/*" disabled><span class="button"><span><span lang="hi">फ़ोटो चुनें</span> · Choose a photo</span></span></label>
+  <p id="status" class="soft" role="status">Loading the model…</p>
+
+  <div id="answer" aria-live="polite"></div>
+  <div id="pictures" hidden>
+    <figure><canvas id="square" width="224" height="224"></canvas><figcaption>What the model sees</figcaption></figure>
+    <figure><canvas id="heat" width="224" height="224"></canvas><figcaption>Where it looked: yellow counts most</figcaption></figure>
+  </div>
+
+  <p class="warn"><strong>Not expert advice: confirm with your local Krishi Vigyan Kendra</strong> before you spray or pull out anything.<br>
+    <span lang="hi"><strong>यह विशेषज्ञ की सलाह नहीं है।</strong> दवा छिड़कने या पौधे हटाने से पहले अपने नज़दीकी कृषि विज्ञान केंद्र से पुष्टि करें।</span></p>
+
+  <p><strong>In our test with photos from real fields, only about 3 in 10 answers were right</strong>, even though 99 in 100
+    were right on lab photos. It often calls a healthy plant sick.<br>
+    <span lang="hi"><strong>असली खेत की फ़ोटो पर 10 में से केवल लगभग 3 जवाब सही थे।</strong> यह अक्सर स्वस्थ पौधे को भी बीमार बताता है।</span></p>
+
+  <p class="soft">Or try one of these lab photos:</p>
+  <div id="examples">
+    <button type="button" disabled><img src="examples/1-corn.jpg" alt="Example 1: a corn leaf" width="128" height="128"></button>
+    <button type="button" disabled><img src="examples/2-pepper.jpg" alt="Example 2: a bell pepper leaf" width="128" height="128"></button>
+    <button type="button" disabled><img src="examples/3-potato.jpg" alt="Example 3: a potato leaf" width="128" height="128"></button>
+    <button type="button" disabled><img src="examples/4-tomato.jpg" alt="Example 4: a tomato leaf" width="128" height="128"></button>
+  </div>
+
+  <p class="soft">It knows 19 conditions of four crops. Shown any other plant, or no leaf at all,
+    it still names one of these, and it may look sure.</p>
+  <p class="soft">Your photo stays on this device and is never uploaded.</p>
+  <p class="soft"><a href="https://huggingface.co/ai-journey-india/fasal-doctor-efficientnet-b0" target="_blank" rel="noopener">About the model</a> ·
+    <a href="https://huggingface.co/spaces/ai-journey-india/fasal-doctor/discussions" target="_blank" rel="noopener">Tell us about a wrong answer</a> ·
+    Example photos: <a href="https://huggingface.co/datasets/mohanty/PlantVillage" target="_blank" rel="noopener">PlantVillage</a>, CC BY-SA 3.0</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Settings read from environment variables by the demo app."""
+"""Settings of the demo app. Environment variables can change them."""
 
 import os
 from dataclasses import dataclass
@@ -6,8 +6,8 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Settings:
-    model_repo: str = ""  # for example ai-journey-india/fasal-doctor
-    model_version: str = "main"  # a Hub tag such as v0.1.0: always pin it in production
+    model_repo: str = "ai-journey-india/fasal-doctor-efficientnet-b0"  # or a local folder
+    model_version: str = "v0.1.0"  # a tag on the Hub
     model_file: str = "model.safetensors"
     log_level: str = "INFO"
 

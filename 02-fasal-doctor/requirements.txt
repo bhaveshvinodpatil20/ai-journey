@@ -2,6 +2,8 @@
 # PyTorch first (see CONTRIBUTING.md): this file then leaves it alone.
 -r app/requirements.txt
 matplotlib>=3.9
+onnx>=1.17
+onnxruntime>=1.20
 pandas>=2
 pytest>=8
 scikit-learn>=1.5
