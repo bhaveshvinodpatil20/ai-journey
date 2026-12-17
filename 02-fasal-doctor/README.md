@@ -161,4 +161,23 @@ can't lean on only one of them.
 It starts with random filters, so everything it knows comes from our photos. That is also its weakness: it has only
 ever seen leaves on a plain table, and in a real field it is nearly lost.
 
-- **Bhavesh explains transfer learning and Grad-CAM:** TODO
+### Bhavesh explains transfer learning and Grad-CAM
+
+> **Draft: rewrite in your own words.** Bhavesh still has to do this without notes.
+
+Someone who already knows many plants learns a new leaf disease faster than someone who has never looked at a
+plant. EfficientNet-B0 has already looked at 1.2 million photos of all kinds of things, so it knows edges, textures
+and shapes. We don't teach it those again.
+
+First we freeze it and train only a new last layer. That layer starts with random numbers, and if the rest could
+move too, its first bad guesses would spoil what the network already knows. After two epochs the last layer makes
+sense. Then we release the last three blocks and train on, but with smaller steps, because we want to adjust them,
+not start again. On validation, mistakes went from 9% to about 1%.
+
+Grad-CAM asks the network: "which part of the photo made you say this?" The last convolution gives 1280 small maps
+of 7 x 7 squares, and each one shows where one pattern was found. For every map we ask how much the score would rise
+if that map were a little stronger. Maps that matter get a large weight. We add them all up with those weights, and
+the bright squares show where the evidence was.
+
+It is worth doing even when the answer is right. On the corn rust photo the network was 100% sure and correct, and
+the bright squares were on the black background.
