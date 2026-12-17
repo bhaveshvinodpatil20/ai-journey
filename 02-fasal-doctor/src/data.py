@@ -247,6 +247,31 @@ def load(name: str) -> Photos:
     return Photos(images, rows, labels_of(paths[rows], "lab"), paths[rows])
 
 
+def leaf_masks(photos: Photos) -> tuple[np.ndarray, np.ndarray]:
+    """Which pixels belong to the leaf, from the cut-out copies that PlantVillage also has.
+
+    Returns the rows that have a usable cut-out, and one mask (256 x 256, True = leaf) for each.
+    Left out: cut-outs that failed, and leaves that fill the whole photo.
+    """
+    rows, masks = [], []
+    with zipfile.ZipFile(lab_file("data.zip")) as z:
+        # The copies have the same camera name, but not always the same file name.
+        members = {
+            (member.split("/")[-2], photo_name(member.replace("_final_masked", ""))): member
+            for member in z.namelist()
+            if "/segmented/" in member and not member.endswith("/")
+        }
+        for i, path in enumerate(photos.paths):
+            member = members.get((path.split("/")[0], photo_name(path)))
+            if member:
+                cut_out = to_square(Image.open(io.BytesIO(z.read(member))), SIDE)
+                mask = cut_out.max(2) > 24  # the background is black, with a little JPEG noise
+                if 0.05 < mask.mean() < 0.95:
+                    rows.append(i)
+                    masks.append(mask)
+    return np.array(rows), np.array(masks)
+
+
 def all_hashes(images: np.ndarray, name: str) -> np.ndarray:
     cache = RAW / f"{name}_phash.npy"
     if not cache.exists():
