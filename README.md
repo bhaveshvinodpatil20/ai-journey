@@ -4,7 +4,8 @@ Deep learning and Hugging Face projects with an Indian twist, built on Microsoft
 [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners).
 
 Nine small products, from reading handwritten Devanagari to a voice assistant for farmers. Each one
-starts with a customer's problem and ends with a running demo, an API and an honest report.
+ends with a running demo, published models and an honest report. The last one, the capstone, is run like
+work for a real customer.
 
 Two of us build every project together. One builds a **baseline**, the other a **challenger**, and one
 shared notebook decides which model ships. Then we swap roles.
@@ -30,13 +31,15 @@ models yet.
 
 | Path | What it holds |
 |---|---|
-| `README.md` | Customer brief, success criteria, results, teach-back, deployment report |
+| `README.md` | Data and licences, results, what we learned, teach-back |
 | `notebooks/` | Baseline, challenger and shared evaluation, ready for Colab |
-| `src/` | The model code that the app and the API share |
-| `app/` | Gradio demo for a Hugging Face Space |
-| `api/` | FastAPI service and Dockerfile |
-| `tests/` | Fast tests, plus a golden set that guards model quality |
-| `MODEL_CARD.md`, `DEPLOYMENT.md` | What the model is, and how to run it and roll it back |
+| `src/` | The model code that the notebooks and the app share |
+| `app/` | Gradio demo |
+| `tests/` | Fast tests |
+| `MODEL_CARD.md` | What the model is, and where it fails |
+
+01 and the capstone, 09, also have a customer brief, success criteria, an API in `api/`, a golden set in
+`tests/golden/` and a deployment report. [CONTRIBUTING.md](CONTRIBUTING.md#what-every-project-has) says why.
 
 Shared code for private logging, feedback and timing is in [`src/common`](src/common). Document
 templates are in [`docs`](docs), and our study notes are in [`00-notes`](00-notes).
