@@ -6,31 +6,6 @@ Finds potholes and other hazards in road photos.
 
 **Baseline and demo app:** Bhavesh · **Challenger, evaluation and README:** Raj
 
-## Customer brief
-
-Write this first, before any modelling. The first two rows are a draft to argue with.
-
-| | |
-|---|---|
-| **User persona** | A ward engineer who plans road repairs (draft) |
-| **Problem** | Complaints arrive without a location or a photo, so repairs are planned by guesswork (draft) |
-| **What they do today** | TODO |
-| **Constraints** | Hindi first; a low-end Android phone with 2-3 GB of RAM; weak or patchy internet; TODO |
-| **Not in scope** | TODO |
-
-## Success criteria
-
-Agree on these numbers **before** building and commit them before the first training run. If a target
-changes later, say why in the pull request.
-
-| Criterion | How we measure it | Target |
-|---|---|---|
-| Quality | mAP@50 on Indian road photos the models have not seen | TODO |
-| Golden set | mean score in `tests/golden` | TODO (the template starts at 0.80) |
-| Speed | p95 latency of `/predict` on a CPU | TODO ms |
-| Size | model file on disk | TODO MB |
-| Usefulness | people who finish the task without help | TODO of 5 |
-
 ## Baseline vs Challenger
 
 | | Baseline | Challenger |
@@ -69,17 +44,15 @@ From this folder, with the virtual environment active:
 pip install -e .. -r requirements.txt
 pytest                             # fast tests, no weights needed
 python app/app.py                  # demo at http://localhost:7860
-uvicorn api.main:app --reload      # API docs at http://localhost:8000/docs
 ```
 
-Docker, Spaces and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
+How to publish the model and the demo is in [CONTRIBUTING.md](../CONTRIBUTING.md#publishing).
 
 ## Results
 
 | | Baseline | Challenger |
 |---|---|---|
 | Quality (mAP@50 on Indian road photos the models have not seen) | TODO | TODO |
-| Golden set score | TODO | TODO |
 | CPU latency, p95 | TODO | TODO |
 | Size | TODO | TODO |
 
@@ -93,20 +66,3 @@ doesn't make sense yet, we go through the code together and write it again.
 - **Raj explains the baseline:** TODO
 - **Bhavesh explains the challenger:** TODO
 - **What surprised us:** TODO
-
-## Deployment report
-
-| Criterion | Target | Result | Met? |
-|---|---|---|---|
-| TODO | TODO | TODO | TODO |
-
-- **Gaps:** TODO
-- **Next steps:** TODO
-
-## Customer conversation
-
-How we would explain this to a client who isn't technical, in about two minutes (roughly 250 words).
-Cover what it does, how often it gets things wrong, what it must not be used for, and what we need
-from them. No jargon.
-
-> TODO

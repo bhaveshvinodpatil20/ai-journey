@@ -6,32 +6,6 @@ Spots crop disease from a phone photo of a leaf.
 
 **Baseline and demo app:** Bhavesh · **Challenger, evaluation and README:** Raj
 
-## Customer brief
-
-Write this first, before any modelling. The first two rows are a draft to argue with.
-
-| | |
-|---|---|
-| **User persona** | A smallholder farmer with a low-end Android phone (draft) |
-| **Problem** | By the time an expert visits, the disease has spread across the field (draft) |
-| **What they do today** | TODO |
-| **Constraints** | Hindi first; a low-end Android phone with 2-3 GB of RAM; weak or patchy internet; TODO |
-| **Not in scope** | TODO |
-
-## Success criteria
-
-Agree on these numbers **before** building and commit them before the first training run. If a target
-changes later, say why in the pull request.
-
-| Criterion | How we measure it | Target |
-|---|---|---|
-| Quality | macro-F1 on lab photos and on field photos, reported separately | TODO |
-| Lab-to-field gap | lab macro-F1 minus field macro-F1, on the shared classes | TODO |
-| Golden set | mean score in `tests/golden` | TODO (the template starts at 0.80) |
-| Speed | p95 latency of `/predict` on a CPU | TODO ms |
-| Size | model file on disk | TODO MB |
-| Usefulness | people who finish the task without help | TODO of 5 |
-
 ## Baseline vs Challenger
 
 | | Baseline | Challenger |
@@ -67,10 +41,9 @@ From this folder, with the virtual environment active:
 pip install -e .. -r requirements.txt
 pytest                             # fast tests, no weights needed
 python app/app.py                  # demo at http://localhost:7860
-uvicorn api.main:app --reload      # API docs at http://localhost:8000/docs
 ```
 
-Docker, Spaces and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
+How to publish the model and the demo is in [CONTRIBUTING.md](../CONTRIBUTING.md#publishing).
 
 ## Results
 
@@ -79,7 +52,6 @@ Docker, Spaces and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
 | Macro-F1, lab photos | TODO | TODO | TODO |
 | Macro-F1, field photos | TODO | TODO | TODO |
 | **Lab-to-field gap** | TODO | TODO | TODO |
-| Golden set score | TODO | TODO | TODO |
 | CPU latency, p95 | TODO | TODO | TODO |
 | Size | TODO | TODO | TODO |
 
@@ -95,20 +67,3 @@ doesn't make sense yet, we go through the code together and write it again.
 - **Raj explains the baseline:** TODO
 - **Bhavesh explains the challenger:** TODO
 - **What surprised us:** TODO
-
-## Deployment report
-
-| Criterion | Target | Result | Met? |
-|---|---|---|---|
-| TODO | TODO | TODO | TODO |
-
-- **Gaps:** TODO
-- **Next steps:** TODO
-
-## Customer conversation
-
-How we would explain this to a client who isn't technical, in about two minutes (roughly 250 words).
-Cover what it does, how often it gets things wrong, what it must not be used for, and what we need
-from them. No jargon.
-
-> TODO

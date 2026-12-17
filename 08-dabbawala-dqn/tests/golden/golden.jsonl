@@ -1,4 +1,0 @@
-{"id": "dabbawala-dqn-01", "input": "[[2, 3], [5, 1]]", "label": 16, "source": "written by the team", "licence": "MIT"}
-{"id": "dabbawala-dqn-02", "input": "[[1, 4], [4, 4], [4, 1]]", "label": 16, "source": "written by the team", "licence": "MIT"}
-{"id": "dabbawala-dqn-03", "input": "[[-3, 2], [3, 2], [0, 5], [1, -4]]", "label": 30, "source": "written by the team", "licence": "MIT"}
-{"id": "dabbawala-dqn-04", "input": "[[6, 0], [2, 2], [-1, 5], [-4, -2], [3, -3]]", "label": 38, "source": "written by the team", "licence": "MIT"}
