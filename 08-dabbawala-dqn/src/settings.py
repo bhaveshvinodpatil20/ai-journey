@@ -1,4 +1,4 @@
-"""Settings read from environment variables, shared by the API and the demo app."""
+"""Settings read from environment variables by the demo app."""
 
 import os
 from dataclasses import dataclass

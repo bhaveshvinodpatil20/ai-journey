@@ -34,20 +34,32 @@ Every project README has a **Teach-back** section. Each of us explains the part 
 built, in our own words and without notes. If the explanation has holes, we go through the code
 together and write it again. A project isn't finished until both teach-backs are in.
 
-## How we work like forward-deployed engineers
+## What every project has
 
-We treat every project as work for a real customer.
+- a **baseline vs challenger** comparison, with one notebook for each model
+- one shared **evaluation notebook**
+- the models on the **Hugging Face Hub**, each with a **model card**
+- a **Gradio app** in `app/`, and a public demo on Hugging Face Spaces (see [Publishing](#publishing))
+- a **README** with the data, the licences, the results and what we learned
+- a **teach-back** from each of us
+
+Decisions that would be hard to undo get a short record in [`docs/adr`](docs/adr).
+
+### Extra for the capstone: work like forward-deployed engineers
+
+These apply **only to [09 Kisan Mitra](09-kisan-mitra/README.md)**, which we treat as work for a real
+customer. Projects 02 to 08 don't have them, so there we can spend the time on the models. 01 Akshar was
+built before we decided this and keeps what it has.
 
 1. **Discovery:** write the customer brief. Who is it for, what hurts today, and what limits us (Hindi,
    low-end Android, weak internet)?
 2. **Criteria:** agree on success criteria we can measure, and merge them *before* building.
-3. **Build:** baseline first, then the challenger, then the shared evaluation.
-4. **Deploy:** ship the winner as an API and a demo, from a pinned model version that we can roll back.
-5. **Measure:** check quality, speed and size against the criteria, and collect feedback from users.
-6. **Report:** write the deployment report, including what we missed, and the two-minute explanation for
-   a client who isn't technical.
-
-Decisions that would be hard to undo get a short record in [`docs/adr`](docs/adr).
+3. **Deploy:** ship the winner as an API too (`api/`, FastAPI and Docker), from a pinned model version
+   that we can roll back.
+4. **Guard:** keep a golden set in `tests/golden/`, and run it against every version we ship.
+5. **Measure:** check quality, speed and size against the criteria, and test it with real users.
+6. **Report:** write the deployment report, including what we missed, and the customer conversation: the
+   two-minute explanation for a client who isn't technical.
 
 ## Branches, commits and pull requests
 
@@ -79,12 +91,25 @@ pytest 01-akshar    # one project at a time
 Mark any test that downloads a large model or dataset, or needs a GPU, with `@pytest.mark.heavy`. CI
 skips those, so run them yourself.
 
-## Model weights
+## Publishing
 
-Weights **never** go in git. Push them to the [ai-journey-india](https://huggingface.co/ai-journey-india)
-organisation on the Hugging Face Hub and tag the version, for example `v0.1.0`. Each project's
-`DEPLOYMENT.md` has the commands. `.gitignore` blocks `*.pt`, `*.pth`, `*.safetensors`, `*.bin`, `*.ckpt`,
-`*.onnx` and `data/raw/`. Please don't force-add them.
+Weights **never** go in git. `.gitignore` blocks `*.pt`, `*.pth`, `*.safetensors`, `*.bin`, `*.ckpt`,
+`*.onnx` and `data/raw/`. Please don't force-add them. The notebooks save to `outputs/`; from there we
+push to the [ai-journey-india](https://huggingface.co/ai-journey-india) organisation on the Hugging Face
+Hub and tag the version. Check with `hf auth whoami` that you are logged in, then, from the project
+folder:
+
+```powershell
+hf repos create ai-journey-india/MODEL --exist-ok
+hf upload ai-journey-india/MODEL outputs/MODEL/model.safetensors model.safetensors
+hf upload ai-journey-india/MODEL MODEL_CARD.md README.md
+hf repos tag create ai-journey-india/MODEL v0.1.0
+```
+
+**Demos:** Hugging Face asks for a paid plan to host a Gradio Space (Team for an organisation, checked on
+2026-12-17). Static Spaces are free, so the public demo is a static page that runs the model in the
+visitor's browser, and the Gradio app runs on our own computers. [01 Akshar](01-akshar/DEPLOYMENT.md)
+shows how.
 
 ## Data and licences
 
@@ -137,7 +162,7 @@ Every task ends with a summary report, posted on its pull request or issue:
 ## SUMMARY REPORT
 **Task:** what we set out to do
 **Done:** what changed, with links to the pull request, model and demo
-**Numbers:** results against the success criteria
+**Numbers:** the results table (for the capstone: against the success criteria)
 **Checks:** what we ran, and what we did not
 **Problems:** what broke or is still open
 **Next:** the next step, and who takes it

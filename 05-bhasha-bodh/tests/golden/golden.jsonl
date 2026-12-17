@@ -1,6 +1,0 @@
-{"id": "bhasha-bodh-01", "input": "कल सुबह सात बजे का अलार्म लगा दो", "label": "alarm_set", "source": "written by the team", "licence": "MIT"}
-{"id": "bhasha-bodh-02", "input": "आज मौसम कैसा है", "label": "weather_query", "source": "written by the team", "licence": "MIT"}
-{"id": "bhasha-bodh-03", "input": "अभी कितने बजे हैं", "label": "datetime_query", "source": "written by the team", "licence": "MIT"}
-{"id": "bhasha-bodh-04", "input": "कोई पुराना गाना बजाओ", "label": "play_music", "source": "written by the team", "licence": "MIT"}
-{"id": "bhasha-bodh-05", "input": "कमरे की बत्ती बंद कर दो", "label": "iot_hue_lightoff", "source": "written by the team", "licence": "MIT"}
-{"id": "bhasha-bodh-06", "input": "आज की ताज़ा खबरें सुनाओ", "label": "news_query", "source": "written by the team", "licence": "MIT"}
