@@ -8,6 +8,7 @@
 
 # Raw data and local outputs
 **/data/raw/
+**/data/generated/
 runs/
 outputs/
 build/
