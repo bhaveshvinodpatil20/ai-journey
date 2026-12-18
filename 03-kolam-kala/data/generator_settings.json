@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "count": 20000,
+  "val": 1000,
+  "test": 1000,
+  "hang_together": 0.6666666666666666,
+  "open_low": 0.45,
+  "open_high": 0.65,
+  "shape_shares": [
+    0.6,
+    0.35,
+    0.05
+  ],
+  "turn_back": 3.0,
+  "line_width": 1.4,
+  "dot_radius": 1.1,
+  "image_side": 64,
+  "dots_per_row": 7,
+  "pixels_between_dots": 9,
+  "shapes": [
+    "square",
+    "cut corners",
+    "octagon"
+  ],
+  "fingerprint_of_boards": "f6d55e2cc073441f"
+}
