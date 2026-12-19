@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sadak Suraksha</title>
+<meta name="description" content="Finds potholes and cracks in a road photo, on your own device.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f4f3ef; --card: #ffffff; --ink: #20211f; --soft: #5c5e58; --line: #d6d4cb;
+    --main: #1f4e79; --on-main: #ffffff; --focus: #c2571a;
+    --none: #e4e6e0; --low: #dcecd2; --medium: #fde7bf; --high: #fbd3c6; --on-level: #20211f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #161715; --card: #20221f; --ink: #f0f0ec; --soft: #abada5; --line: #3b3d38;
+      --main: #9cc9f0; --on-main: #0f2438; --focus: #ffb38a;
+      --none: #30332e; --low: #2c4424; --medium: #574011; --high: #64291a; --on-level: #f0f0ec;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.5 system-ui, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  }
+  main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  p { margin: .5rem 0; }
+  .soft { color: var(--soft); font-size: .9rem; }
+  fieldset { margin: .75rem 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; color: var(--soft); font-size: .9rem; }
+  .choices { display: flex; gap: .5rem; }
+  .choices label { flex: 1; min-width: 0; cursor: pointer; }
+  .choices input, input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choices label > span {
+    display: block; height: 100%; padding: .4rem .6rem; text-align: center; line-height: 1.3;
+    border: 2px solid var(--line); border-radius: .75rem;
+  }
+  .choices small { display: block; color: var(--soft); }
+  .choices input:checked + span { border-color: var(--main); box-shadow: inset 0 0 0 1px var(--main); font-weight: 600; }
+  .choices small { font-weight: 400; }
+  .button {
+    display: grid; place-content: center; text-align: center; min-height: 3.25rem; margin: .75rem 0; padding: .5rem;
+    border-radius: .75rem; background: var(--main); color: var(--on-main); font-weight: 600; cursor: pointer;
+  }
+  input:disabled + .button, input:disabled + span, button:disabled { opacity: .55; cursor: default; }
+  input:focus-visible + span, button:focus-visible, input[type=range]:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  #result[hidden] { display: none; }
+  canvas { display: block; width: 100%; height: auto; border-radius: .75rem; background: var(--line); }
+  .slide { display: grid; grid-template-columns: 1fr auto; align-items: center; margin: .75rem 0; }
+  .slide input { grid-column: 1 / -1; width: 100%; min-height: 2.75rem; accent-color: var(--main); }
+  #limit { font-variant-numeric: tabular-nums; font-weight: 600; }
+  #priority { padding: .75rem 1rem; border-radius: .75rem; background: var(--none); color: var(--on-level); }
+  #priority.low { background: var(--low); }
+  #priority.medium { background: var(--medium); }
+  #priority.high { background: var(--high); }
+  #priority strong { font-size: 1.15rem; }
+  #hint { margin: .25rem 0 0; font-size: .9rem; }
+  #hint[hidden] { display: none; }
+  #counts { list-style: none; margin: .75rem 0; padding: .25rem 1rem; border-radius: .75rem; background: var(--card); }
+  #counts li { display: flex; align-items: center; gap: .6rem; padding: .4rem 0; }
+  #counts li + li { border-top: 1px solid var(--line); }
+  #counts i { flex: none; width: 1rem; height: 1rem; border: 1px solid #000; border-radius: .25rem; }
+  #counts b { margin-left: auto; font-variant-numeric: tabular-nums; }
+  #examples { display: flex; gap: .5rem; }
+  #examples button { flex: 1; min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; background: none; cursor: pointer; }
+  #examples img { display: block; width: 100%; height: auto; }
+  .note { margin: 1rem 0 .5rem; padding: .6rem .8rem; border-left: 4px solid var(--focus); background: var(--card); border-radius: 0 .5rem .5rem 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sadak Suraksha <span lang="hi">सड़क सुरक्षा</span></h1>
+  <p>Finds potholes and cracks in a road photo.<br>
+    <span lang="hi">सड़क की फ़ोटो में गड्ढे और दरारें ढूँढता है।</span></p>
+
+  <fieldset>
+    <legend>Which model looks?</legend>
+    <div class="choices">
+      <label><input type="radio" name="model" value="ssdlite" checked><span>Small and fast<small>SSDLite, 5 MB</small></span></label>
+      <label><input type="radio" name="model" value="rtdetr"><span>Better at potholes<small>RT-DETRv2, 41 MB, slow</small></span></label>
+    </div>
+  </fieldset>
+
+  <label><input id="photo" type="file" accept="image/*" disabled><span class="button"><span><span lang="hi">फ़ोटो चुनें</span> · Choose a road photo</span></span></label>
+  <p id="status" class="soft" role="status">Loading the model…</p>
+
+  <section id="result" aria-label="Result" hidden>
+    <canvas id="picture" role="img" aria-label="Your photo with a box around each damage. The list below has the numbers."></canvas>
+    <div class="slide">
+      <label for="slider">Show boxes from this confidence · <span lang="hi">भरोसा</span></label>
+      <span id="limit"></span>
+      <input id="slider" type="range" min="10" max="90" step="5" value="35">
+    </div>
+    <div id="priority" role="status">Repair priority · <span lang="hi">मरम्मत की प्राथमिकता</span>:
+      <strong><span id="level"></span> / <span id="level-hi" lang="hi"></span></strong>
+      <p id="hint" hidden>That doesn't mean the road is fine: the model misses a lot. Lower the confidence, or try the other model.<br>
+        <span lang="hi">इसका मतलब यह नहीं कि सड़क ठीक है।</span></p></div>
+    <ul id="counts"></ul>
+    <p class="soft">The priority is our own simple rule: 3 points for a pothole, 2 for alligator cracks, 1 for any other
+      crack. 1 or 2 points are low, 3 to 5 medium, 6 or more high.</p>
+  </section>
+
+  <p class="soft">Or try one of these photos from Indian roads:</p>
+  <div id="examples">
+    <button type="button" disabled><img src="examples/1-potholes.jpg" alt="Example 1: a road with many potholes" width="180" height="180"></button>
+    <button type="button" disabled><img src="examples/2-alligator.jpg" alt="Example 2: a road with alligator cracks" width="180" height="180"></button>
+    <button type="button" disabled><img src="examples/3-transverse.jpg" alt="Example 3: a crack across the road" width="180" height="180"></button>
+    <button type="button" disabled><img src="examples/4-mixed.jpg" alt="Example 4: potholes and a crack" width="180" height="180"></button>
+  </div>
+
+  <p class="note"><strong>This is a demo, not an official road survey.</strong> In our test on Indian roads the models found only about 1 in 5 cracks and potholes, and only about half of their boxes were right.<br>
+    <span lang="hi"><strong>यह एक डेमो है, सड़क का आधिकारिक सर्वेक्षण नहीं।</strong> भारतीय सड़कों की हमारी जाँच में मॉडल ने 5 में से केवल लगभग 1 दरार या गड्ढा पकड़ा, और उसके केवल लगभग आधे बॉक्स सही थे।</span></p>
+  <p class="soft">Your photo stays on this device and is never uploaded.</p>
+  <p class="soft">About the models: <a href="https://huggingface.co/ai-journey-india/sadak-suraksha-ssdlite" target="_blank" rel="noopener">SSDLite</a> ·
+    <a href="https://huggingface.co/ai-journey-india/sadak-suraksha-rtdetr" target="_blank" rel="noopener">RT-DETRv2</a> ·
+    <a href="https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/04-sadak-suraksha" target="_blank" rel="noopener">How it works</a> ·
+    <a href="https://huggingface.co/spaces/ai-journey-india/sadak-suraksha/discussions" target="_blank" rel="noopener">Tell us about a wrong answer</a></p>
+  <p class="soft">Example photos: <a href="https://doi.org/10.6084/m9.figshare.21431547" target="_blank" rel="noopener">RDD2022</a> by Arya and others,
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The models learned from the same photos and keep that licence.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
