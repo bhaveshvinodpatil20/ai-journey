@@ -39,7 +39,8 @@ together and write it again. A project isn't finished until both teach-backs are
 - a **baseline vs challenger** comparison, with one notebook for each model
 - one shared **evaluation notebook**
 - the models on the **Hugging Face Hub**, each with a **model card**
-- a **Gradio app** in `app/`, and a public demo on Hugging Face Spaces (see [Publishing](#publishing))
+- a **demo** in `app/`, public on Hugging Face Spaces: a static page if the model fits in a browser, otherwise a Gradio
+  app ([where each demo runs](docs/deploy-options.md))
 - a **README** with the data, the licences, the results and what we learned
 - a **teach-back** from each of us
 
@@ -106,10 +107,9 @@ hf upload ai-journey-india/MODEL MODEL_CARD.md README.md
 hf repos tag create ai-journey-india/MODEL v0.1.0
 ```
 
-**Demos:** Hugging Face asks for a paid plan to host a Gradio Space (Team for an organisation, checked on
-2026-12-17). Static Spaces are free, so the public demo is a static page that runs the model in the
-visitor's browser, and the Gradio app runs on our own computers. [01 Akshar](01-akshar/DEPLOYMENT.md)
-shows how.
+**Demos:** small models run in the visitor's browser, on a free static Space in the organisation.
+[04 Sadak Suraksha](04-sadak-suraksha/README.md#run-it) shows how. Models that are too large for that get a Gradio Space with
+a shared GPU on Raj's account. [docs/deploy-options.md](docs/deploy-options.md) has the list, the limits and the reasons.
 
 ## Data and licences
 
