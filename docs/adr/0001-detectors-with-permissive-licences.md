@@ -45,3 +45,26 @@ Compare two detectors whose code is permissively licensed:
 
 We would look at this again if a dataset with masks and a clear licence appears, or if neither model meets
 the success criteria.
+
+## What we measured
+
+*Added on 2026-12-20, after the training. The decision above stands.*
+
+| | SSDLite | RT-DETRv2 |
+|---|---|---|
+| mAP@0.5, India | **0.208** (0.175 to 0.260) | 0.179 (0.162 to 0.204) |
+| mAP@0.5, other countries | 0.297 | **0.427** |
+| AP@0.5 for potholes, India | 0.175 | **0.230** |
+| CPU time for one photo (ONNX, p95) | **35 ms** | 176 ms |
+| Download for the browser | **4.6 MB** | 40.5 MB |
+| Training on the 4 GB laptop | 33 minutes, 2.2 GB | 63 minutes, 2.6 GB for a step |
+
+- **Speed against accuracy:** RT-DETRv2 costs five times the time and nine times the download. In five countries that buys 0.13
+  more mAP@0.5. In India it buys more potholes, but no better score overall.
+- **So SSDLite is the first choice** in the demo for Indian roads, and RT-DETRv2 the second on the same page. For a customer with
+  roads like those in Japan or the United States, and a server instead of a phone, we would take RT-DETRv2.
+- **RT-DETRv2 fits in 4 GB,** at 512 instead of 640 pixels. We didn't need Colab.
+- **Both run in a browser,** so the demo needs no server after all.
+- **Neither is good enough for a real survey:** in India both find about one damage in five. The numbers, the errors and the
+  reasons are in the [README](../../04-sadak-suraksha/README.md#results).
+- **The licence of the data holds for the weights:** both models are published under CC BY-SA 4.0.
