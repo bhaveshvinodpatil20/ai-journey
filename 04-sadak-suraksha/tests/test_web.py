@@ -70,11 +70,27 @@ def run_onnx(file: Path, x: torch.Tensor) -> list[np.ndarray]:
     return onnxruntime.InferenceSession(file).run(None, {"photo": x.numpy()})
 
 
+def lively(model: ssdlite.RoadSSD) -> ssdlite.RoadSSD:
+    """A random SSDLite that reacts to the photo. Fresh from the factory it nearly always gives the
+    same answer, and then even a wrong export would look right."""
+    for part in model.modules():  # give batch norm something to work with: one batch is enough
+        if isinstance(part, torch.nn.BatchNorm2d):
+            part.train().momentum = 1.0
+    with torch.no_grad():
+        model.head(
+            list(model.backbone(torch.rand(4, 3, ssdlite.SIDE, ssdlite.SIDE) * 2 - 1).values())
+        )
+        for head in (model.head.classification_head, model.head.regression_head):
+            for block in head.module_list:
+                block[1].weight *= 10
+    return model.eval()
+
+
 def test_ssdlite_in_onnx_gives_the_same_boxes(tmp_path):
     """Compared before non-maximum suppression. With random weights many scores are tied, and which
     of them survives would depend on the processor."""
     torch.manual_seed(0)
-    model = ssdlite.build().eval()
+    model = lively(ssdlite.build())
     file = export(PlainSSD(model), tmp_path / "ssd.onnx")
     assert file.stat().st_size < 6e6
     x = torch.rand(1, 3, ssdlite.SIDE, ssdlite.SIDE)
@@ -88,8 +104,11 @@ def test_ssdlite_in_onnx_gives_the_same_boxes(tmp_path):
         real = real.clamp(0, ssdlite.SIDE) / ssdlite.SIDE
         real_scores = answer["cls_logits"][0].softmax(1)[:, 1:]
     assert boxes.shape == scores.shape == (3234, 4)
-    np.testing.assert_allclose(boxes, real.numpy(), atol=5e-3)
-    np.testing.assert_allclose(scores, real_scores.numpy(), atol=5e-3)
+    # The weights have 16 bits, so a few numbers are off by up to 0.06. With a mistake in the
+    # export, such as a wrong factor, the largest difference is above 0.5, the average above 0.02.
+    for ours, theirs in ((boxes, real), (scores, real_scores)):
+        apart = np.abs(ours - theirs.numpy())
+        assert apart.max() < 0.2 and apart.mean() < 0.005
 
 
 def test_rtdetr_in_onnx_gives_the_same_boxes(tmp_path):
