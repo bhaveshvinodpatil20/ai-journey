@@ -64,43 +64,47 @@ def test_browser_and_python_agree(tmp_path):
     ]  # fmt: skip
 
 
-def test_ssdlite_in_onnx_gives_the_same_boxes(tmp_path):
+def run_onnx(file: Path, x: torch.Tensor) -> list[np.ndarray]:
     import onnxruntime
 
+    return onnxruntime.InferenceSession(file).run(None, {"photo": x.numpy()})
+
+
+def test_ssdlite_in_onnx_gives_the_same_boxes(tmp_path):
+    """Compared before non-maximum suppression. With random weights many scores are tied, and which
+    of them survives would depend on the processor."""
     torch.manual_seed(0)
     model = ssdlite.build().eval()
     file = export(PlainSSD(model), tmp_path / "ssd.onnx")
     assert file.stat().st_size < 6e6
     x = torch.rand(1, 3, ssdlite.SIDE, ssdlite.SIDE)
-    boxes, scores = onnxruntime.InferenceSession(file).run(None, {"photo": x.numpy()})
-    assert boxes.shape == scores.shape == (3234, 4)
+    boxes, scores = run_onnx(file, x)
 
-    model.score_thresh, model.topk_candidates, model.detections_per_img = 0.0, 3234, 5000
-    with torch.inference_mode():
-        found = model([x[0]])[0]
-    row, label = np.nonzero(scores > 0)
-    flat = [torch.from_numpy(a) for a in (boxes[row], scores[row, label], label)]
-    keep = batched_nms(*flat, model.nms_thresh)[:200].numpy()
-    np.testing.assert_allclose(
-        np.sort(scores[row, label][keep]), np.sort(found["scores"][:200]), atol=2e-3
-    )
-    best = int(found["scores"].argmax())
-    overlap = np.abs(boxes[row[keep]] - found["boxes"][best].numpy() / ssdlite.SIDE).max(1)
-    assert overlap.min() < 5e-3
+    with torch.inference_mode():  # what torchvision does inside the model
+        images, _ = model.transform([x[0]])
+        features = list(model.backbone(images.tensors).values())
+        answer, anchors = model.head(features), model.anchor_generator(images, features)
+        real = model.box_coder.decode_single(answer["bbox_regression"][0], anchors[0])
+        real = real.clamp(0, ssdlite.SIDE) / ssdlite.SIDE
+        real_scores = answer["cls_logits"][0].softmax(1)[:, 1:]
+    assert boxes.shape == scores.shape == (3234, 4)
+    np.testing.assert_allclose(boxes, real.numpy(), atol=5e-3)
+    np.testing.assert_allclose(scores, real_scores.numpy(), atol=5e-3)
 
 
 def test_rtdetr_in_onnx_gives_the_same_boxes(tmp_path):
-    import onnxruntime
-
+    """The network picks its best 300 places, and with random weights that choice depends on the
+    processor. So it gets a small photo here, and as many queries as there are places: 336."""
     torch.manual_seed(0)
-    plain = PlainDETR(rtdetr.build().eval())
+    net = rtdetr.build().eval()
+    plain = PlainDETR(net)
+    plain.side, net.config.num_queries = 128, 16 * 16 + 8 * 8 + 4 * 4
     file = export(plain, tmp_path / "detr.onnx")
     assert file.stat().st_size < 45e6
-    x = torch.rand(1, 3, rtdetr.SIDE, rtdetr.SIDE)
-    boxes, scores = onnxruntime.InferenceSession(file).run(None, {"photo": x.numpy()})
+    x = torch.rand(1, 3, plain.side, plain.side)
+    found = torch.from_numpy(np.concatenate(run_onnx(file, x), 1))
     with torch.inference_mode():
-        real_boxes, real_scores = (part.numpy() for part in plain(x))
-    assert boxes.shape == scores.shape == (300, 4)
-    # With random weights the 300 places are nearly tied, so their order can differ a little.
-    np.testing.assert_allclose(np.sort(scores, 0), np.sort(real_scores, 0), atol=0.02)
-    np.testing.assert_allclose(boxes.mean(0), real_boxes.mean(0), atol=0.02)
+        real = torch.cat(plain(x), 1)
+    assert found.shape == real.shape == (336, 8)
+    apart = torch.cdist(found, real, p=float("inf"))  # the order doesn't matter: it is a set
+    assert apart.min(0).values.max() < 0.01 and apart.min(1).values.max() < 0.01
