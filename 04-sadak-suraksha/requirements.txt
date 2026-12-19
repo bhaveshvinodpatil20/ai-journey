@@ -1,8 +1,17 @@
-# Training, tests and demo. On a machine with an NVIDIA GPU, install the CUDA build of
-# PyTorch first (see CONTRIBUTING.md): this file then leaves it alone.
--r app/requirements.txt
+# Data, training and tests. On a machine with an NVIDIA GPU, install the CUDA build of PyTorch
+# first (see CONTRIBUTING.md): this file then leaves it alone. The page in app/ needs nothing.
+accelerate>=1.1
+huggingface_hub>=1.0
+matplotlib>=3.9
 numpy>=2
+onnx>=1.17
+onnxruntime>=1.20
+pandas>=2
+pillow>=11
+pycocotools>=2.0.8
 pytest>=8
+safetensors>=0.5
+scipy>=1.14
 torch>=2.6
 torchvision>=0.21
 transformers>=5
