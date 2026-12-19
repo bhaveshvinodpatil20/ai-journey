@@ -217,3 +217,28 @@ three times zero, and Bhavesh had to fix that too.
 At the end several anchors point at the same pothole. Non-maximum suppression keeps the surest box and deletes the others
 that overlap it by more than half. That is a rule, not something the network learned, and it can go wrong when two
 potholes lie close together.
+
+### Bhavesh explains DETR
+
+> **Draft: rewrite in your own words.** Bhavesh still has to do this without notes.
+
+My SSD fills in a form with thousands of questions and then needs someone to delete the double answers. DETR works more
+like a small team that walks along the road together and comes back with one list.
+
+There are 300 people in that team, the queries. Each one looks at the photo, not everywhere, but at a few spots that they
+choose themselves, and then looks again, three times in all. Between the looks they talk to each other. That is
+attention: "I have the pothole on the left, look for something else." Most of them come back with nothing, and they say
+so.
+
+The trick is in the training. For every photo we make pairs: each real pothole gets exactly one query, so that the total
+cost is as low as possible. The cost is high if the query says the wrong class or if its box is far away. The Hungarian
+algorithm finds the best pairing. Everybody without a partner should have said "nothing". So if two queries report the
+same pothole, one of them is punished, every time. After a while they stop doing it.
+
+That is why DETR needs no anchors, because nobody tells it where to look, and no non-maximum suppression, because
+double answers were already trained away. The order of the list doesn't matter either: it is a set.
+
+It isn't free. The network is nine times as large as mine, and on a phone you feel that. The first DETR also needed
+hundreds of epochs, because in the beginning the pairs change all the time. RT-DETR helps itself: it starts its queries
+at the places that look most promising, and in training it also practises on real boxes that we have shaken a little. And
+ours didn't start from zero: it already knew the 80 things in COCO.
