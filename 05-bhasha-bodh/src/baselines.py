@@ -242,9 +242,9 @@ def save_gru(model: IntentGRU, vocabulary: Vocabulary, folder: Path) -> None:
     (folder / "vocab.json").write_text(words, encoding="utf-8", newline="\n")
 
 
-def load_gru(weights: Path, words: Path) -> tuple[IntentGRU, Vocabulary]:
+def load_gru(weights: str | Path, words: str | Path) -> tuple[IntentGRU, Vocabulary]:
     vocabulary, state = (
-        Vocabulary(json.loads(words.read_text(encoding="utf-8"))),
+        Vocabulary(json.loads(Path(words).read_text(encoding="utf-8"))),
         load_file(weights),
     )
     model = IntentGRU(np.zeros(state["embed.weight"].shape), state["answer.weight"].shape[1] // 2)
