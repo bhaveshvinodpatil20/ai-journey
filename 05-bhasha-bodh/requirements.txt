@@ -1,9 +1,16 @@
-# Training, tests and demo. On a machine with an NVIDIA GPU, install the CUDA build of
-# PyTorch first (see CONTRIBUTING.md): this file then leaves it alone.
--r app/requirements.txt
+# Data, training and tests. On a machine with an NVIDIA GPU, install the CUDA build of PyTorch
+# first (see CONTRIBUTING.md): this file then leaves it alone. The page in app/ needs nothing.
+accelerate>=1.1
+huggingface_hub>=1.0
+matplotlib>=3.11 # the first version that joins Devanagari letters correctly
 numpy>=2
+onnx>=1.17
+onnxruntime>=1.20
+pandas>=2
+pyarrow>=17
 pytest>=8
-datasets>=4
+safetensors>=0.5
 scikit-learn>=1.5
+seqeval>=1.2.2
 torch>=2.6
 transformers>=5

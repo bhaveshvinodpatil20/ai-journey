@@ -1,0 +1,121 @@
+id,hinglish,devanagari,intent
+1,abhi time kya ho raha hai,अभी टाइम क्या हो रहा है,datetime_query
+2,aaj kaun si tarikh hai yaar,आज कौन सी तारीख है यार,datetime_query
+3,hall ki light ko blue kar do,हॉल की लाइट को ब्लू कर दो,iot_hue_lightchange
+4,kamre ki batti ka rang laal karo,कमरे की बत्ती का रंग लाल करो,iot_hue_lightchange
+5,mumbai se pune ki train ticket book karo,मुंबई से पुणे की ट्रेन टिकट बुक करो,transport_ticket
+6,parso ke liye goa ki flight ka ticket kara do,परसों के लिए गोवा की फ्लाइट का टिकट करा दो,transport_ticket
+7,mera khana kab tak pahunchega jo order kiya tha,मेरा खाना कब तक पहुँचेगा जो ऑर्डर किया था,takeaway_query
+8,kya haldiram home delivery karta hai,क्या हल्दीराम होम डिलीवरी करता है,takeaway_query
+9,reliance ka share aaj kitne pe hai,रिलायंस का शेयर आज कितने पे है,qa_stock
+10,tata motors ka stock price batao,टाटा मोटर्स का स्टॉक प्राइस बताओ,qa_stock
+11,hello kaise ho,हेलो कैसे हो,general_greet
+12,namaste good morning,नमस्ते गुड मॉर्निंग,general_greet
+13,is weekend dilli mein kya kya events hain,इस वीकेंड दिल्ली में क्या क्या इवेंट्स हैं,recommendation_events
+14,aas paas koi mela laga hai kya,आस पास कोई मेला लगा है क्या,recommendation_events
+15,ye gaana mujhe bilkul pasand nahi,ये गाना मुझे बिल्कुल पसंद नहीं,music_dislikeness
+16,aisa gana dobara mat bajana bakwas hai,ऐसा गाना दोबारा मत बजाना बकवास है,music_dislikeness
+17,smart plug band kar do,स्मार्ट प्लग बंद कर दो,iot_wemo_off
+18,geyser wala socket off karo,गीज़र वाला सॉकेट ऑफ करो,iot_wemo_off
+19,paneer butter masala kaise banate hain,पनीर बटर मसाला कैसे बनाते हैं,cooking_recipe
+20,mujhe gajar ke halwe ki recipe do,मुझे गाजर के हलवे की रेसिपी दो,cooking_recipe
+21,ek dollar kitne rupaye ka hai,एक डॉलर कितने रुपये का है,qa_currency
+22,100 euro ko rupees mein convert karo,100 यूरो को रुपीज़ में कन्वर्ट करो,qa_currency
+23,office ke raste pe traffic kaisa hai,ऑफिस के रास्ते पे ट्रैफिक कैसा है,transport_traffic
+24,silk board par jaam laga hai kya,सिल्क बोर्ड पर जाम लगा है क्या,transport_traffic
+25,tum khali time mein kya karte ho,तुम खाली टाइम में क्या करते हो,general_quirky
+26,aaj mera din bahut kharab gaya,आज मेरा दिन बहुत खराब गया,general_quirky
+27,kal barish hogi kya,कल बारिश होगी क्या,weather_query
+28,jaipur mein aaj kitni garmi hai,जयपुर में आज कितनी गर्मी है,weather_query
+29,awaaz thodi badha do,आवाज़ थोड़ी बढ़ा दो,audio_volume_up
+30,volume tez karo sunai nahi de raha,वॉल्यूम तेज़ करो सुनाई नहीं दे रहा,audio_volume_up
+31,is email ko mere contacts mein add kar do,इस ईमेल को मेरे कॉन्टैक्ट्स में ऐड कर दो,email_addcontact
+32,priya ka naya email address save karo,प्रिया का नया ईमेल एड्रेस सेव करो,email_addcontact
+33,dominos se ek bada pizza mangwa do,डोमिनोज़ से एक बड़ा पिज़्ज़ा मँगवा दो,takeaway_order
+34,raat ke khane ke liye biryani order karo,रात के खाने के लिए बिरयानी ऑर्डर करो,takeaway_order
+35,rahul ka phone number kya hai,राहुल का फोन नंबर क्या है,email_querycontact
+36,contacts mein se neha ka email id nikalo,कॉन्टैक्ट्स में से नेहा का ईमेल आईडी निकालो,email_querycontact
+37,light thodi aur tez karo,लाइट थोड़ी और तेज़ करो,iot_hue_lightup
+38,kamre ki roshni badha do,कमरे की रोशनी बढ़ा दो,iot_hue_lightup
+39,paas mein koi accha dhaba batao,पास में कोई अच्छा ढाबा बताओ,recommendation_locations
+40,yahan shopping ke liye best jagah kaun si hai,यहाँ शॉपिंग के लिए बेस्ट जगह कौन सी है,recommendation_locations
+41,meri audiobook wahin se chalao jahan chhodi thi,मेरी ऑडियोबुक वहीं से चलाओ जहाँ छोड़ी थी,play_audiobook
+42,premchand ki godan wali audio kitab sunao,प्रेमचंद की गोदान वाली ऑडियो किताब सुनाओ,play_audiobook
+43,shopping list mein doodh aur anda likh lo,शॉपिंग लिस्ट में दूध और अंडा लिख लो,lists_createoradd
+44,ek nayi to do list banao,एक नई टू डू लिस्ट बनाओ,lists_createoradd
+45,aaj ki taaza khabar sunao,आज की ताज़ा खबर सुनाओ,news_query
+46,cricket ki latest news kya hai,क्रिकेट की लेटेस्ट न्यूज़ क्या है,news_query
+47,maine kaun kaun se alarm lagaye hain,मैंने कौन कौन से अलार्म लगाए हैं,alarm_query
+48,subah ka alarm kitne baje ka hai,सुबह का अलार्म कितने बजे का है,alarm_query
+49,smart plug chalu karo,स्मार्ट प्लग चालू करो,iot_wemo_on
+50,kitchen ka socket on kar do,किचन का सॉकेट ऑन कर दो,iot_wemo_on
+51,koi mast joke sunao,कोई मस्त जोक सुनाओ,general_joke
+52,ek chutkula bolo hasne ka man hai,एक चुटकुला बोलो हँसने का मन है,general_joke
+53,secular ka matlab kya hota hai,सेक्युलर का मतलब क्या होता है,qa_definition
+54,gst kya cheez hai samjhao,जीएसटी क्या चीज़ है समझाओ,qa_definition
+55,facebook pe kya chal raha hai aajkal,फेसबुक पे क्या चल रहा है आजकल,social_query
+56,twitter par mujhe kisi ne mention kiya kya,ट्विटर पर मुझे किसी ने मेंशन किया क्या,social_query
+57,gaane ko repeat pe daal do,गाने को रिपीट पे डाल दो,music_settings
+58,playlist shuffle kar do,प्लेलिस्ट शफल कर दो,music_settings
+59,volume ki setting dikhao,वॉल्यूम की सेटिंग दिखाओ,audio_volume_other
+60,awaaz normal level pe kar do,आवाज़ नॉर्मल लेवल पे कर दो,audio_volume_other
+61,kal ki meeting cancel kar do calendar se,कल की मीटिंग कैंसल कर दो कैलेंडर से,calendar_remove
+62,shaam wala event delete karo,शाम वाला इवेंट डिलीट करो,calendar_remove
+63,bedroom ki light dheemi kar do,बेडरूम की लाइट धीमी कर दो,iot_hue_lightdim
+64,roshni thodi kam karo aankhon mein lag rahi hai,रोशनी थोड़ी कम करो आँखों में लग रही है,iot_hue_lightdim
+65,aaj meri kitni meetings hain,आज मेरी कितनी मीटिंग्स हैं,calendar_query
+66,agle hafte mere calendar mein kya hai,अगले हफ्ते मेरे कैलेंडर में क्या है,calendar_query
+67,boss ko mail bhejo ki main aaj nahi aaunga,बॉस को मेल भेजो कि मैं आज नहीं आऊँगा,email_sendemail
+68,amit ke email ka reply kar do thank you,अमित के ईमेल का रिप्लाई कर दो थैंक यू,email_sendemail
+69,robot vacuum chalu kar do,रोबोट वैक्यूम चालू कर दो,iot_cleaning
+70,vacuum cleaner se hall saaf karwao,वैक्यूम क्लीनर से हॉल साफ करवाओ,iot_cleaning
+71,awaaz kam karo bhai,आवाज़ कम करो भाई,audio_volume_down
+72,speaker ka volume thoda neeche karo,स्पीकर का वॉल्यूम थोड़ा नीचे करो,audio_volume_down
+73,radio mirchi lagao,रेडियो मिर्ची लगाओ,play_radio
+74,vividh bharati station chala do,विविध भारती स्टेशन चला दो,play_radio
+75,chawal pakane mein kitna time lagta hai,चावल पकाने में कितना टाइम लगता है,cooking_query
+76,kya dahi ki jagah nimbu daal sakte hain,क्या दही की जगह नींबू डाल सकते हैं,cooking_query
+77,india ke 5 baje london mein kitna time hoga,इंडिया के 5 बजे लंदन में कितना टाइम होगा,datetime_convert
+78,new york aur india ke time mein kitna antar hai,न्यू यॉर्क और इंडिया के टाइम में कितना अंतर है,datetime_convert
+79,25 aur 17 ka jod kitna hota hai,25 और 17 का जोड़ कितना होता है,qa_maths
+80,144 ka square root batao,144 का स्क्वायर रूट बताओ,qa_maths
+81,bathroom ki light band kar do,बाथरूम की लाइट बंद कर दो,iot_hue_lightoff
+82,saari battiyan bujha do,सारी बत्तियाँ बुझा दो,iot_hue_lightoff
+83,kitchen ki light jala do,किचन की लाइट जला दो,iot_hue_lighton
+84,balcony ki batti on karo,बालकनी की बत्ती ऑन करो,iot_hue_lighton
+85,pune jane wali agli train kitne baje hai,पुणे जाने वाली अगली ट्रेन कितने बजे है,transport_query
+86,airport jane ka rasta batao,एयरपोर्ट जाने का रास्ता बताओ,transport_query
+87,ye gaana mujhe bahut accha laga save kar lo,ये गाना मुझे बहुत अच्छा लगा सेव कर लो,music_likeness
+88,yaad rakhna mujhe arijit ke gaane pasand hain,याद रखना मुझे अरिजीत के गाने पसंद हैं,music_likeness
+89,koi naya email aaya hai kya,कोई नया ईमेल आया है क्या,email_query
+90,check karo bank ka mail aaya ki nahi,चेक करो बैंक का मेल आया कि नहीं,email_query
+91,kishore kumar ke gaane bajao,किशोर कुमार के गाने बजाओ,play_music
+92,koi party wala song chalao,कोई पार्टी वाला सॉन्ग चलाओ,play_music
+93,awaaz bilkul band kar do,आवाज़ बिल्कुल बंद कर दो,audio_volume_mute
+94,tv ki awaaz mute kar do,टीवी की आवाज़ म्यूट कर दो,audio_volume_mute
+95,facebook pe status daalo ki main chhutti par hoon,फेसबुक पे स्टेटस डालो कि मैं छुट्टी पर हूँ,social_post
+96,zomato ko tweet karo ki khana thanda tha,ज़ोमैटो को ट्वीट करो कि खाना ठंडा था,social_post
+97,kal subah 6 baje alarm laga do,कल सुबह 6 बजे अलार्म लगा दो,alarm_set
+98,mujhe aadhe ghante baad jaga dena,मुझे आधे घंटे बाद जगा देना,alarm_set
+99,bharat ka sabse bada rajya kaun sa hai,भारत का सबसे बड़ा राज्य कौन सा है,qa_factoid
+100,taj mahal kisne banwaya tha,ताज महल किसने बनवाया था,qa_factoid
+101,monday 10 baje client ke saath meeting rakh do,मंडे 10 बजे क्लाइंट के साथ मीटिंग रख दो,calendar_set
+102,mummy ka birthday calendar mein daal do,मम्मी का बर्थडे कैलेंडर में डाल दो,calendar_set
+103,chalo saanp seedhi khelte hain,चलो साँप सीढ़ी खेलते हैं,play_game
+104,mere saath quiz game khelo,मेरे साथ क्विज़ गेम खेलो,play_game
+105,subah wala alarm hata do,सुबह वाला अलार्म हटा दो,alarm_remove
+106,saare alarm cancel karo,सारे अलार्म कैंसल करो,alarm_remove
+107,kirane ki list se pyaaz hata do,किराने की लिस्ट से प्याज़ हटा दो,lists_remove
+108,purani wali to do list delete kar do,पुरानी वाली टू डू लिस्ट डिलीट कर दो,lists_remove
+109,station ke liye ola bula do,स्टेशन के लिए ओला बुला दो,transport_taxi
+110,mere liye ek cab book karo,मेरे लिए एक कैब बुक करो,transport_taxi
+111,koi acchi si film batao dekhne ke liye,कोई अच्छी सी फिल्म बताओ देखने के लिए,recommendation_movies
+112,pvr mein aaj kaun si movie lagi hai,पीवीआर में आज कौन सी मूवी लगी है,recommendation_movies
+113,ek cup coffee bana do,एक कप कॉफी बना दो,iot_coffee
+114,coffee machine chalu karo,कॉफी मशीन चालू करो,iot_coffee
+115,ye kaun sa gaana chal raha hai,ये कौन सा गाना चल रहा है,music_query
+116,is gaane ka singer kaun hai,इस गाने का सिंगर कौन है,music_query
+117,mera favourite podcast chalao,मेरा फेवरेट पॉडकास्ट चलाओ,play_podcasts
+118,podcast ka agla episode lagao,पॉडकास्ट का अगला एपिसोड लगाओ,play_podcasts
+119,meri shopping list mein kya kya hai,मेरी शॉपिंग लिस्ट में क्या क्या है,lists_query
+120,aaj ki to do list padh ke sunao,आज की टू डू लिस्ट पढ़ के सुनाओ,lists_query
