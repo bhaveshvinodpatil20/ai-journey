@@ -68,7 +68,7 @@ def test_gru_is_the_same_after_saving_and_in_onnx(trained, tmp_path):
 
     vocabulary, _, model, _ = trained
     save_gru(model, vocabulary, tmp_path)
-    again, words = load_gru(tmp_path / "model.safetensors", tmp_path / "vocab.json")
+    again, words = load_gru(*(str(tmp_path / f) for f in ("model.safetensors", "vocab.json")))
     assert words.words == vocabulary.words
     session = onnxruntime.InferenceSession(export_gru(again, tmp_path / "model.onnx"))
     for text in ("मौसम", "बुधवार को सुबह सुबह अलार्म लगा दो भाई"):
