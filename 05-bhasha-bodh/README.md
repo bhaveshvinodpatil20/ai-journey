@@ -158,3 +158,27 @@ two to the last good tag.
 
 Each of us explains the part the **other** person built, in our own words and without notes. If it
 doesn't make sense yet, we go through the code together and write it again.
+
+### Raj explains MuRIL and the transformer
+
+> **Draft: rewrite in your own words.** Raj still has to do this without notes.
+
+My GRU reads a sentence like someone who sees one word at a time through a small hole and has to remember the rest.
+MuRIL puts the whole sentence on the table. Every word looks at every other word and decides whom to listen to.
+
+That is attention. In "बत्ती बंद कर दो", the word "बंद" asks: what is being switched off? "बत्ती" answers best, so "बंद"
+takes in a lot of "बत्ती" and hardly anything of "दो". In "आवाज़ बंद कर दो" the same word listens to "आवाज़" and becomes
+something else. In my word2vec, "बंद" is one point on the map, whatever stands next to it. MuRIL does this in twelve
+rounds, and in every round twelve times side by side, so that different heads can look for different things.
+
+It doesn't work with whole words but with pieces. My list has only the words from our training, and everything else is
+"unknown" to it. MuRIL cuts a rare word into parts that it knows. In front it puts an extra piece, `[CLS]`, that means
+nothing at first. It listens to all the others for twelve rounds, and in the end it holds a summary of the sentence.
+Bhavesh reads only that and turns it into 60 scores.
+
+The real trick is that it didn't start with our 11,514 sentences. Google let it guess hidden words in huge amounts of
+text from 17 languages, part of it in Latin letters. So it knew Hindi before it met our data, and it had also seen
+"subah" and "baje". Bhavesh then trained it a little further on our intents, in small steps, so that it doesn't forget
+what it knows. The word vectors themselves stayed frozen, or it wouldn't have fitted on our graphics card.
+
+It isn't free. MuRIL has 238 million weights, mine has half a million.
