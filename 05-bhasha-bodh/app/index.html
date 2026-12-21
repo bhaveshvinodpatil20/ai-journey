@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhasha Bodh</title>
+<meta name="description" content="Works out what a Hindi or Hinglish sentence asks for, on your own device.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f4f3ef; --card: #ffffff; --ink: #20211f; --soft: #5c5e58; --line: #d6d4cb;
+    --main: #1f4e79; --on-main: #ffffff; --focus: #c2571a; --bar: #9cc3e6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #161715; --card: #20221f; --ink: #f0f0ec; --soft: #abada5; --line: #3b3d38;
+      --main: #9cc9f0; --on-main: #0f2438; --focus: #ffb38a; --bar: #2f5f88;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.5 system-ui, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  }
+  main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  p { margin: .5rem 0; }
+  .soft { color: var(--soft); font-size: .9rem; }
+  fieldset { margin: .75rem 0; padding: 0; border: 0; min-width: 0; }
+  legend, .label { padding: 0; color: var(--soft); font-size: .9rem; }
+  .choices { display: flex; gap: .5rem; }
+  .choices label { flex: 1; min-width: 0; cursor: pointer; }
+  .choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choices label > span {
+    display: block; height: 100%; padding: .4rem .6rem; text-align: center; line-height: 1.3;
+    border: 2px solid var(--line); border-radius: .75rem;
+  }
+  .choices small { display: block; color: var(--soft); font-weight: 400; }
+  .choices input:checked + span { border-color: var(--main); box-shadow: inset 0 0 0 1px var(--main); font-weight: 600; }
+  form { display: flex; gap: .5rem; margin: .25rem 0 .75rem; }
+  #text {
+    flex: 1; min-width: 0; min-height: 3.25rem; padding: .5rem .75rem; border: 2px solid var(--line);
+    border-radius: .75rem; background: var(--card); color: inherit; font: inherit;
+  }
+  form button {
+    padding: .5rem 1.1rem; border: 0; border-radius: .75rem; background: var(--main); color: var(--on-main);
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .examples { display: flex; flex-wrap: wrap; gap: .5rem; margin: .25rem 0 .75rem; }
+  .examples button {
+    min-height: 2.75rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 1.4rem;
+    background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer;
+  }
+  :disabled, input:disabled + span { opacity: .55; cursor: default; }
+  input:focus-visible + span, button:focus-visible, #text:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  #answers { list-style: none; margin: .75rem 0; padding: .25rem 1rem; border-radius: .75rem; background: var(--card); }
+  #answers li { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; padding: .6rem 0; }
+  #answers li + li { border-top: 1px solid var(--line); }
+  #answers li:first-child b { font-size: 1.15rem; }
+  #answers b { font-weight: 600; line-height: 1.35; }
+  #answers li:not(:first-child) b { font-weight: 400; }
+  #answers .share { font-variant-numeric: tabular-nums; }
+  #answers code { color: var(--soft); font-size: .8rem; }
+  #answers .bar { grid-column: 1 / -1; height: .4rem; margin-top: .3rem; border-radius: .2rem; background: var(--line); overflow: hidden; }
+  #answers .bar i { display: block; height: 100%; border-radius: .2rem; background: var(--main); }
+  .note { margin: 1rem 0 .5rem; padding: .6rem .8rem; border-left: 4px solid var(--focus); background: var(--card); border-radius: 0 .5rem .5rem 0; }
+  [hidden] { display: none !important; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bhasha Bodh <span lang="hi">भाषा बोध</span></h1>
+  <p>Works out what a request in Hindi or Hinglish is asking for.<br>
+    <span lang="hi">हिंदी या Hinglish में लिखा वाक्य क्या चाहता है, यह पहचानता है।</span></p>
+
+  <fieldset>
+    <legend>Which model reads?</legend>
+    <div class="choices">
+      <label><input type="radio" name="model" value="gru" checked><span>Small and fast<small>GRU, 1 MB, Devanagari only</small></span></label>
+      <label><input type="radio" name="model" value="muril"><span>Also reads Hinglish<small>MuRIL, 143 MB: use Wi-Fi</small></span></label>
+    </div>
+  </fieldset>
+
+  <label class="label" for="text"><span lang="hi">वाक्य लिखें</span> · Type a request</label>
+  <form id="form">
+    <input id="text" type="text" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="कल सुबह छह बजे अलार्म लगा दो">
+    <button id="go" disabled><span lang="hi">पूछें</span> · Ask</button>
+  </form>
+  <p id="status" class="soft" role="status">Loading the model…</p>
+
+  <section id="result" aria-label="Result" hidden>
+    <p id="script" class="note" hidden><strong>The small model only reads Devanagari.</strong> Its answer to this sentence is a guess. For Hinglish, choose MuRIL above.<br>
+      <span lang="hi">छोटा मॉडल सिर्फ़ देवनागरी पढ़ता है। Hinglish के लिए ऊपर MuRIL चुनें।</span></p>
+    <ol id="answers"></ol>
+    <p id="unsure" class="soft" hidden>Not sure: no answer has reached 50%. <span lang="hi">मॉडल को पक्का पता नहीं है।</span></p>
+  </section>
+
+  <p class="soft">Or try one of these:</p>
+  <div id="examples" class="examples">
+    <button type="button" lang="hi">कल मौसम कैसा रहेगा</button>
+    <button type="button" lang="hi">रसोई की बत्ती बंद कर दो</button>
+    <button type="button" lang="hi">लता मंगेशकर का गाना सुनाओ</button>
+    <button type="button" lang="hi">पुणे के लिए ट्रेन का टिकट बुक करो</button>
+    <button type="button" lang="hi-Latn">subah 7 baje ka alarm laga do</button>
+    <button type="button" lang="hi-Latn">kal mausam kaisa rahega</button>
+    <button type="button" lang="hi-Latn">mummy ko email bhej do</button>
+    <button type="button" lang="hi-Latn">koi accha sa joke sunao</button>
+  </div>
+
+  <p class="note"><strong>This is a demo.</strong> It only names the request and doesn't carry it out. It knows 60 requests to a voice assistant, such as alarms, music and weather, and it always answers with one of them, even if you ask for something else.<br>
+    <span lang="hi"><strong>यह एक डेमो है।</strong> यह सिर्फ़ बताता है कि वाक्य क्या चाहता है, काम नहीं करता। यह 60 तरह के अनुरोध जानता है और हमेशा उन्हीं में से एक चुनता है।</span></p>
+  <p class="soft">Your text stays on this device and is never uploaded.</p>
+  <p class="soft">About the models: <a href="https://huggingface.co/ai-journey-india/bhasha-bodh-gru" target="_blank" rel="noopener">GRU</a> ·
+    <a href="https://huggingface.co/ai-journey-india/bhasha-bodh-muril" target="_blank" rel="noopener">MuRIL</a> ·
+    <a href="https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/05-bhasha-bodh" target="_blank" rel="noopener">How it works</a> ·
+    <a href="https://huggingface.co/spaces/ai-journey-india/bhasha-bodh/discussions" target="_blank" rel="noopener">Tell us about a wrong answer</a></p>
+  <p class="soft">Trained on <a href="https://huggingface.co/datasets/AmazonScience/massive" target="_blank" rel="noopener">MASSIVE</a> by Amazon,
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The names of the requests are ours.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
