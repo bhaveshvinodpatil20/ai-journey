@@ -55,9 +55,13 @@ def build_classifier() -> nn.Module:
 
 
 def build_tagger(tags: Sequence[str]) -> nn.Module:
+    """Without MuRIL's last layer. It makes all words of a sentence look nearly the same: their
+    vectors have a cosine similarity of 0.97, against 0.34 one layer earlier. With it, our first
+    training learned nothing but "no slot anywhere"."""
     model = AutoModelForTokenClassification.from_pretrained(
         BASE,
         revision=REVISION,
+        num_hidden_layers=11,
         num_labels=len(tags),
         id2label=dict(enumerate(tags)),
         label2id={tag: i for i, tag in enumerate(tags)},
