@@ -182,3 +182,27 @@ text from 17 languages, part of it in Latin letters. So it knew Hindi before it 
 what it knows. The word vectors themselves stayed frozen, or it wouldn't have fitted on our graphics card.
 
 It isn't free. MuRIL has 238 million weights, mine has half a million.
+
+### Bhavesh explains embeddings and the GRU
+
+> **Draft: rewrite in your own words.** Bhavesh still has to do this without notes.
+
+A computer can't read "सोमवार". The simplest way out is to give every word its own box and count what is in the boxes.
+That is TF-IDF, and it works surprisingly well. But the box for "सोमवार" is as far from "मंगलवार" as from "पिज़्ज़ा". What
+the model learns about Monday doesn't help it with Tuesday.
+
+An embedding is a map instead of boxes. Every word is a place, with 100 numbers instead of two. Raj built the map with a
+guessing game: here is a word, which of these eleven stood next to it? Weekdays stand next to the same words, so they end
+up in the same corner. Nobody wrote down what a weekday is. You know a word by the company it keeps.
+
+A sentence is several points on that map. If you just take the middle of them, you get mush, and that did worse than
+counting. The GRU walks from word to word instead and carries a notebook with 128 numbers. At every word two gates decide:
+how much of the old page do I keep, and how much do I write new? At "को" it hardly changes anything. At "अलार्म" it writes
+a lot. So it can hold on to something important until the end of the sentence, which a simple RNN would have forgotten.
+
+Raj sends two of them through the sentence, one from each side, because in Hindi the verb comes last: whether I should set
+the alarm or delete it only shows at the end. From all the pages he keeps the largest value of each number, and one last
+layer turns that into 60 scores.
+
+Its weak spot is the list of words. It knows 3,160 of them, nearly all in Devanagari. "subah" isn't on it, and then the
+GRU sees the same grey dot for every word.
