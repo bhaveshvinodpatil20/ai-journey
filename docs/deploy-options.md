@@ -5,9 +5,9 @@
 
 | Project | Demo | Where |
 |---|---|---|
-| 01 Akshar, 02 Fasal Doctor, 03 Kolam Kala, 04 Sadak Suraksha | A static page. The model runs in the visitor's browser | [ai-journey-india](https://huggingface.co/ai-journey-india) |
+| 01 Akshar, 02 Fasal Doctor, 03 Kolam Kala, 04 Sadak Suraksha, 05 Bhasha Bodh | A static page. The model runs in the visitor's browser | [ai-journey-india](https://huggingface.co/ai-journey-india) |
 | 06 Samvidhan Saathi, 07 Awaaz, 09 Kisan Mitra | A Gradio Space on ZeroGPU | Raj's account, [rajpatil1390](https://huggingface.co/rajpatil1390) |
-| 05 Bhasha Bodh, 08 Dabbawala DQN | Not decided. Try a static page first | |
+| 08 Dabbawala DQN | Not decided. Try a static page first | |
 
 **All models and model cards stay in the ai-journey-india organisation**, whoever hosts the demo. The organisation's card
 links to every demo.
