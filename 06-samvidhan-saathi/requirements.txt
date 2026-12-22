@@ -1,9 +1,9 @@
 # Data, search, the language model and tests. On a machine with an NVIDIA GPU, install the CUDA build
 # of PyTorch first (see CONTRIBUTING.md): this file then leaves it alone.
 -r app/requirements.txt
-numpy>=2
+bitsandbytes>=0.45 # the language model in 4-bit on a 4 GB laptop GPU
+matplotlib>=3.11
 pandas>=2
 pdfplumber>=0.11 # reads the official PDF
 pytest>=8
 torch>=2.6
-transformers>=5
