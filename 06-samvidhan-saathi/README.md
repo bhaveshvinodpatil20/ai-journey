@@ -228,4 +228,23 @@ question in Hindi finds nothing at all.
 
 ### Bhavesh explains embeddings and RAG
 
-TODO
+> **Draft: rewrite in your own words.** Bhavesh still has to do this without notes.
+
+My BM25 looks for the same words. Raj's search looks for the same meaning. A model called e5 turns every piece of the
+Constitution into 384 numbers, a place on a map, and it learned from texts in a hundred languages which ones belong
+together. So "राज्यपाल" lands close to "Governor" although they share no letter. The question gets its 384 numbers too,
+and the pieces closest to it win: the cosine measures how much two of them point the same way. Raj also asks my BM25 and
+merges the two lists by their ranks, so a piece that both like comes first. Then a small reranker reads the question
+together with each of the top twenty pieces and sorts them again, which is slower but sharper than comparing two lists of
+numbers made apart.
+
+Then a language model writes the answer. It doesn't read words but tokens, pieces of words, and Hindi needs more of them
+than English, so a Hindi answer takes longer. It can only look at what fits into its context window: the rules, the four
+pieces that the search found, and the question. It writes one token at a time, and at each step every token in its list
+has a probability. The temperature decides how adventurous the choice is. Raj always takes the most likely token, so the
+same question always gets the same answer.
+
+The rules say: use only these Articles, put [Art. N] after every sentence, answer in the language of the question, and if
+the Articles don't answer it, say exactly this one sentence. That is RAG: first retrieve, then generate from what was
+retrieved. The model can still add something that isn't in the text, which is why we check its answers against the quoted
+Articles by hand.
