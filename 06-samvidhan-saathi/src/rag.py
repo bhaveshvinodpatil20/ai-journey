@@ -262,18 +262,12 @@ class Generator:
             )
             kwargs["dtype"] = torch.float16
             kwargs["device_map"] = {"": 0}
-        # Qwen3.5 has fast kernels for its linear attention on the Hub. They need Triton, which our
-        # Windows laptop lacks, so we only try them on the Space, and fall back if they don't load.
-        try:
-            self.model = AutoModelForCausalLM.from_pretrained(
-                model_id, revision=revision, use_kernels=not four_bit, **kwargs
-            )
-        except Exception:  # noqa: BLE001: any failure to load a kernel
-            if four_bit:
-                raise
-            self.model = AutoModelForCausalLM.from_pretrained(
-                model_id, revision=revision, use_kernels=False, **kwargs
-            )
+        # Qwen3.5 has fast kernels for its linear attention on the Hub. We don't use them: they need
+        # Triton, which our Windows laptop lacks, and PyTorch's own code is fast enough on the Space
+        # (about 26 tokens a second).
+        self.model = AutoModelForCausalLM.from_pretrained(
+            model_id, revision=revision, use_kernels=False, **kwargs
+        )
         if not four_bit:
             self.model = self.model.to(device)
         self.model.eval()
