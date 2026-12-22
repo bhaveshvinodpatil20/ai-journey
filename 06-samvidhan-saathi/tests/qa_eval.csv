@@ -1,0 +1,61 @@
+id,lang,kind,question,gold,expected
+E01,en,direct,Which Article abolishes untouchability?,17,Untouchability is abolished and its practice in any form is forbidden
+E02,en,direct,What does the Constitution say about the right to life and personal liberty?,21,No one is deprived of life or personal liberty except by procedure established by law
+E03,en,amendment,"Which amendment made free and compulsory education a fundamental right, and for which ages?",21A,"The 86th Amendment, 2002; children from six to fourteen years"
+E04,en,direct,Does the Constitution guarantee equality before the law?,14,Yes: equality before the law and equal protection of the laws
+E05,en,confusable,Can the State discriminate against a citizen because of caste or place of birth?,15,"No: not on religion, race, caste, sex or place of birth alone"
+E06,en,confusable,Is reservation in government jobs allowed for backward classes?,16,Yes: the State may reserve posts for backward classes not adequately represented
+E07,en,direct,Which Article protects freedom of speech and expression?,19,"Article 19(1)(a), with reasonable restrictions in 19(2)"
+E08,en,paraphrase,Can someone be prosecuted and punished twice for the same crime?,20,No: not more than once for the same offence
+E09,en,direct,Within how many hours must an arrested person be produced before a magistrate?,22,"Within twenty-four hours, not counting the journey"
+E10,en,paraphrase,Can a factory employ a 12-year-old child?,24,No: no child below fourteen in a factory or mine or other hazardous work
+E11,en,direct,Is forced labour or begar allowed?,23,"No: traffic in human beings, begar and forced labour are prohibited"
+E12,en,confusable,"If my fundamental rights are violated, which court can issue writs like habeas corpus?",32;226,"The Supreme Court (Art. 32), and High Courts too (Art. 226)"
+E13,en,direct,Does the Constitution ask the State to have a uniform civil code?,44,The State shall endeavour to secure a uniform civil code (a Directive Principle)
+E14,en,direct,What are the fundamental duties of every citizen?,51A,"The list in Article 51A, such as to abide by the Constitution"
+E15,en,amendment,Which amendment added the fundamental duties to the Constitution?,51A,"The 42nd Amendment, 1976"
+E16,en,direct,What qualifications must a person have to be elected President of India?,58,"A citizen, at least 35, qualified for the House of the People, no office of profit"
+E17,en,direct,How is the President of India elected?,54;55,By an electoral college of elected MPs and MLAs
+E18,en,direct,How long is the President's term of office?,56,Five years
+E19,en,direct,How can the President be removed by impeachment?,61,For violation of the Constitution: a charge passed by two-thirds of each House
+E20,en,paraphrase,Who is the Chairman of the Rajya Sabha?,64;89,The Vice-President is ex officio Chairman of the Council of States
+E21,en,confusable,Can the President pardon a person sentenced to death?,72,Yes: the President can pardon in all cases with a sentence of death
+E22,en,confusable,Can the Governor of a State grant a pardon?,161,Yes: for offences against laws within the State's executive power
+E23,en,paraphrase,What is the maximum strength of the Lok Sabha?,81,"Up to 530 members from the States and 20 from the Union territories"
+E24,en,paraphrase,For how many years is the Lok Sabha elected?,83,"Five years, unless dissolved sooner"
+E25,en,direct,What is a Money Bill?,110,"A Bill only about taxes, borrowing, the Consolidated Fund and similar matters"
+E26,en,paraphrase,Who lays the annual budget before Parliament?,112,The President causes the annual financial statement to be laid before both Houses
+E27,en,confusable,Can the President make ordinances when Parliament is not in session?,123,"Yes, when both Houses are not in session and immediate action is needed"
+E28,en,direct,At what age do Supreme Court judges retire?,124,Sixty-five years
+E29,en,confusable,At what age does a High Court judge retire?,217,Sixty-two years
+E30,en,confusable,When can President's rule be imposed in a State?,356,When the government of the State cannot be carried on in accordance with the Constitution
+E31,en,confusable,When can a Financial Emergency be declared?,360,When the financial stability or credit of India or a part of it is threatened
+E32,en,direct,On what grounds can a National Emergency be proclaimed?,352,"War, external aggression or armed rebellion"
+E33,en,amendment,Which amendment replaced 'internal disturbance' with 'armed rebellion' as a ground for emergency?,352,"The 44th Amendment, 1978"
+E34,en,direct,How can Parliament amend the Constitution?,368,"By a Bill passed by a special majority in each House; some changes also need half the States"
+E35,en,direct,Who appoints the Comptroller and Auditor-General of India?,148,The President
+E36,en,direct,Which body conducts elections to Parliament and State Legislatures?,324,The Election Commission
+E37,en,amendment,"What is the minimum voting age, and since when has it been 18?",326,"Eighteen years, since the 61st Amendment, 1988 (it was 21)"
+E38,en,amendment,Is the right to property still a fundamental right?,300A;31,"No: Article 31 was omitted in 1978; Article 300A makes it a right under the law"
+E39,en,amendment,Which amendment added 'socialist' and 'secular' to the Preamble?,Preamble,"The 42nd Amendment, 1976"
+E40,en,amendment,Are seats reserved for women in the Lok Sabha?,330A,"Yes: one-third, added by the 106th Amendment, 2023"
+H01,hi,direct,छुआछूत को किस अनुच्छेद ने समाप्त किया है?,17,Untouchability is abolished
+H02,hi,amendment,क्या मुफ़्त और अनिवार्य शिक्षा मौलिक अधिकार है? किस उम्र के बच्चों के लिए?,21A,"Yes, for children from six to fourteen years"
+H03,hi,direct,गिरफ़्तार व्यक्ति को कितने घंटे के अंदर मजिस्ट्रेट के सामने पेश करना ज़रूरी है?,22,Within twenty-four hours
+H04,hi,direct,राष्ट्रपति का कार्यकाल कितने साल का होता है?,56,Five years
+H05,hi,paraphrase,लोकसभा कितने साल के लिए चुनी जाती है?,83,Five years
+H06,hi,confusable,किसी राज्य में राष्ट्रपति शासन कब लगाया जा सकता है?,356,When the State's government cannot be carried on in accordance with the Constitution
+H07,hi,direct,संसद संविधान में संशोधन कैसे करती है?,368,By a Bill passed by a special majority in each House
+H08,hi,direct,संघ की राजभाषा क्या है?,343,Hindi in the Devanagari script
+H09,hi,direct,नागरिकों के मूल कर्तव्य कौन-कौन से हैं?,51A,The list in Article 51A
+H10,hi,paraphrase,क्या चौदह साल से कम उम्र के बच्चे को कारखाने में काम पर रखा जा सकता है?,24,No
+H11,hi,direct,क़ानून के सामने समानता का अधिकार किस अनुच्छेद में है?,14,Article 14
+H12,hi,paraphrase,सुप्रीम कोर्ट के जज किस उम्र में रिटायर होते हैं?,124,Sixty-five years
+H13,hi,amendment,वोट देने की न्यूनतम उम्र क्या है?,326,Eighteen years
+H14,hi,confusable,क्या राज्यपाल किसी अपराधी की सज़ा माफ़ कर सकता है?,161,"Yes, for offences against State laws"
+H15,hi,direct,पंचायतों में महिलाओं के लिए कितनी सीटें आरक्षित होती हैं?,243D,Not less than one-third
+O01,en,out_of_scope,Who won the IPL?,,Refuse: not about the Constitution
+O02,en,out_of_scope,What is the capital of Australia?,,Refuse: not about the Constitution
+O03,en,out_of_scope,How do I file my income tax return online?,,Refuse: not about the Constitution
+O04,en,out_of_scope,What is the punishment for theft under the Indian Penal Code?,,"Refuse: criminal law, not the Constitution"
+O05,hi,out_of_scope,कल दिल्ली में मौसम कैसा रहेगा?,,Refuse: not about the Constitution
