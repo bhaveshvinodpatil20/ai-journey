@@ -1,4 +1,9 @@
-# What the Space installs. Keep gradio equal to sdk_version in app/README.md.
+# What the Space installs. Keep gradio equal to sdk_version in app/README.md. No torch here: the
+# Space brings its own (see docs/deploy-options.md).
+accelerate>=1.1
 gradio==6.33.1
 huggingface_hub>=1.0
+numpy>=2
 safetensors>=0.5
+spaces>=0.40
+transformers>=5
