@@ -6,15 +6,17 @@
 | Project | Demo | Where |
 |---|---|---|
 | 01 Akshar, 02 Fasal Doctor, 03 Kolam Kala, 04 Sadak Suraksha, 05 Bhasha Bodh | A static page. The model runs in the visitor's browser | [ai-journey-india](https://huggingface.co/ai-journey-india) |
-| 06 Samvidhan Saathi, 07 Awaaz, 09 Kisan Mitra | A Gradio Space on ZeroGPU | Raj's account, [rajpatil1390](https://huggingface.co/rajpatil1390) |
+| 06 Samvidhan Saathi, 09 Kisan Mitra | A Gradio Space on ZeroGPU | Raj's account, [rajpatil1390](https://huggingface.co/rajpatil1390) |
+| 07 Awaaz | Not decided: Raj's two ZeroGPU places are taken by 06 and 09 | |
 | 08 Dabbawala DQN | Not decided. Try a static page first | |
 
 **All models and model cards stay in the ai-journey-india organisation**, whoever hosts the demo. The organisation's card
 links to every demo.
 
-> **Open: 06, 07 and 09 are three Spaces, but a free account may host only two on ZeroGPU.** 06 and 07 fit. Before 09
-> starts we have to choose: host it on Bhavesh's account (not tested yet), pay for PRO ($9 a month, up to 10 Spaces), or let
-> 09 take the place of 06 or 07. A test Space on ZeroGPU takes a place too, so delete it first.
+> **Decided on 2026-12-22: a free account may host only two Spaces on ZeroGPU,** and Hugging Face refused a third ("Free
+> users are limited to 2 ZeroGPU Spaces"). We deleted our two test Spaces. Raj's two places go to 06, published, and to 09.
+> 07 still needs a home: a static page with Whisper tiny, Bhavesh's account (not tested yet), or PRO ($9 a month, up to 10
+> Spaces).
 
 ## Why
 
@@ -55,6 +57,12 @@ def transcribe(audio): ...
 
 - **Only functions that use the GPU get `@spaces.GPU`.** Searching the Constitution with BM25, cleaning text or checking
   the input runs on the CPU and costs no quota. On our own computers the decorator does nothing.
+- **But don't run a PyTorch model on the CPU next to one on the GPU.** In 06 the language model sat on ZeroGPU's `cuda` and
+  the small search model ran on the CPU. Every call then failed in the GPU worker with "No CUDA GPUs are available". With
+  every model on `cuda` and search and answer in one `@spaces.GPU` function, it works. We found this with small test apps,
+  one change at a time.
+- **Ask for ZeroGPU when you create the Space** (`space_hardware="zero-a10g"`). Without it the Space starts on a CPU, which
+  a free account may not have for Gradio, and Hugging Face refuses to create it.
 - **Don't pin our torch version.** The Space brings its own. The newest on its list is 2.13.0, and we train with 2.14.1.
 - **Use the Space's Python,** 3.12.12 or 3.10.13.
 
