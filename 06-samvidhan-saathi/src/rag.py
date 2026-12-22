@@ -29,7 +29,7 @@ INDEX_REPO = "ai-journey-india/samvidhan-saathi-index"
 INDEX_VERSION = "v0.1.0"
 
 MODES = ("bm25", "dense", "hybrid", "hybrid+rerank")
-DEFAULT_MODE = "hybrid"  # what the app uses: chosen in 03_evaluation.ipynb
+DEFAULT_MODE = "hybrid+rerank"  # what the app uses: chosen in 03_evaluation.ipynb
 
 
 def is_hindi(text: str) -> bool:
