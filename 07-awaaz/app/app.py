@@ -1,58 +1,169 @@
-"""Gradio demo for Awaaz, built to run as a Hugging Face Space."""
+"""Awaaz: speak Hindi and read it in Devanagari, with an English translation if you like.
 
-import sys
-from pathlib import Path
+Runs as a Gradio Space on ZeroGPU. This folder is all that the Space gets, so nothing here is
+imported from the rest of the repo.
+"""
+
+import logging
+import math
+import os
+import time
+
+try:
+    import spaces  # on ZeroGPU this has to come before torch
+except ImportError:  # only needed on Hugging Face
+    spaces = None
 
 import gradio as gr
+import numpy as np
 
-# A Space starts this file directly, so make `src` and `common` importable.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ON_SPACE = bool(os.getenv("SPACE_ID"))
+RATE = 16_000
+MAX_SECONDS = 30  # Whisper hears 30 seconds at a time
+MIN_SECONDS = 0.5
+GPU_SECONDS = 20  # the most that one recording may take on the GPU
+MAX_NEW_TOKENS = 444  # 448 are possible, and four of them are Whisper's task tokens
 
-from common import get_logger, record_feedback, timed  # noqa: E402
-from src.predictor import ModelNotReadyError, Predictor  # noqa: E402
-from src.settings import Settings  # noqa: E402
+FINE_TUNED, BASELINE = "Fine-tuned (Whisper small + LoRA)", "Baseline (Whisper base)"
+MODELS = {
+    # MODEL_DIR: a folder that 02_whisper_lora.ipynb saved, to try a model before it is published
+    FINE_TUNED: (os.getenv("MODEL_DIR") or "ai-journey-india/awaaz-whisper-small-hi", "v0.1.0"),
+    BASELINE: ("openai/whisper-base", "e37978b90ca9030d5170a5c07aadb050351a65bb"),
+}
 
-settings = Settings.from_env()
-log = get_logger("awaaz.app", settings.log_level)
-predictor = Predictor(settings)
+log = logging.getLogger("awaaz.app")
+logging.basicConfig(level=logging.INFO)
+loaded: dict = {}
 
 
-def run(value: str | None):
-    """Return the prediction and a short status line."""
-    if not value:
-        return None, "Record or upload some speech first."
+def load(name: str):
+    if name not in loaded:
+        import torch
+        from transformers import WhisperForConditionalGeneration, WhisperProcessor
+
+        repo, revision = MODELS[name]
+        options = {} if os.path.isdir(repo) else {"revision": revision}
+        device = "cuda" if ON_SPACE or torch.cuda.is_available() else "cpu"
+        dtype = torch.float16 if device == "cuda" else torch.float32
+        model = WhisperForConditionalGeneration.from_pretrained(repo, dtype=dtype, **options)
+        model.generation_config.max_length = None  # we set max_new_tokens ourselves
+        loaded[name] = (WhisperProcessor.from_pretrained(repo, **options), model.to(device).eval())
+    return loaded[name]
+
+
+if ON_SPACE:  # at the start and all on the GPU, not on the first recording: ZeroGPU asks for this
+    for model_name in MODELS:
+        load(model_name)
+
+
+def on_gpu(duration: int):
+    """@spaces.GPU on ZeroGPU; nothing at all anywhere else."""
+    return spaces.GPU(duration=duration) if spaces is not None else (lambda f: f)
+
+
+@on_gpu(duration=GPU_SECONDS)
+def listen(audio: np.ndarray, name: str, translate: bool) -> tuple[list[str], float]:
+    """Everything that uses the GPU, in one call: the Hindi text and, if asked, the English one."""
+    import torch
+
+    start = time.perf_counter()
+    processor, model = load(name)
+    inputs = processor(audio, sampling_rate=RATE, return_tensors="pt", return_attention_mask=True)
+    texts = []
+    for task in ("transcribe", "translate")[: 1 + translate]:
+        with torch.inference_mode():
+            tokens = model.generate(
+                inputs.input_features.to(model.device, model.dtype),
+                attention_mask=inputs.attention_mask.to(model.device),
+                language="hi",
+                task=task,
+                num_beams=1,
+                do_sample=False,
+                max_new_tokens=MAX_NEW_TOKENS,
+            )
+        texts.append(processor.batch_decode(tokens, skip_special_tokens=True)[0].strip())
+    return texts, time.perf_counter() - start
+
+
+def prepare(recording: tuple[int, np.ndarray]) -> np.ndarray:
+    """What Gradio gives us (any rate, whole numbers, maybe stereo) -> 16 kHz, one channel."""
+    from scipy.signal import resample_poly
+
+    rate, audio = recording
+    if np.issubdtype(audio.dtype, np.integer):
+        audio = audio / np.iinfo(audio.dtype).max
+    audio = np.asarray(audio, dtype=np.float32)
+    if audio.ndim == 2:
+        audio = audio.mean(axis=1)
+    if rate != RATE and len(audio):
+        divisor = math.gcd(rate, RATE)
+        audio = resample_poly(audio, RATE // divisor, rate // divisor)
+    return audio.astype(np.float32)
+
+
+NO_GPU = (
+    "The GPU isn't available right now. Your free daily GPU time may be used up; logging in to "
+    "Hugging Face gives more. · अभी GPU उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।"
+)
+
+
+def run(recording, name: str, translate: bool):
+    """Return the Hindi text, the English text and one line about the run."""
+    if recording is None:
+        return "", "", "Record or upload some speech first. · पहले कुछ बोलें या फ़ाइल चुनें।"
+    rate, samples = recording
+    seconds = len(samples) / rate
+    if seconds < MIN_SECONDS:
+        return "", "", "That was too short. · रिकॉर्डिंग बहुत छोटी है।"
+    if seconds > MAX_SECONDS:
+        return (
+            "",
+            "",
+            (f"Please keep it under {MAX_SECONDS} seconds. · कृपया {MAX_SECONDS} सेकंड से कम बोलें।"),
+        )
+    audio = prepare(recording)
+    if np.abs(audio).max() < 0.005:  # Whisper invents words when it hears nothing
+        return "", "", "I can't hear anything. Is the microphone on? · कुछ सुनाई नहीं दिया।"
+    log.info("%.1f s of speech, %s, translate=%s", seconds, name, translate)  # never the words
     try:
-        if not predictor.ready:
-            predictor.load()
-        with timed("predict", log) as t:
-            result = predictor.predict(Path(value).read_bytes())
-    except ModelNotReadyError as exc:
-        log.warning("no model: %s", exc)
-        return None, "The model is not published yet. Please come back soon."
-    return result, f"Model {settings.model_version} answered in {t.ms:.0f} ms"
+        texts, took = listen(audio, name, bool(translate))
+    except Exception as error:  # the visitor's daily GPU time is used up, or the queue is full
+        log.warning("listening failed: %s", type(error).__name__)
+        return "", "", NO_GPU
+    status = f"{seconds:.1f} s of speech, {took:.1f} s of work. Check the text before you use it."
+    return texts[0], texts[1] if len(texts) > 1 else "", status
 
 
-def send_feedback(helpful: bool, comment: str):
-    record_feedback("awaaz", helpful, comment)
-    return "Thank you!", ""
-
-
-with gr.Blocks(title="Awaaz") as demo:
-    gr.Markdown("# Awaaz")
-    gr.Markdown("Turns spoken Hindi into text.")
-    value = gr.Audio(sources=["microphone", "upload"], type="filepath", label="Speech")
-    button = gr.Button("Check", variant="primary")
-    status = gr.Markdown()
-    result = gr.JSON(label="Result")
-    button.click(run, value, [result, status])
-
-    comment = gr.Textbox(label="Was this right? Tell us more (optional, no personal details)")
+with gr.Blocks(title="Awaaz", delete_cache=(60, 300)) as demo:
+    gr.Markdown(
+        "# Awaaz · आवाज़\n"
+        "Speak Hindi, or upload a recording, and read it in Devanagari.  \n"
+        "हिंदी में बोलें या रिकॉर्डिंग चुनें, और उसे देवनागरी में पढ़ें।\n\n"
+        "**Audio isn't stored.** Your recording is sent to this Space and turned into text; its "
+        "temporary copy is deleted within a few minutes. · "
+        "**आपकी आवाज़ सहेजी नहीं जाती।**"
+    )
     with gr.Row():
-        yes = gr.Button("Yes")
-        no = gr.Button("No")
-    thanks = gr.Markdown()
-    yes.click(lambda c: send_feedback(True, c), comment, [thanks, comment])
-    no.click(lambda c: send_feedback(False, c), comment, [thanks, comment])
+        with gr.Column():
+            recording = gr.Audio(
+                sources=["microphone", "upload"],
+                type="numpy",
+                label=f"Your voice · आपकी आवाज़ (up to {MAX_SECONDS} s)",
+            )
+            model_choice = gr.Radio(list(MODELS), value=FINE_TUNED, label="Model")
+            translate = gr.Checkbox(label="Translate to English too · अंग्रेज़ी अनुवाद भी")
+            button = gr.Button("Write it down · लिखो", variant="primary")
+        with gr.Column():
+            hindi = gr.Textbox(label="Hindi · हिंदी", lines=4, buttons=["copy"])
+            english = gr.Textbox(label="English", lines=4, buttons=["copy"])
+            status = gr.Markdown()
+    button.click(run, [recording, model_choice, translate], [hindi, english, status])
+    gr.Markdown(
+        "It makes mistakes, above all with names, numbers and noise.  \n"
+        "Built by Raj Patil and Bhavesh Patil as part of [ai-journey]"
+        "(https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/07-awaaz). Model card: "
+        "[awaaz-whisper-small-hi](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi)."
+    )
 
 if __name__ == "__main__":
     demo.launch()
