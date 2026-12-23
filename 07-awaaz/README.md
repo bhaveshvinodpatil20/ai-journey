@@ -1,34 +1,115 @@
 # 07 · Awaaz: Hindi speech to text
 
-Turns spoken Hindi into text.
+Speak Hindi and read it in Devanagari.
 
-**Status:** not started · **Demo:** TODO · **Model:** TODO
+**Status:** models published, `v0.1.0`; the demo goes up when this is merged · **Demo:** [try it](https://huggingface.co/spaces/Bhavesh2039/awaaz) · **Models:** [Whisper small for Hindi](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi) · [only the LoRA adapter](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi-lora)
 
 **Baseline and demo app:** Raj · **Challenger, evaluation and README:** Bhavesh
+
+> **The main lesson:** a little of the right data beats a lot of the wrong. Whisper has heard 680,000 hours of speech, but only 12
+> of them were Hindi written down as Hindi. Its small versions hear Hindi and write it in Latin letters. With 6.7 more hours and
+> 1.4% extra weights, trained in 27 minutes on a laptop, the word error rate falls from 0.81 to 0.26.
+
+## Results
+
+All on the same clips, with the same normaliser, on the same laptop (RTX 3050 Ti, 4 GB), in
+[03_evaluation.ipynb](notebooks/03_evaluation.ipynb).
+
+| | FLEURS Hindi: WER | CER | Our voice notes: WER | CER |
+|---|---|---|---|---|
+| Whisper tiny (baseline) | 1.885 (1.610 to 2.195) | 1.672 | not recorded yet | |
+| Whisper base (baseline) | 1.572 (1.376 to 1.755) | 1.409 | not recorded yet | |
+| Whisper small, as it is | 0.806 (0.718 to 0.898) | 0.471 | not recorded yet | |
+| **Whisper small + LoRA** (challenger) | **0.261** (0.249 to 0.274) | **0.092** | not recorded yet | |
+
+WER counts wrong, missing and extra words for each word that was said, CER the same with characters. Lower is better. Above 1
+means more mistakes than words. In brackets: where 95% of the scores fall when the 418 clips are drawn again at random.
+
+| | Weights | Size in fp16 | Real-time factor, laptop GPU | On the Space |
+|---|---|---|---|---|
+| Whisper tiny | 38 million | 76 MB | 0.05 | not in the app |
+| Whisper base | 73 million | 145 MB | 0.06 | after the first deploy |
+| Whisper small | 242 million | 483 MB | 0.15 | not in the app |
+| **Whisper small + LoRA** | the same | 484 MB merged, or 14 MB for the adapter alone | 0.14 | after the first deploy |
+
+Real-time factor: seconds of work for one second of speech, one clip at a time.
+
+**Which one ships, and why:** small + LoRA. It is the only one that writes usable Hindi, and it is as large and as fast as small
+without LoRA. The app also offers Whisper base, to show the difference.
+
+**Where it goes wrong** (418 clips, 10,315 words; the details are in the notebook):
+
+| Written exactly right | Words | small | small + LoRA |
+|---|---|---|---|
+| Names | 198 | 19% | 37% |
+| English words inside Hindi (प्लांट, हॉकी) | 250 | 16% | 40% |
+| Numbers | 99 | 12% | 53% |
+| All other words | 9,768 | 48% | 78% |
+
+- **One sign off.** The most common mistakes are हैं → है (42 times) and के → की (14 times). That is why the CER is so much lower
+  than the WER. Only 6 clips have no mistake at all.
+- **Some "mistakes" are right:** यहां and यहाँ are both correct, and we count them as different.
+- **Background noise** (artificial, on 70 clips): WER 0.23 without, 0.31 at 10 dB, 0.55 when the noise is as loud as the voice.
+  Small without LoRA goes from 0.66 to 1.14.
+- **It can invent.** A 7-second clip about a man firing at tourists became a sentence that nobody said.
+- **English translation** (Whisper's second task) didn't suffer much from learning only Hindi: chrF 0.33 against 0.35. But it was
+  never good, and 3 in 100 end in a loop. The app calls it rough, and tries again when it sees a loop.
+
+## Counting mistakes in Hindi
+
+Whisper's own normaliser, which most people use for WER, replaces every vowel sign (matra) with a space. Then two different words
+can look the same, and one word becomes several:
+
+| Said | Written | Whisper's normaliser sees | WER, Whisper's | WER, ours |
+|---|---|---|---|---|
+| मेरी किताब | मेरा कातिब | म र क त ब, both times | 0.00 | 1.00 |
+| ज़मीन सूखी है। | जमीन सूखी है | an extra piece for the nukta | 0.33 | 0.00 |
+| १२ बजे आना | 12 बजे आना | different digits | 0.33 | 0.00 |
+
+Ours, [`src/normalize_hi.py`](src/normalize_hi.py), keeps every matra. It makes five things alike: punctuation and the danda (।),
+digits (१२ and 12, 1,000 and 1000), the optional nukta (ज़ and ज, but not ड़ and ड, which are different letters), spaces, and
+capital letters. So **our numbers can't be compared with papers** that use Whisper's.
+
+## What we learned
+
+- **Look at the output, not only at the score.** A WER of 1.9 says "useless". Reading the text says "it heard every word and wrote it
+  in English letters".
+- **Check the ruler first.** The usual normaliser would have hidden wrong matras and punished correct words.
+- **LoRA fits where full training doesn't.** 3.5 million trained numbers, 2.2 GB of GPU memory. We had planned to use Colab and
+  didn't need it.
+- **Stop in time.** In the fourth pass the training loss still fell, but the dev WER rose from 0.265 to 0.282. We kept the third.
+- **One example is not a measurement.** The first translation we read was a loop, so we thought LoRA had broken translating. Counted
+  on 100 clips, both models loop equally often.
+- **Privacy is in the defaults.** Gradio keeps every run in the visitor's browser and offers to share the recording in public. We
+  switched both off, and temporary files are deleted within a few minutes.
+
+**What we would do next:** record our voice notes and score them; add more hours with everyday speech and farm words
+([IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices)); train with noise mixed in.
 
 ## Baseline vs Challenger
 
 | | Baseline | Challenger |
 |---|---|---|
 | **Owner** | Raj | Bhavesh |
-| **Idea** | Whisper tiny, first as it is and then lightly fine-tuned | Whisper small fine-tuned with LoRA, on Colab |
+| **Idea** | Whisper tiny and base, exactly as they are | Whisper small, fine-tuned on Hindi with LoRA |
 | **Also does** | demo app | evaluation and this README |
-| **Notebook** | [baseline.ipynb](notebooks/baseline.ipynb) | [challenger.ipynb](notebooks/challenger.ipynb) |
-
-Both models meet in one shared notebook, [evaluation.ipynb](notebooks/evaluation.ipynb): same test
-split, same metric, same machine.
-
-**Stretch goal**, only once everything else is done: search photos with a Hindi or English sentence, using CLIP (lesson 25).
+| **Notebook** | [01_whisper_baseline.ipynb](notebooks/01_whisper_baseline.ipynb) | [02_whisper_lora.ipynb](notebooks/02_whisper_lora.ipynb) |
 
 Lessons behind it: 16 RNNs · 17 Generative networks · 18 Transformers.
 
 ## Data
 
-`google/fleurs`, config `hi_in` (CC BY 4.0). `ai4bharat/IndicVoices` (CC BY 4.0) is larger, but you must accept its terms on the Hub.
-
 | Dataset | Licence | Used for | Rows used |
 |---|---|---|---|
-| [google/fleurs](https://huggingface.co/datasets/google/fleurs), `hi_in` | CC BY 4.0 (checked 2026-12-16) | Training and test | TODO |
+| [google/fleurs](https://huggingface.co/datasets/google/fleurs), `hi_in`, revision `70bb2e84` | CC BY 4.0 (checked 2026-12-23) | Training, choosing, test | the official splits: 2,115 of 2,120 for training (5 are longer than 30 s), 239 dev, 418 test |
+| [Our voice notes](tests/voice_notes/README.md), **recorded by us** | the recordings are private | Test only | 24 sentences planned, **none recorded yet** |
+| [`data/word_groups.csv`](data/word_groups.csv), picked by us from the FLEURS test | MIT, like our code | Error analysis | 125 names, 141 English words |
+
+Several people read each sentence of FLEURS, but no sentence is in two splits (a test checks train and dev against test). Whisper
+itself is Apache-2.0.
+
+**The voice notes stay on our computers.** Only people who agreed are recorded, git ignores the files, and only the transcripts and
+the average scores are public. [How to record them, and how to check them](tests/voice_notes/README.md).
 
 Raw files go in `data/raw/`, which git ignores.
 
@@ -38,27 +119,35 @@ From this folder, with the virtual environment active:
 
 ```powershell
 pip install -e .. -r requirements.txt
-pytest                             # fast tests, no weights needed
-python app/app.py                  # demo at http://localhost:7860
+pytest                             # fast tests, no weights or data needed
+python -m src.voice_notes          # which voice notes are ready, and what is wrong with the others
+python app/app.py                  # demo at http://localhost:7860, with the models from the Hub
 ```
 
-How to publish the model and the demo is in [CONTRIBUTING.md](../CONTRIBUTING.md#publishing).
+Set `MODEL_DIR` to a folder that `02_whisper_lora.ipynb` saved to try your own model in the app. WAV, FLAC, MP3 and OGG work as they
+are; other formats, such as M4A, need [ffmpeg](https://ffmpeg.org).
 
-## Results
+To publish a new version, from this folder:
 
-| | Baseline | Challenger |
-|---|---|---|
-| Quality (word error rate (WER) and character error rate (CER)) | TODO | TODO |
-| CPU latency, p95 | TODO | TODO |
-| Size | TODO | TODO |
+```powershell
+hf upload ai-journey-india/awaaz-whisper-small-hi outputs/awaaz-whisper-small-hi .
+hf upload ai-journey-india/awaaz-whisper-small-hi MODEL_CARD_MERGED.md README.md
+hf repos tag create ai-journey-india/awaaz-whisper-small-hi v0.2.0
+```
 
-**Which one ships, and why:** TODO
+The same for the adapter, with `-lora` and `MODEL_CARD_LORA.md`. Then change the version in `MODELS` in `app/app.py`.
+**The demo goes up by itself** when a change to `app/` is merged:
+[how](../docs/deploy-options.md#07-goes-up-by-itself).
 
 ## Teach-back
 
 Each of us explains the part the **other** person built, in our own words and without notes. If it
 doesn't make sense yet, we go through the code together and write it again.
 
-- **Raj explains the challenger:** TODO
-- **Bhavesh explains the baseline:** TODO
-- **What surprised us:** TODO
+### Raj explains LoRA
+
+TODO
+
+### Bhavesh explains Whisper's encoder-decoder
+
+TODO
