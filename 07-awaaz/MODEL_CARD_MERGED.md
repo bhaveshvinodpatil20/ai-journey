@@ -100,6 +100,7 @@ On a laptop GPU it needs 0.14 seconds for one second of speech. Details are in
 ## How to use it
 
 ```python
+import soundfile as sf
 import torch
 from transformers import pipeline
 
@@ -109,5 +110,10 @@ listen = pipeline(
     revision="v0.1.0",
     dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
 )
-print(listen("recording.wav", generate_kwargs={"language": "hi", "task": "transcribe"})["text"])
+audio, rate = sf.read("recording.wav")  # one channel
+heard = listen(
+    {"raw": audio, "sampling_rate": rate},
+    generate_kwargs={"language": "hi", "task": "transcribe"},
+)
+print(heard["text"])
 ```
