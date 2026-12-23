@@ -1,0 +1,62 @@
+# Puts 07-awaaz/app on Hugging Face: https://huggingface.co/spaces/Bhavesh2039/awaaz
+# How it works, and how to set the secret: docs/deploy-options.md
+name: Deploy Awaaz
+
+on:
+  push:
+    branches: [main]
+    paths: ["07-awaaz/app/**"]
+  workflow_dispatch: # by hand: Actions > Deploy Awaaz > Run workflow
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-awaaz # one at a time, and never stop one halfway
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet huggingface_hub==2.7.0
+      - name: Upload the app
+        env:
+          # Only this step can see the token. huggingface_hub reads HF_TOKEN by itself, so it is
+          # never on a command line, in a file or in the log.
+          HF_TOKEN: ${{ secrets.HF_TOKEN_BHAVESH }}
+          SPACE: Bhavesh2039/awaaz
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::The secret HF_TOKEN_BHAVESH is not set. See docs/deploy-options.md."
+            exit 1
+          fi
+          python - <<'EOF'
+          import os
+
+          from huggingface_hub import HfApi
+
+          api, space = HfApi(), os.environ["SPACE"]
+          if not api.repo_exists(space, repo_type="space"):
+              # Ask for ZeroGPU now: a free account may not have a Gradio Space on a CPU.
+              api.create_repo(
+                  space, repo_type="space", space_sdk="gradio", space_hardware="zero-a10g"
+              )
+              print("created the Space", space)
+          commit = os.environ["GITHUB_SHA"][:7]
+          api.upload_folder(
+              repo_id=space,
+              repo_type="space",
+              folder_path="07-awaaz/app",
+              delete_patterns="*",  # a file that we deleted here goes there too
+              commit_message=f"Deploy ai-journey {commit}",
+          )
+          print(f"uploaded {commit} to https://huggingface.co/spaces/{space}")
+          EOF

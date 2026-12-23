@@ -109,7 +109,7 @@ hf repos tag create ai-journey-india/MODEL v0.1.0
 
 **Demos:** small models run in the visitor's browser, on a free static Space in the organisation.
 [04 Sadak Suraksha](04-sadak-suraksha/README.md#run-it) shows how. Models that are too large for that get a Gradio Space with
-a shared GPU on Raj's account. [docs/deploy-options.md](docs/deploy-options.md) has the list, the limits and the reasons.
+a shared GPU on Raj's or Bhavesh's account. [docs/deploy-options.md](docs/deploy-options.md) has the list, the limits and the reasons.
 
 ## Data and licences
 
