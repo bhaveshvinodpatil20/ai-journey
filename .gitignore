@@ -33,3 +33,8 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Voices of real people: the recordings stay on our own computers
+07-awaaz/tests/voice_notes/*
+!07-awaaz/tests/voice_notes/README.md
+!07-awaaz/tests/voice_notes/transcripts.csv
