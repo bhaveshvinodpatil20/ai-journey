@@ -20,7 +20,7 @@ Both of us work on every project.
 | 04 Sadak Suraksha | **Bhavesh:** SSDLite with MobileNetV3 | **Raj:** RT-DETRv2 with R18 |
 | 05 Bhasha Bodh | **Raj:** TF-IDF + logistic regression → word embeddings → small GRU | **Bhavesh:** fine-tuned MuRIL |
 | 06 Samvidhan Saathi | **Bhavesh:** BM25 that quotes the Article | **Raj:** e5 embeddings + small instruct model with citations |
-| 07 Awaaz | **Raj:** Whisper tiny | **Bhavesh:** Whisper small with LoRA, on Colab |
+| 07 Awaaz | **Raj:** Whisper tiny and base, as they are | **Bhavesh:** Whisper small with LoRA |
 | 08 Dabbawala DQN | **Bhavesh:** nearest-stop rule → genetic algorithm → tabular Q-learning | **Raj:** Double DQN |
 | 09 Kisan Mitra (capstone) | shared by component | shared by component |
 
