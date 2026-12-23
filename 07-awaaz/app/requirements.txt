@@ -6,5 +6,6 @@ huggingface_hub>=1.0
 numpy>=2
 safetensors>=0.5
 scipy>=1.14
+soundfile>=0.13
 spaces>=0.40
 transformers>=5
