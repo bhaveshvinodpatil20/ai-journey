@@ -7,7 +7,7 @@
 |---|---|---|
 | 01 Akshar, 02 Fasal Doctor, 03 Kolam Kala, 04 Sadak Suraksha, 05 Bhasha Bodh | A static page. The model runs in the visitor's browser | [ai-journey-india](https://huggingface.co/ai-journey-india) |
 | 06 Samvidhan Saathi, 09 Kisan Mitra | A Gradio Space on ZeroGPU | Raj's account, [rajpatil1390](https://huggingface.co/rajpatil1390) |
-| 07 Awaaz | Not decided: Raj's two ZeroGPU places are taken by 06 and 09 | |
+| 07 Awaaz | A Gradio Space on ZeroGPU, [put there by GitHub](#07-goes-up-by-itself) | Bhavesh's account, [Bhavesh2039](https://huggingface.co/Bhavesh2039) |
 | 08 Dabbawala DQN | Not decided. Try a static page first | |
 
 **All models and model cards stay in the ai-journey-india organisation**, whoever hosts the demo. The organisation's card
@@ -15,8 +15,9 @@ links to every demo.
 
 > **Decided on 2026-12-22: a free account may host only two Spaces on ZeroGPU,** and Hugging Face refused a third ("Free
 > users are limited to 2 ZeroGPU Spaces"). We deleted our two test Spaces. Raj's two places go to 06, published, and to 09.
-> 07 still needs a home: a static page with Whisper tiny, Bhavesh's account (not tested yet), or PRO ($9 a month, up to 10
-> Spaces).
+>
+> **Decided on 2026-12-23: 07 goes on Bhavesh's account,** which should have two free places of its own (not tried yet). A static page with Whisper tiny is
+> no way out: tiny writes Hindi in Latin letters ([the numbers](../07-awaaz/README.md#results)).
 
 ## Why
 
@@ -77,20 +78,39 @@ def transcribe(audio): ...
 The time is the visitor's, not ours, and it counts for all ZeroGPU Spaces together. So:
 
 - Set `duration` as low as the longest real request allows. Short calls also get a better place in the queue.
-- Limit the input: a few seconds of speech in 07, one question at a time in 06.
+- Limit the input: 30 seconds of speech in 07, one question at a time in 06.
 - Offer ready-made examples with stored answers (`cache_examples`), so that a first look costs nothing.
 - When the quota is used up, say so in plain words, in Hindi and English, and offer to log in.
-- Plan for a day without a GPU. 06 can still find and quote the Article with BM25. 07 can fall back to a static page with
-  Whisper tiny.
+- Plan for a day without a GPU. 06 can still find and quote the Article with BM25. 07 has no such way out yet: it says so and
+  asks to try again later.
 
 ### Tell people where their data goes
 
 On our static pages nothing leaves the phone. On a Space, the question or the recording goes to a server. Say so on the
 page, above all for voices in 07 and 09, and don't store anything.
 
+## 07 goes up by itself
+
+[`deploy-awaaz.yml`](../.github/workflows/deploy-awaaz.yml) puts `07-awaaz/app` on Bhavesh's Space
+[Bhavesh2039/awaaz](https://huggingface.co/spaces/Bhavesh2039/awaaz), so that nobody has to pass a token around.
+
+- **When:** a merge to `main` that changes something in `07-awaaz/app/`. Or by hand: *Actions → Deploy Awaaz → Run workflow*.
+- **What:** it uploads that folder and nothing else, so `app.py` may not import from `src/` (a test checks that). A file that we
+  delete in the folder is deleted on the Space too. The commit on the Space names the commit here.
+- **The first time** it creates the Space, as a Gradio Space on ZeroGPU.
+- **First publish the model, then merge:** the app loads `ai-journey-india/awaaz-whisper-small-hi` at a fixed version.
+
+**The token.** Bhavesh makes it on Hugging Face under *Settings → Access Tokens*, as a **fine-grained** token that may only write
+to the repos in his own account. He saves it here under *Settings → Secrets and variables → Actions* as `HF_TOKEN_BHAVESH`.
+Only he can: it needs admin rights on this repo. Only the upload step gets it, as an environment variable. It is never printed
+and never in a file, and GitHub doesn't give it to pull requests from forks. If it ever leaks, revoke it on Hugging Face first,
+then save a new one here.
+
+**Going back:** revert the commit on `main` with a pull request; the merge puts the old app back.
+
 ## The README of each Space
 
-The demo is on one person's account, but it is the work of both. Every Space under `rajpatil1390` starts with this:
+The demo is on one person's account, but it is the work of both. Every Space on our own accounts starts with this:
 
 ```markdown
 ---
@@ -111,7 +131,7 @@ Built by [Raj](https://github.com/rajpatil1390) and [Bhavesh Patil](https://gith
 **Your recording is sent to this Space to be transcribed. We don't keep it.**
 ```
 
-The line `models:` also makes the Space show up on the model's page. If Raj's account ever goes, so does the demo. So
+The line `models:` also makes the Space show up on the model's page. If the account ever goes, so does the demo. So
 everything it needs stays in this repo, and anyone can put it up again.
 
 ## Other places we looked at
