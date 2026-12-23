@@ -61,6 +61,12 @@ def on_gpu(duration: int):
     return spaces.GPU(duration=duration) if spaces is not None else (lambda f: f)
 
 
+def is_stuck(text: str) -> bool:
+    """Whisper sometimes ends in a loop: "the news of the news of the news of ..."."""
+    words = text.lower().split()
+    return len(words) > 20 and len(set(words)) < len(words) / 3
+
+
 @on_gpu(duration=GPU_SECONDS)
 def listen(audio: np.ndarray, name: str, translate: bool) -> tuple[list[str], float]:
     """Everything that uses the GPU, in one call: the Hindi text and, if asked, the English one."""
@@ -69,24 +75,40 @@ def listen(audio: np.ndarray, name: str, translate: bool) -> tuple[list[str], fl
     start = time.perf_counter()
     processor, model = load(name)
     inputs = processor(audio, sampling_rate=RATE, return_tensors="pt", return_attention_mask=True)
+    inputs = inputs.to(model.device)
+    options = {"language": "hi", "num_beams": 1, "do_sample": False}
+    options["max_new_tokens"] = MAX_NEW_TOKENS
     texts = []
     for task in ("transcribe", "translate")[: 1 + translate]:
-        with torch.inference_mode():
-            tokens = model.generate(
-                inputs.input_features.to(model.device, model.dtype),
-                attention_mask=inputs.attention_mask.to(model.device),
-                language="hi",
-                task=task,
-                num_beams=1,
-                do_sample=False,
-                max_new_tokens=MAX_NEW_TOKENS,
-            )
-        texts.append(processor.batch_decode(tokens, skip_special_tokens=True)[0].strip())
+        for block in ({}, {"no_repeat_ngram_size": 6}):  # the second one only after a loop
+            with torch.inference_mode():
+                tokens = model.generate(
+                    inputs.input_features.to(model.dtype),
+                    attention_mask=inputs.attention_mask,
+                    task=task,
+                    **options,
+                    **block,
+                )
+            text = processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
+            if not is_stuck(text):
+                break
+        texts.append(text)
     return texts, time.perf_counter() - start
 
 
+def read(path: str) -> tuple[int, np.ndarray]:
+    """Any audio file -> (samples a second, samples)."""
+    import soundfile
+
+    try:  # WAV, which the microphone gives, and FLAC, MP3 and OGG
+        samples, rate = soundfile.read(path, dtype="float32")
+        return rate, samples
+    except soundfile.LibsndfileError:  # M4A and others need ffmpeg, which the Space has
+        return gr.processing_utils.audio_from_file(path)
+
+
 def prepare(recording: tuple[int, np.ndarray]) -> np.ndarray:
-    """What Gradio gives us (any rate, whole numbers, maybe stereo) -> 16 kHz, one channel."""
+    """Any rate, whole numbers or not, maybe stereo -> 16 kHz, one channel."""
     from scipy.signal import resample_poly
 
     rate, audio = recording
@@ -107,10 +129,15 @@ NO_GPU = (
 )
 
 
-def run(recording, name: str, translate: bool):
+def run(path, name: str, translate: bool):
     """Return the Hindi text, the English text and one line about the run."""
-    if recording is None:
+    if not path:
         return "", "", "Record or upload some speech first. · पहले कुछ बोलें या फ़ाइल चुनें।"
+    try:
+        recording = read(path)
+    except Exception as error:
+        log.warning("reading failed: %s", type(error).__name__)
+        return "", "", "I can't read this file. Try WAV or MP3. · यह फ़ाइल पढ़ी नहीं जा सकी।"
     rate, samples = recording
     seconds = len(samples) / rate
     if seconds < MIN_SECONDS:
@@ -147,11 +174,12 @@ with gr.Blocks(title="Awaaz", delete_cache=(60, 300)) as demo:
         with gr.Column():
             recording = gr.Audio(
                 sources=["microphone", "upload"],
-                type="numpy",
+                type="filepath",
+                buttons=[],  # no Share: it would publish the voice
                 label=f"Your voice · आपकी आवाज़ (up to {MAX_SECONDS} s)",
             )
             model_choice = gr.Radio(list(MODELS), value=FINE_TUNED, label="Model")
-            translate = gr.Checkbox(label="Translate to English too · अंग्रेज़ी अनुवाद भी")
+            translate = gr.Checkbox(label="Rough English translation too · मोटा अंग्रेज़ी अनुवाद भी")
             button = gr.Button("Write it down · लिखो", variant="primary")
         with gr.Column():
             hindi = gr.Textbox(label="Hindi · हिंदी", lines=4, buttons=["copy"])
@@ -166,4 +194,4 @@ with gr.Blocks(title="Awaaz", delete_cache=(60, 300)) as demo:
     )
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(run_history=False)  # or Gradio keeps every run in the visitor's browser
