@@ -1,10 +1,15 @@
-# Training, tests and demo. On a machine with an NVIDIA GPU, install the CUDA build of
+# Data, training, evaluation and tests. On a machine with an NVIDIA GPU, install the CUDA build of
 # PyTorch first (see CONTRIBUTING.md): this file then leaves it alone.
 -r app/requirements.txt
-numpy>=2
-pytest>=8
-datasets>=4
 jiwer>=4
+matplotlib>=3.11 # the first version that joins Devanagari letters correctly
+numpy>=2
+pandas>=2
+peft>=0.19
+pyarrow>=17
+pytest>=8
+safetensors>=0.5
+scipy>=1.14
 soundfile>=0.13
 torch>=2.6
 transformers>=5
