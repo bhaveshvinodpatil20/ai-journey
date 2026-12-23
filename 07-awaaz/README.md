@@ -2,7 +2,7 @@
 
 Speak Hindi and read it in Devanagari.
 
-**Status:** models published, `v0.1.0`; the demo goes up when this is merged · **Demo:** [try it](https://huggingface.co/spaces/Bhavesh2039/awaaz) · **Models:** [Whisper small for Hindi](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi) · [only the LoRA adapter](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi-lora)
+**Status:** published, `v0.1.0` · **Demo:** [try it](https://huggingface.co/spaces/Bhavesh2039/awaaz) · **Models:** [Whisper small for Hindi](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi) · [only the LoRA adapter](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi-lora)
 
 **Baseline and demo app:** Raj · **Challenger, evaluation and README:** Bhavesh
 
@@ -25,14 +25,17 @@ All on the same clips, with the same normaliser, on the same laptop (RTX 3050 Ti
 WER counts wrong, missing and extra words for each word that was said, CER the same with characters. Lower is better. Above 1
 means more mistakes than words. In brackets: where 95% of the scores fall when the 418 clips are drawn again at random.
 
-| | Weights | Size in fp16 | Real-time factor, laptop GPU | On the Space |
+| | Weights | Size in fp16 | Real-time factor, laptop GPU | On the Space (ZeroGPU) |
 |---|---|---|---|---|
 | Whisper tiny | 38 million | 76 MB | 0.05 | not in the app |
-| Whisper base | 73 million | 145 MB | 0.06 | after the first deploy |
+| Whisper base | 73 million | 145 MB | 0.06 | not timed yet |
 | Whisper small | 242 million | 483 MB | 0.15 | not in the app |
-| **Whisper small + LoRA** | the same | 484 MB merged, or 14 MB for the adapter alone | 0.14 | after the first deploy |
+| **Whisper small + LoRA** | the same | 484 MB merged, or 14 MB for the adapter alone | 0.14 | **0.13** |
 
-Real-time factor: seconds of work for one second of speech, one clip at a time.
+Real-time factor: seconds of work for one second of speech, one clip at a time. On the laptop we timed 30 test clips. On the
+Space, on 2026-12-23, six (67 seconds of speech) through its API: 0.6 to 2.5 seconds of work each. With upload and waiting for a
+GPU an answer mostly took 4 to 9 seconds, but twice 36. Then the Space gave us no more GPU time, probably because our free daily
+share was used up, so Whisper base is still to be timed.
 
 **Which one ships, and why:** small + LoRA. It is the only one that writes usable Hindi, and it is as large and as fast as small
 without LoRA. The app also offers Whisper base, to show the difference.

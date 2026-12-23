@@ -16,7 +16,7 @@ links to every demo.
 > **Decided on 2026-12-22: a free account may host only two Spaces on ZeroGPU,** and Hugging Face refused a third ("Free
 > users are limited to 2 ZeroGPU Spaces"). We deleted our two test Spaces. Raj's two places go to 06, published, and to 09.
 >
-> **Decided on 2026-12-23: 07 goes on Bhavesh's account,** which should have two free places of its own (not tried yet). A static page with Whisper tiny is
+> **Decided on 2026-12-23: 07 goes on Bhavesh's account,** which has free places of its own: the first deploy worked. A static page with Whisper tiny is
 > no way out: tiny writes Hindi in Latin letters ([the numbers](../07-awaaz/README.md#results)).
 
 ## Why
