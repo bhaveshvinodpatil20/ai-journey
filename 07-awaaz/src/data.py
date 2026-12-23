@@ -1,5 +1,6 @@
 """The Hindi part of FLEURS, and audio files as Whisper wants them: 16 kHz, one channel."""
 
+import csv
 import io
 from functools import cache
 from math import gcd
@@ -53,3 +54,13 @@ def load_fleurs(split: str) -> pd.DataFrame:
             "text": rows["raw_transcription"],
         }
     )
+
+
+@cache
+def load_english(split: str = "test") -> dict[int, str]:
+    """The same sentences in English: id -> text. FLEURS translated them all from English."""
+    file = f"data/en_us/{split}.tsv"
+    path = hf_hub_download(REPO, file, repo_type="dataset", revision=REVISION)
+    with open(path, encoding="utf-8", newline="") as lines:
+        rows = csv.reader(lines, delimiter="\t", quoting=csv.QUOTE_NONE)
+        return {int(row[0]): row[2] for row in rows}
