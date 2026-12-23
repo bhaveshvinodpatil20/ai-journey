@@ -23,6 +23,7 @@ Built by [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https:
 - **Two models to compare.** *Fine-tuned* is Whisper small, which we taught Hindi with LoRA:
   [ai-journey-india/awaaz-whisper-small-hi](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi), version `v0.1.0`,
   with its model card. *Baseline* is [openai/whisper-base](https://huggingface.co/openai/whisper-base) as it is (Apache-2.0).
+- **The English translation is rough,** with either model. We taught ours to write Hindi, not to translate.
 - **At most 30 seconds,** because Whisper hears 30 seconds at a time.
 - **It makes mistakes,** above all with names, numbers and noise, and it can write words that nobody said. Check the text before
   you use it.

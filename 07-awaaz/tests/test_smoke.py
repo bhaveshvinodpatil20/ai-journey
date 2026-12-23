@@ -4,6 +4,7 @@ import runpy
 from pathlib import Path
 
 import numpy as np
+import soundfile as sf
 
 PROJECT = Path(__file__).resolve().parents[1]
 APP = runpy.run_path(str(PROJECT / "app" / "app.py"), run_name="smoke")
@@ -15,9 +16,13 @@ def test_app_imports_and_deletes_recordings():
     assert frequency + age <= 600  # the page says "within a few minutes"
 
 
-def test_recordings_that_whisper_should_not_hear():
+def test_recordings_that_whisper_should_not_hear(tmp_path):
     def answer(recording):
-        hindi, english, status = APP["run"](recording, NAME, False)
+        path = None
+        if recording is not None:
+            path = str(tmp_path / "clip.wav")
+            sf.write(path, recording[1], recording[0])
+        hindi, english, status = APP["run"](path, NAME, False)
         assert hindi == english == ""
         return status
 
@@ -27,6 +32,12 @@ def test_recordings_that_whisper_should_not_hear():
     assert "can't hear" in answer((16_000, np.zeros(32_000, np.int16)))
 
 
+def test_a_file_that_is_no_audio_gets_a_kind_answer(tmp_path):
+    path = tmp_path / "clip.wav"
+    path.write_text("not audio")
+    assert "can't read" in APP["run"](str(path), NAME, False)[2]
+
+
 def test_a_stereo_recording_at_48k_becomes_mono_at_16k():
     recording = (48_000, np.full((48_000, 2), 16_384, np.int16))
     audio = APP["prepare"](recording)
@@ -34,7 +45,13 @@ def test_a_stereo_recording_at_48k_becomes_mono_at_16k():
     assert np.allclose(audio[4_000:12_000], 0.5, atol=0.01)
 
 
-def test_the_app_needs_nothing_from_outside_its_folder():
-    """The deploy workflow uploads app/ alone."""
+def test_the_source_keeps_our_promises():
+    """Nothing is stored, and nothing is imported from outside app/: only app/ is deployed."""
     source = (PROJECT / "app" / "app.py").read_text(encoding="utf-8")
+    assert "run_history=False" in source  # "Audio isn't stored", not in the browser either
     assert "from src" not in source and "from common" not in source
+
+
+def test_loops_are_noticed():
+    assert APP["is_stuck"]("The news of " * 10)
+    assert not APP["is_stuck"]("टेलीविजन रिपोर्टों में सफेद धुआँ दिखाया गया है।")
