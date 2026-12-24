@@ -213,3 +213,26 @@ two to the last good tag.
 Each of us explains the part the **other** person built, in our own words and without notes. If it
 doesn't make sense yet, we go through the code together and write it again.
 
+### Raj explains the genetic algorithm
+
+> **Draft: rewrite in your own words.** Raj still has to do this without notes.
+
+With eight tiffins there are about 82 billion possible rounds. Bhavesh doesn't try them all. He breeds a good one.
+
+He starts with 300 rounds that are pure nonsense, just shuffled. For each one he works out how the day would go if every
+street took its usual time. That is its fitness. Then three random rounds meet, and the best of the three becomes a parent.
+So good rounds have more children, but a bad one gets a chance now and then.
+
+The clever part is how two rounds have a child. If you cut two routes in half and glue them together, you visit some homes
+twice and forget others. So the child takes a piece from the mother exactly as it is, and fills the rest with the missing
+stops, in the order in which the father has them. A good piece of road stays together.
+
+How does he make sure that nobody delivers a tiffin before fetching it? He doesn't check it at all. Every tiffin is in the
+list twice, and whichever comes first is the pick-up. Any order works. I found that the best idea in the whole thing.
+
+Now and then two stops change places, the mutation. And the four best rounds go straight into the next generation, so
+nothing good is ever lost. After 150 generations one round is left that is very good, though nobody can promise that it is
+the best.
+
+Its weakness is the morning. The plan knows where jams usually are, not where they are today. When he stands in front of a
+jam, he goes round it, but he never changes the order.
