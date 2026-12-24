@@ -223,23 +223,24 @@ class QTable:
             answers[row] += self.table[state] if known else self.rng.random(MAX_TIFFINS)
         return answers.argmax(1)
 
-    def learn_day(self, days: Days, alpha: float, epsilon: float) -> float:
-        """Play one day and update the table after every stop. Returns the reward of the day."""
+    def learn(self, days: Days, alpha: float, epsilon: float) -> float:
+        """Play some days and update the table after every stop. Returns their mean reward."""
         simulator, total = Simulator(days), 0.0
-        state = self.states(simulator)[0]
-        while not simulator.done[0]:
-            choices = np.flatnonzero(simulator.choices[0])
-            values = self.table[state]
-            if self.rng.random() < epsilon:
-                tiffin = self.rng.choice(choices)
-            else:
-                tiffin = choices[values[choices].argmax()]
-            reward = simulator.step(np.array([tiffin]))[0]
-            state = self.states(simulator)[0]
-            left = simulator.choices[0]
-            future = self.table[state][left].max() if left.any() else 0.0
-            values[tiffin] += alpha * (reward + future - values[tiffin])
-            total += reward
+        states = self.states(simulator)
+        while not simulator.done.all():
+            values = np.array([self.table[state] for state in states])
+            lucky = self.rng.random(len(days)) < epsilon
+            values = np.where(lucky[:, None], self.rng.random(values.shape), values)
+            tiffins = np.where(simulator.choices, values, -np.inf).argmax(1)
+            rewards = simulator.step(tiffins)
+            after, left = self.states(simulator), simulator.choices
+            for state, tiffin, reward, new, open_ in zip(
+                states, tiffins, rewards, after, left, strict=True
+            ):
+                future = self.table[new][open_].max() if open_.any() else 0.0
+                old = self.table[state][tiffin]
+                self.table[state][tiffin] = old + alpha * (reward + future - old)
+            states, total = after, total + rewards.mean()
         return total
 
 

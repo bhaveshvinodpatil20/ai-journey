@@ -83,8 +83,8 @@ def test_all_agents_finish_the_day_and_beat_chance():
 def test_q_table_learns_one_small_day():
     day = make_days(1, 2, 0.0, seed=4, traffic="none")
     table = QTable()
-    for k in range(600):
-        table.learn_day(day, alpha=0.3, epsilon=max(0.05, 1 - k / 300))
+    for k in range(100):
+        table.learn(day[[0] * 8], alpha=0.3, epsilon=max(0.05, 1 - k / 50))
     best = GeneticPlan(population=40, generations=20)
     assert day_rewards(play(day, table))[0] == day_rewards(play(day, best))[0]
     assert len(table.table) <= table_size(2)
