@@ -236,3 +236,29 @@ the best.
 
 Its weakness is the morning. The plan knows where jams usually are, not where they are today. When he stands in front of a
 jam, he goes round it, but he never changes the order.
+
+### Bhavesh explains DQN
+
+> **Draft: rewrite in your own words.** Bhavesh still has to do this without notes.
+
+My Q-table was a notebook with one line for every situation. It worked for two or three tiffins with the same customers. With
+new addresses every day, he never comes to the same line twice, and the notebook is worthless.
+
+Raj replaced the notebook with a small network. He shows it the situation, and for each tiffin it guesses how the rest of the
+day will go if that one is next. It has never seen this day before, but it has seen similar ones, and that is enough for a
+guess.
+
+Nobody tells it the right answer. It learns from its own next guess: what I just got, plus what I now think the rest is worth,
+should be what I thought before. If that doesn't fit, it corrects itself a little. In the evening the last tiffin is delivered,
+the rest is worth nothing, and that is the one thing it knows for sure. From there the truth creeps back to the morning.
+
+Learning from your own guesses easily goes wrong, so Raj needs three tricks:
+
+- **A box of memories,** the replay buffer. What happens in one hour is all alike. So he puts every decision into a box and
+  learns from a random handful, today's mixed with last week's.
+- **A frozen twin,** the target network. If the goal moves whenever you move, you never arrive. So a copy that stands still
+  sets the goal, and is renewed only now and then.
+- **Two opinions,** that is the "double". If you ask for the best of eight uncertain guesses, you mostly get the one that is
+  too rosy. So one network picks the tiffin, and the other one says what it is worth.
+
+At first it chooses at random, because someone who never tries anything finds nothing. Later it does so less and less.
