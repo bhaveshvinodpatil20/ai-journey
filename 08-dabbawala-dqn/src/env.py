@@ -234,14 +234,14 @@ class Simulator:
         """(days, 8) where each tiffin has to be fetched or handed over next."""
         return np.where(self.status == WAITING, self.days.homes, self.days.offices)
 
-    def step(self, tiffin: np.ndarray) -> np.ndarray:
-        """Take care of this tiffin next, on every day. Returns the rewards."""
+    def step(self, tiffin: np.ndarray, active: np.ndarray | bool = True) -> np.ndarray:
+        """Take care of this tiffin next, on every day (or only on the `active` ones)."""
         everyone = np.arange(len(self.days))
         tiffin = np.asarray(tiffin)
         open_share = self.choices.sum(1) / self.days.tiffins
-        useful = self.choices[everyone, tiffin] & ~self.out_of_time
+        useful = self.choices[everyone, tiffin] & ~self.out_of_time & active
         start = self.clock.copy()
-        self.clock[~useful & ~self.done] += 1  # he stands around for a minute
+        self.clock[~useful & ~self.done & active] += 1  # he stands around for a minute
         goal = self.next_stops()[everyone, tiffin]
         self._walk(np.flatnonzero(useful), goal)
 
