@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dabbawala DQN</title>
+<meta name="description" content="A dabbawala learns in which order to deliver his tiffins, on your own device.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f4f3ef; --card: #ffffff; --ink: #20211f; --soft: #5c5e58; --line: #d6d4cb;
+    --main: #1f4e79; --on-main: #ffffff; --focus: #c2571a;
+    --street: #faf9f5; --grid: #e4e2d9; --wet: #cfe3f5; --rail: #85877f; --bridge: #e2d3b0; --jam: #d92d20;
+    --home: #20211f; --on-home: #ffffff; --office: #b8460e; --route: #1f6fc4; --good: #1a7f4b; --bad: #b42318;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #161715; --card: #20221f; --ink: #f0f0ec; --soft: #abada5; --line: #3b3d38;
+      --main: #9cc9f0; --on-main: #0f2438; --focus: #ffb38a;
+      --street: #292b27; --grid: #373934; --wet: #27445f; --rail: #777a71; --bridge: #6b5d3c; --jam: #ff6b5e;
+      --home: #f0f0ec; --on-home: #20211f; --office: #b8460e; --route: #8cc4ff; --good: #6fd3a0; --bad: #ff9a8f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.5 system-ui, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  }
+  main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  h2 { margin: 1rem 0 .25rem; font-size: 1.05rem; }
+  p { margin: .5rem 0; }
+  .soft { color: var(--soft); font-size: .9rem; }
+  fieldset { margin: .6rem 0; padding: 0; border: 0; min-width: 0; }
+  legend, .label { padding: 0; color: var(--soft); font-size: .9rem; }
+  .choices { display: flex; gap: .5rem; }
+  .choices label { flex: 1; min-width: 0; cursor: pointer; }
+  .choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choices label > span {
+    display: block; height: 100%; padding: .35rem .3rem; text-align: center; line-height: 1.3;
+    border: 2px solid var(--line); border-radius: .75rem;
+  }
+  .choices small { display: block; color: var(--soft); font-weight: 400; }
+  .choices input:checked + span { border-color: var(--main); box-shadow: inset 0 0 0 1px var(--main); font-weight: 600; }
+  .slider { display: flex; align-items: center; gap: .75rem; }
+  .slider input { flex: 1; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--main); }
+  .slider output { min-width: 1.5rem; font-weight: 600; font-size: 1.15rem; text-align: right; }
+  .buttons { display: flex; gap: .5rem; margin: .75rem 0; }
+  .buttons button {
+    flex: 1; min-height: 2.9rem; padding: .4rem .6rem; border: 2px solid var(--main); border-radius: .75rem;
+    background: var(--main); color: var(--on-main); font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .buttons .second { background: transparent; color: var(--main); }
+  :disabled, input:disabled + span { opacity: .55; cursor: default; }
+  input:focus-visible + span, button:focus-visible, .slider input:focus-visible, a:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 2px;
+  }
+  #map { display: block; width: 100%; height: auto; border-radius: .75rem; background: var(--street); }
+  .now { display: flex; justify-content: space-between; gap: .75rem; margin: .5rem 0; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: .1rem .9rem; margin: .4rem 0; padding: 0; list-style: none; color: var(--soft); font-size: .85rem; }
+  .legend i { display: inline-block; width: .8rem; height: .8rem; margin-right: .35rem; vertical-align: -.08rem; border-radius: .15rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: .75rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: .5rem .6rem; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { color: var(--soft); font-size: .85rem; font-weight: 400; }
+  tbody tr { border-top: 1px solid var(--line); }
+  tbody tr.chosen { font-weight: 600; box-shadow: inset 4px 0 0 var(--main); }
+  #tiffins { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr)); gap: .4rem; margin: .5rem 0; padding: 0; list-style: none; }
+  #tiffins li { padding: .35rem .6rem; border-radius: .6rem; background: var(--card); font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .good { color: var(--good); } .bad { color: var(--bad); }
+  .note { margin: 1rem 0 .5rem; padding: .6rem .8rem; border-left: 4px solid var(--focus); background: var(--card); border-radius: 0 .5rem .5rem 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dabbawala DQN <span lang="hi">डब्बावाला</span></h1>
+  <p>Fetch every tiffin at its home and bring it to its office before lunch, while the traffic jams move. Who finds the best order?<br>
+    <span lang="hi">हर डिब्बा घर से लेकर दोपहर के खाने से पहले दफ़्तर पहुँचाना है। सबसे अच्छा क्रम कौन चुनता है?</span></p>
+
+  <label class="label" for="count"><span lang="hi">डिब्बे</span> · Tiffins</label>
+  <div class="slider"><input id="count" type="range" min="3" max="8" value="5"><output id="shown" for="count">5</output></div>
+
+  <fieldset>
+    <legend><span lang="hi">बारिश</span> · Monsoon: how often he slips on a pothole</legend>
+    <div class="choices">
+      <label><input type="radio" name="rain" value="0"><span>Dry<small>never</small></span></label>
+      <label><input type="radio" name="rain" value="0.1" checked><span>Showers<small>1 in 10</small></span></label>
+      <label><input type="radio" name="rain" value="0.3"><span>Heavy<small>3 in 10</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span lang="hi">कौन तय करे?</span> · Who decides?</legend>
+    <div class="choices">
+      <label><input type="radio" name="agent" value="nearest"><span>Nearest stop<small>a rule</small></span></label>
+      <label><input type="radio" name="agent" value="ga"><span>Genetic<small>a plan</small></span></label>
+      <label><input type="radio" name="agent" value="dqn" checked><span>DQN<small>a network</small></span></label>
+    </div>
+  </fieldset>
+
+  <div class="buttons">
+    <button id="new" type="button" disabled><span lang="hi">नया दिन</span> · New day</button>
+    <button id="again" type="button" class="second" disabled>Play again</button>
+  </div>
+
+  <svg id="map" viewBox="0 0 12 12" role="img" aria-label="Map of the city with homes, offices, traffic jams and the route"></svg>
+  <div class="now"><span id="clock">Minute 0</span><span id="doing" class="soft"></span></div>
+  <ul class="legend">
+    <li><i style="background:var(--home)"></i>home</li>
+    <li><i style="background:var(--office);border-radius:50%"></i>its office</li>
+    <li><i style="background:var(--jam);opacity:.45"></i>traffic jam</li>
+    <li><i style="background:var(--wet)"></i>potholes</li>
+    <li><i style="background:var(--rail)"></i>railway</li>
+    <li><i style="background:var(--bridge)"></i>bridge</li>
+  </ul>
+  <p id="status" class="soft" role="status">Loading…</p>
+
+  <h2 id="day">This day</h2>
+  <table aria-labelledby="day">
+    <thead><tr><th scope="col">Who decides</th><th scope="col">Average (min)</th><th scope="col">Last (min)</th><th scope="col">On time</th></tr></thead>
+    <tbody id="scores"></tbody>
+  </table>
+  <ul id="tiffins" aria-label="Delivery times"></ul>
+  <p class="soft">On time means within 60 minutes. One day is mostly luck: over 500 days the network was only about a minute faster than the other two, on average.</p>
+
+  <p class="note"><strong>This is a simulation,</strong> not a route planner. The city, the jams and the potholes are made up. Real dabbawalas work in teams, with trains, and they are much better at it.<br>
+    <span lang="hi"><strong>यह सिर्फ़ एक सिमुलेशन है,</strong> असली रास्ता बताने वाला ऐप नहीं।</span></p>
+  <p class="soft">Everything runs on this device. Nothing is uploaded.</p>
+  <p class="soft"><a href="https://huggingface.co/ai-journey-india/dabbawala-dqn" target="_blank" rel="noopener">About the model</a> ·
+    <a href="https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/08-dabbawala-dqn" target="_blank" rel="noopener">How it works</a> ·
+    <a href="https://dabbawala-q.streamlit.app/" target="_blank" rel="noopener">Part 1: Dabbawala Q</a></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
