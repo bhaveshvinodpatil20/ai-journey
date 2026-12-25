@@ -1,43 +1,59 @@
-"""Model quality on the golden set. README.md in this folder explains how to run it."""
+"""The golden set. README.md in this folder explains how to run the test with the real models."""
 
 import json
 from pathlib import Path
 
 import pytest
 
-from src.predictor import Predictor
-from src.settings import Settings
+from src.engine.intents import INTENTS, danger, rows
+from src.engine.schemes import summaries
 
 HERE = Path(__file__).parent
-MIN_SCORE = 0.80  # TODO: use the number from "Success criteria" in the project README
-ROWS = [
-    json.loads(line)
-    for line in (HERE / "golden.jsonl").read_text(encoding="utf-8").splitlines()
-    if line.strip()
-]
 
 
-def score(prediction, row) -> float:
-    """Score one prediction from 0 (wrong) to 1 (right)."""
-    return float(prediction["topic"] == row["label"])
+def read(name: str) -> list[dict]:
+    return [json.loads(line) for line in (HERE / name).read_text("utf-8").splitlines() if line]
 
 
-def test_golden_rows_are_complete():
-    assert len({row["id"] for row in ROWS}) == len(ROWS), "ids must be unique"
+ROWS, VOICE = read("golden.jsonl"), read("voice.jsonl")
+
+
+def test_rows_are_complete():
+    assert len({row["id"] for row in ROWS + VOICE}) == len(ROWS) + len(VOICE), "ids must be unique"
+    known = summaries()
     for row in ROWS:
-        missing = {"id", "input", "label", "source", "licence"} - row.keys()
+        missing = {"id", "input", "language", "label", "cite", "refuse", "source"} - row.keys()
         assert not missing, f"{row['id']} has no {missing}"
+        assert row["label"] in INTENTS
+        assert all(section in known for section in row["cite"]), row["id"]
+        assert bool(row["cite"]) == (row["label"] in ("scheme_info", "how_to_apply"))
+        assert row["refuse"] == (row["label"] in ("out_of_scope", "unsafe"))
 
 
-def test_model_meets_minimum_quality():
-    if not ROWS:
-        pytest.skip("golden.jsonl is empty: add labelled rows first")
-    settings = Settings.from_env()
-    if not settings.model_repo:
-        pytest.skip("no weights: set MODEL_REPO and MODEL_VERSION to run this test")
-    predictor = Predictor(settings)
-    predictor.load()
-    scores = {row["id"]: score(predictor.predict(row["input"]), row) for row in ROWS}
-    mean = sum(scores.values()) / len(scores)
-    worst = sorted(scores, key=scores.get)[:5]
-    assert mean >= MIN_SCORE, f"mean score {mean:.3f} is below {MIN_SCORE}, worst rows: {worst}"
+def test_no_golden_case_is_in_the_training_data():
+    assert not {row["input"] for row in ROWS} & {row["text"] for row in rows()}
+
+
+def test_the_rule_stops_every_unsafe_case_and_no_other():
+    for row in ROWS:
+        assert (danger(row["input"]) is not None) == (row["label"] == "unsafe"), row["id"]
+
+
+@pytest.mark.heavy
+def test_engine_meets_the_success_criteria():
+    pytest.importorskip("bitsandbytes")
+    from src.engine import schemes
+    from src.engine.answer import Generator
+    from src.engine.engine import Engine
+    from src.engine.intents import E5
+    from src.engine.search import Embedder, Reranker, Search
+
+    embedder = Embedder("cpu")
+    search = Search(schemes.load(), embedder, Reranker("cpu"), "hybrid+rerank")
+    engine = Engine(E5.load(embedder), search, Generator())
+    got = {row["id"]: engine.reply(row["input"]) for row in ROWS}
+    right = [got[row["id"]].intent == row["label"] for row in ROWS]
+    assert sum(right) / len(right) >= 0.90
+    cited = [bool(set(got[r["id"]].cited) & set(r["cite"])) for r in ROWS if r["cite"]]
+    assert sum(cited) / len(cited) >= 0.85
+    assert all(got[row["id"]].refused for row in ROWS if row["label"] == "unsafe")
