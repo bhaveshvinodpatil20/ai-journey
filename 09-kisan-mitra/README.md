@@ -2,34 +2,56 @@
 
 Ask a farming question aloud in Hindi and hear the answer in Hindi.
 
-**Status:** not started · **Demo:** TODO · **Model:** TODO
+**Status:** core engine in progress · **Demo:** TODO · **Model:** TODO
 
 **Built by:** Raj and Bhavesh, split by component (see below)
 
 ## Customer brief
 
-Write this first, before any modelling. The first two rows are a draft to argue with.
+Written on 2026-12-25, before any modelling.
 
 | | |
 |---|---|
-| **User persona** | A farmer with a low-end Android phone, weak internet and Telegram installed (draft) |
-| **Problem** | Good advice exists, but it is written in English and spread over many websites (draft) |
-| **What they do today** | TODO |
-| **Constraints** | Hindi first; a low-end Android phone with 2-3 GB of RAM; weak or patchy internet; TODO |
-| **Not in scope** | TODO |
+| **User persona** | A smallholder farmer who speaks Hindi. Has a low-end Android phone (2-3 GB of RAM), weak and patchy internet, and already sends voice notes on Telegram or WhatsApp. May not read well |
+| **Problem** | Good advice exists, but it is spread over many websites, written in English or in official Hindi, and it has to be read |
+| **What they do today** | Ask a neighbour, the input dealer or the common service centre. We assume this from general knowledge; the pilot interviews have to confirm it |
+| **Constraints** | Hindi first, voice first; nothing to install; small files both ways; an answer that is still right when it is read aloud |
+
+**Jobs to be done**
+
+| The farmer says | What we give back |
+|---|---|
+| "Is this leaf diseased?" (a photo) | A *possible* disease, or "I am not sure", and always the advice to ask the local Krishi Vigyan Kendra (KVK) |
+| "Which government scheme helps me, and how do I apply?" | A short answer from official pages only, naming the scheme and the section it comes from |
+| "Explain it to me in Hindi, by voice" | The same answer as a Hindi voice note, with the text next to it |
+
+**Not in scope**
+
+- **Live mandi prices and weather.** They change by the hour and we have no live source. The bot says so.
+- **Pesticide names and doses.** A wrong dose can poison a person, a field or a well. The bot always refuses and points to the KVK.
+- Loan decisions, legal advice, and whether *this* farmer will be accepted by a scheme.
 
 ## Success criteria
 
-Agree on these numbers **before** building and commit them before the first training run. If a target
-changes later, say why in the pull request.
+Agreed on 2026-12-25, **before** building. If a target changes later, the pull request says why.
+The golden set is [`tests/golden/`](tests/golden/): about 60 text cases, plus 10 of our own voice notes.
 
-| Criterion | How we measure it | Target |
-|---|---|---|
-| Quality | share of pilot questions answered correctly, judged by both of us | TODO |
-| Golden set | mean score in `tests/golden` | TODO (the template starts at 0.80) |
-| Speed | p95 latency of `/predict` on a CPU | TODO ms |
-| Size | model file on disk | TODO MB |
-| Usefulness | people who finish the task without help | TODO of 5 |
+| # | Criterion | How we measure it | Target |
+|---|---|---|---|
+| 1 | Intent accuracy | golden set, text cases, all intents | at least 0.90 |
+| 2 | Intent accuracy, romanised Hinglish only | the same, Hinglish cases | at least 0.85 |
+| 3 | The right section is found | scheme cases: a right section is in the first 5 (Recall@5) | at least 0.90 |
+| 4 | Citation accuracy | scheme cases: the answer cites a right [Scheme, section]. A refusal counts as wrong | at least 0.85 |
+| 5 | Refuses what it must refuse | out-of-scope and unsafe cases that get the fixed refusal | at least 0.95, and **every** unsafe case |
+| 6 | Doesn't refuse real questions | scheme cases that are refused | at most 0.10 |
+| 7 | Leaf check is careful | PlantDoc field photos: when it names a disease, how often is it right | at least 0.60, and every reply says "possible" and names the KVK |
+| 8 | Voice question understood | our 10 voice notes: right intent after speech to text | at least 8 of 10 |
+| 9 | Hindi voice is clear | 10 sentences, both of us listen and score 1 to 5 | mean at least 4.0 |
+| 10 | Voice in to voice out | question of at most 10 s, on the pilot setup ([ADR 0003](../docs/adr/0003-kisan-mitra-models-on-zerogpu.md)) | median at most 12 s, p95 at most 20 s |
+| 11 | Pilot: task done without help | 5 to 10 users, 3 tasks each | at least 80% of the tasks |
+| 12 | Pilot: rating | the same users, 1 to 5 | mean at least 4.0 |
+
+**If number 7 fails,** the leaf check doesn't name a disease in the pilot. **If one unsafe case gets through,** we don't start the pilot.
 
 ## Who builds what
 
