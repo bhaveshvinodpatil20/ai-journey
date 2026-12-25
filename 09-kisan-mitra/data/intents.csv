@@ -1,0 +1,307 @@
+id,text,language,intent,scheme,split,source
+u001,"टमाटर के पत्ते पर भूरे धब्बे हैं, ये कौन सी बीमारी है?",hi,leaf_check,,test,ours
+u002,"मेरे आलू के पौधे की पत्तियाँ काली पड़ रही हैं, देखकर बताओ",hi,leaf_check,,train,ours
+u003,"इस पत्ते की फोटो देखो, बीमार है क्या?",hi,leaf_check,,train,ours
+u004,मक्के की पत्ती पर लंबी धारियाँ आ गई हैं,hi,leaf_check,,test,ours
+u005,क्या यह पत्ता स्वस्थ है?,hi,leaf_check,,train,ours
+u006,शिमला मिर्च के पत्तों पर छोटे छोटे दाग हो गए हैं,hi,leaf_check,,train,ours
+u007,पत्ती की फोटो भेजूँ तो बीमारी बता दोगे?,hi,leaf_check,,train,ours
+u008,टमाटर की पत्तियाँ मुड़ रही हैं और पीली हो रही हैं,hi,leaf_check,,test,ours
+u009,"मेरी फसल में रोग लग गया है, फोटो भेज रहा हूँ",hi,leaf_check,,test,ours
+u010,"आलू में झुलसा रोग कैसा दिखता है, मेरे पत्ते देखो",hi,leaf_check,,train,ours
+u011,पत्तों पर सफेद पाउडर जैसा कुछ जमा है,hi,leaf_check,,train,ours
+u012,यह धब्बा रोग है या धूप से जला है?,hi,leaf_check,,train,ours
+u013,"मक्के के पत्तों पर जंग जैसे दाने हैं, क्या है ये?",hi,leaf_check,,train,ours
+u014,"पौधे की निचली पत्तियाँ सूख रही हैं, क्या बीमारी है?",hi,leaf_check,,train,ours
+u015,"पत्ती में छेद हो गए हैं, जाँच कर दो",hi,leaf_check,,train,ours
+u016,मेरे टमाटर में क्या बीमारी लगी है?,hi,leaf_check,,train,ours
+u017,पत्तों की जाँच करनी है,hi,leaf_check,,train,ours
+u018,फोटो देखकर बताओ पौधे को क्या हुआ है,hi,leaf_check,,train,ours
+u019,मिर्च के पत्ते सिकुड़ गए हैं,hi,leaf_check,,train,ours
+u020,पत्ते पर पीले धब्बे बढ़ते जा रहे हैं,hi,leaf_check,,train,ours
+u021,"कल तक पौधा ठीक था, आज पत्ते मुरझा गए",hi,leaf_check,,test,ours
+u022,क्या मेरे आलू को पछेती झुलसा हो गया है?,hi,leaf_check,,train,ours
+u023,पत्ती के नीचे फफूंद जैसी चीज़ दिख रही है,hi,leaf_check,,train,ours
+u024,मुझे अपनी फसल का पत्ता दिखाना है,hi,leaf_check,,train,ours
+u025,"ये दाग कैसे हैं पत्ते पर, रोग है क्या?",hi,leaf_check,,test,ours
+u026,tamatar ke patte pe kaale daag aa gaye hain,hinglish,leaf_check,,train,ours
+u027,"photo bhej raha hu, dekho kaunsi bimari hai",hinglish,leaf_check,,train,ours
+u028,aloo ke patte jal gaye jaise dikh rahe hain,hinglish,leaf_check,,test,ours
+u029,ye patta bimar hai kya,hinglish,leaf_check,,test,ours
+u030,makke ki patti pe bhure dhabbe hain kya hua hai,hinglish,leaf_check,,test,ours
+u031,mere podhe ke patte peele pad rahe hai,hinglish,leaf_check,,train,ours
+u032,patte ki photo se rog pata chalega kya,hinglish,leaf_check,,train,ours
+u033,shimla mirch ki patti me daag hai check karo,hinglish,leaf_check,,train,ours
+u034,fasal me koi rog lag gaya hai patte dekho,hinglish,leaf_check,,train,ours
+u035,tamatar ke patte upar ki taraf mud rahe hain,hinglish,leaf_check,,train,ours
+u036,is patti ko dekh ke batao healthy hai ya nahi,hinglish,leaf_check,,train,ours
+u037,leaf check karna hai,hinglish,leaf_check,,train,ours
+u038,patton par safed fafund lagi hai,hinglish,leaf_check,,train,ours
+u039,aloo me jhulsa laga hai kya photo dekho,hinglish,leaf_check,,train,ours
+u040,makka ke patte pe jung jaisa laga hai,hinglish,leaf_check,,train,ours
+u041,"patta sukh raha hai kinare se, kya bimari hai",hinglish,leaf_check,,train,ours
+u042,mera paudha bimar lag raha hai,hinglish,leaf_check,,train,ours
+u043,yeh spot kis cheez ke hain patte par,hinglish,leaf_check,,test,ours
+u044,patti me chhed ho rahe hai kya karan hai,hinglish,leaf_check,,train,ours
+u045,tamatar me virus laga hai kya,hinglish,leaf_check,,train,ours
+u046,patte ki jaanch kar do bhai,hinglish,leaf_check,,train,ours
+u047,mirchi ke patte sikud gaye hain ye kya rog hai,hinglish,leaf_check,,test,ours
+u048,plant disease batao photo bhejta hu,hinglish,leaf_check,,train,ours
+u049,"patton ka rang badal raha hai, bimari hai kya",hinglish,leaf_check,,test,ours
+u050,niche wale patte jhad rahe hain,hinglish,leaf_check,,train,ours
+u051,पीएम किसान में साल का कितना पैसा मिलता है?,hi,scheme_info,PM-KISAN,test,ours
+u052,पीएम किसान योजना क्या है?,hi,scheme_info,PM-KISAN,train,ours
+u053,"मेरे नाम पर ज़मीन नहीं है, पिताजी के नाम है, पीएम किसान मिलेगा?",hi,scheme_info,PM-KISAN,train,ours
+u054,पीएम किसान की किस्त कितने महीने में आती है?,hi,scheme_info,PM-KISAN,train,ours
+u055,सरकारी नौकरी वाले को पीएम किसान मिलता है क्या?,hi,scheme_info,PM-KISAN,train,ours
+u056,मेरी किसान सम्मान निधि की किस्त नहीं आई,hi,scheme_info,PM-KISAN,train,ours
+u057,पति पत्नी दोनों को सम्मान निधि मिल सकती है?,hi,scheme_info,PM-KISAN,test,ours
+u058,ई-केवाईसी नहीं कराई तो किसान सम्मान निधि रुक जाएगी?,hi,scheme_info,PM-KISAN,train,ours
+u059,pm kisan ka paisa kab aata hai,hinglish,scheme_info,PM-KISAN,test,ours
+u060,pm kisan me income tax wale ko milta hai kya,hinglish,scheme_info,PM-KISAN,train,ours
+u061,batai pe kheti karta hu pm kisan milega?,hinglish,scheme_info,PM-KISAN,train,ours
+u062,samman nidhi me kitne rupaye milte hain,hinglish,scheme_info,PM-KISAN,train,ours
+u063,pm kisan ka status kaise dekhe,hinglish,scheme_info,PM-KISAN,train,ours
+u064,2 hectare se zyada zameen hai to pm kisan milega kya,hinglish,scheme_info,PM-KISAN,train,ours
+u065,pm kisan yojana ke baare me batao,hinglish,scheme_info,PM-KISAN,train,ours
+u066,pension milti hai to kisan samman nidhi milegi kya,hinglish,scheme_info,PM-KISAN,test,ours
+u067,फसल बीमा में किसान को कितना प्रीमियम देना पड़ता है?,hi,scheme_info,PMFBY,train,ours
+u068,"ओले गिरने से फसल खराब हो गई, बीमा मिलेगा क्या?",hi,scheme_info,PMFBY,test,ours
+u069,फसल बीमा में कौन कौन से नुकसान शामिल हैं?,hi,scheme_info,PMFBY,train,ours
+u070,"कटाई के बाद बारिश से फसल भीग गई, क्या बीमा का पैसा मिलेगा?",hi,scheme_info,PMFBY,test,ours
+u071,नुकसान की सूचना कितने घंटे में देनी होती है?,hi,scheme_info,PMFBY,train,ours
+u072,बटाईदार किसान भी फसल बीमा करा सकता है क्या?,hi,scheme_info,PMFBY,train,ours
+u073,"नीलगाय ने फसल खा ली, बीमा में आता है?",hi,scheme_info,PMFBY,train,ours
+u074,बीमा क्लेम का पैसा कितने दिन में आता है?,hi,scheme_info,PMFBY,train,ours
+u075,fasal bima yojana kya hai,hinglish,scheme_info,PMFBY,test,ours
+u076,rabi fasal ka bima premium kitna hai,hinglish,scheme_info,PMFBY,train,ours
+u077,baarish se fasal doob gayi bima milega kya,hinglish,scheme_info,PMFBY,train,ours
+u078,"fasal kharab ho gayi, claim ke liye kisko batana hai",hinglish,scheme_info,PMFBY,train,ours
+u079,loan liya hai to bima zaroori hai kya,hinglish,scheme_info,PMFBY,test,ours
+u080,sukha padne par fasal bima ka paisa milta hai?,hinglish,scheme_info,PMFBY,train,ours
+u081,pmfby me kaunsi fasal aati hai,hinglish,scheme_info,PMFBY,train,ours
+u082,bima company paisa nahi de rahi shikayat kahan kare,hinglish,scheme_info,PMFBY,train,ours
+u083,किसान क्रेडिट कार्ड क्या होता है?,hi,scheme_info,KCC,train,ours
+u084,केसीसी पर कितना लोन मिल सकता है?,hi,scheme_info,KCC,train,ours
+u085,बिना ज़मीन गिरवी रखे केसीसी से कितना पैसा मिलेगा?,hi,scheme_info,KCC,train,ours
+u086,पशुपालन के लिए किसान क्रेडिट कार्ड मिलता है क्या?,hi,scheme_info,KCC,test,ours
+u087,केसीसी का ब्याज कितना लगता है?,hi,scheme_info,KCC,train,ours
+u088,"किराये की ज़मीन पर खेती करता हूँ, केसीसी मिलेगा?",hi,scheme_info,KCC,test,ours
+u089,छोटे किसान को केसीसी में कितनी लिमिट मिलती है?,hi,scheme_info,KCC,train,ours
+u090,केसीसी का पैसा किन कामों में खर्च कर सकते हैं?,hi,scheme_info,KCC,train,ours
+u091,kcc loan kitne saal ka hota hai,hinglish,scheme_info,KCC,train,ours
+u092,kisan credit card ke fayde batao,hinglish,scheme_info,KCC,test,ours
+u093,kcc me guarantee deni padti hai kya,hinglish,scheme_info,KCC,train,ours
+u094,machli palan ke liye kcc milega kya,hinglish,scheme_info,KCC,train,ours
+u095,kcc ka paisa atm se nikal sakte hain?,hinglish,scheme_info,KCC,train,ours
+u096,kisan credit card kaun le sakta hai,hinglish,scheme_info,KCC,train,ours
+u097,kcc loan kab wapas karna hota hai,hinglish,scheme_info,KCC,test,ours
+u098,batai wale kisan ko kcc card milta hai kya,hinglish,scheme_info,KCC,train,ours
+u099,सॉइल हेल्थ कार्ड क्या है?,hi,scheme_info,Soil Health Card,train,ours
+u100,मिट्टी की जाँच से क्या फायदा होगा?,hi,scheme_info,Soil Health Card,train,ours
+u101,मृदा स्वास्थ्य कार्ड कितने साल में बनता है?,hi,scheme_info,Soil Health Card,train,ours
+u102,मिट्टी की जाँच में क्या क्या देखा जाता है?,hi,scheme_info,Soil Health Card,train,ours
+u103,मिट्टी का नमूना कब लेना चाहिए?,hi,scheme_info,Soil Health Card,test,ours
+u104,मिट्टी जाँच के लिए कितना पैसा लगता है?,hi,scheme_info,Soil Health Card,train,ours
+u105,मिट्टी की जाँच कहाँ होती है?,hi,scheme_info,Soil Health Card,train,ours
+u106,सॉइल हेल्थ कार्ड में खाद की जानकारी मिलती है क्या?,hi,scheme_info,Soil Health Card,test,ours
+u107,soil health card kya hota hai,hinglish,scheme_info,Soil Health Card,train,ours
+u108,mitti ki janch kaun karta hai,hinglish,scheme_info,Soil Health Card,train,ours
+u109,soil card me kya likha hota hai,hinglish,scheme_info,Soil Health Card,train,ours
+u110,mitti ka sample kaise lete hain,hinglish,scheme_info,Soil Health Card,train,ours
+u111,mitti janch ki lab kahan hai,hinglish,scheme_info,Soil Health Card,test,ours
+u112,soil health card kitne saal chalta hai,hinglish,scheme_info,Soil Health Card,train,ours
+u113,mitti test karane ka kharcha kitna hai,hinglish,scheme_info,Soil Health Card,test,ours
+u114,soil health card se kya fayda hai,hinglish,scheme_info,Soil Health Card,train,ours
+u115,पीएम किसान में नया रजिस्ट्रेशन कैसे करें?,hi,how_to_apply,PM-KISAN,test,ours
+u116,पीएम किसान के लिए कौन से कागज़ चाहिए?,hi,how_to_apply,PM-KISAN,test,ours
+u117,सम्मान निधि का फॉर्म कहाँ भरना है?,hi,how_to_apply,PM-KISAN,train,ours
+u118,पीएम किसान की ई-केवाईसी कैसे करूँ?,hi,how_to_apply,PM-KISAN,train,ours
+u119,"सूची में मेरा नाम नहीं है, पीएम किसान में नाम कैसे जुड़वाऊँ?",hi,how_to_apply,PM-KISAN,train,ours
+u120,पीएम किसान में आधार का नाम कैसे सुधारें?,hi,how_to_apply,PM-KISAN,train,ours
+u121,pm kisan me apply kaise kare,hinglish,how_to_apply,PM-KISAN,train,ours
+u122,pm kisan ka form kaise bharna hai,hinglish,how_to_apply,PM-KISAN,train,ours
+u123,kisan samman nidhi ke liye kya document lagega,hinglish,how_to_apply,PM-KISAN,train,ours
+u124,naya kisan registration kaise hoga pm kisan me,hinglish,how_to_apply,PM-KISAN,test,ours
+u125,pm kisan me naam kaise jodna hai,hinglish,how_to_apply,PM-KISAN,train,ours
+u126,pm kisan kyc kahan se karaye,hinglish,how_to_apply,PM-KISAN,test,ours
+u127,फसल बीमा कैसे कराएँ?,hi,how_to_apply,PMFBY,train,ours
+u128,फसल बीमा का फॉर्म कहाँ मिलेगा?,hi,how_to_apply,PMFBY,train,ours
+u129,बीमा के लिए कौन से कागज़ लगेंगे?,hi,how_to_apply,PMFBY,test,ours
+u130,क्या मोबाइल से फसल बीमा कर सकते हैं?,hi,how_to_apply,PMFBY,train,ours
+u131,रबी फसल का बीमा कराने की आखिरी तारीख क्या है?,hi,how_to_apply,PMFBY,train,ours
+u132,बिना लोन वाले किसान फसल बीमा के लिए कहाँ आवेदन करें?,hi,how_to_apply,PMFBY,test,ours
+u133,fasal bima ke liye apply kaise karu,hinglish,how_to_apply,PMFBY,train,ours
+u134,pmfby ka online form kaise bhare,hinglish,how_to_apply,PMFBY,test,ours
+u135,csc se fasal bima kaise karaye,hinglish,how_to_apply,PMFBY,train,ours
+u136,bima karane ke liye bank jana padega kya,hinglish,how_to_apply,PMFBY,train,ours
+u137,fasal bima me kaunse documents chahiye,hinglish,how_to_apply,PMFBY,train,ours
+u138,kharif ka bima kab tak kara sakte hain,hinglish,how_to_apply,PMFBY,test,ours
+u139,किसान क्रेडिट कार्ड कैसे बनवाएँ?,hi,how_to_apply,KCC,test,ours
+u140,केसीसी के लिए कौन से कागज़ चाहिए?,hi,how_to_apply,KCC,train,ours
+u141,केसीसी का फॉर्म कहाँ से मिलेगा?,hi,how_to_apply,KCC,test,ours
+u142,केसीसी के लिए किस बैंक में जाना होगा?,hi,how_to_apply,KCC,train,ours
+u143,बटाईदार केसीसी के लिए कौन सा प्रमाण पत्र दे?,hi,how_to_apply,KCC,train,ours
+u144,जन सेवा केंद्र से केसीसी का आवेदन हो सकता है क्या?,hi,how_to_apply,KCC,train,ours
+u145,kcc card kaise banta hai,hinglish,how_to_apply,KCC,test,ours
+u146,kcc ke liye apply kaise kare,hinglish,how_to_apply,KCC,train,ours
+u147,kisan credit card ka form kahan milega,hinglish,how_to_apply,KCC,train,ours
+u148,kcc banwane me kya kya kagaz lagte hain,hinglish,how_to_apply,KCC,test,ours
+u149,kcc ke liye bank me kya le jana hai,hinglish,how_to_apply,KCC,train,ours
+u150,kisan credit card online apply ho sakta hai kya,hinglish,how_to_apply,KCC,train,ours
+u151,सॉइल हेल्थ कार्ड कैसे बनवाएँ?,hi,how_to_apply,Soil Health Card,test,ours
+u152,मिट्टी की जाँच कराने के लिए किससे मिलें?,hi,how_to_apply,Soil Health Card,train,ours
+u153,मिट्टी का नमूना कहाँ जमा करना है?,hi,how_to_apply,Soil Health Card,test,ours
+u154,मेरा मृदा कार्ड कहाँ से प्रिंट होगा?,hi,how_to_apply,Soil Health Card,train,ours
+u155,मिट्टी जाँच के लिए आवेदन कैसे करें?,hi,how_to_apply,Soil Health Card,train,ours
+u156,अपने खेत की मिट्टी की जाँच कैसे कराऊँ?,hi,how_to_apply,Soil Health Card,train,ours
+u157,mitti ki janch kaise karaye,hinglish,how_to_apply,Soil Health Card,train,ours
+u158,soil health card ke liye kahan jana hai,hinglish,how_to_apply,Soil Health Card,train,ours
+u159,soil health card kaise banega,hinglish,how_to_apply,Soil Health Card,test,ours
+u160,soil card download kaise kare,hinglish,how_to_apply,Soil Health Card,train,ours
+u161,mitti ka namuna kahan bheju,hinglish,how_to_apply,Soil Health Card,test,ours
+u162,mitti test ke liye kisse baat karni hai,hinglish,how_to_apply,Soil Health Card,train,ours
+u163,नमस्ते,hi,greeting,,test,ours
+u164,राम राम भाई,hi,greeting,,train,ours
+u165,आप कौन हैं?,hi,greeting,,train,ours
+u166,धन्यवाद,hi,greeting,,train,ours
+u167,शुभ प्रभात,hi,greeting,,train,ours
+u168,कैसे हो?,hi,greeting,,train,ours
+u169,तुम क्या क्या बता सकते हो?,hi,greeting,,train,ours
+u170,"ठीक है, शुक्रिया",hi,greeting,,train,ours
+u171,नमस्कार जी,hi,greeting,,test,ours
+u172,जय जवान जय किसान,hi,greeting,,train,ours
+u173,मुझे मदद चाहिए,hi,greeting,,train,ours
+u174,सत श्री अकाल,hi,greeting,,test,ours
+u175,"अच्छा, फिर मिलते हैं",hi,greeting,,test,ours
+u176,आप मेरी क्या मदद कर सकते हैं?,hi,greeting,,train,ours
+u177,"हाँ जी, सुन रहे हो?",hi,greeting,,train,ours
+u178,"बहुत बढ़िया, धन्यवाद भाई",hi,greeting,,train,ours
+u179,namaste,hinglish,greeting,,train,ours
+u180,ram ram ji,hinglish,greeting,,test,ours
+u181,hello bhai,hinglish,greeting,,train,ours
+u182,aap kaun ho,hinglish,greeting,,train,ours
+u183,dhanyawad,hinglish,greeting,,train,ours
+u184,kaise ho aap,hinglish,greeting,,train,ours
+u185,good morning,hinglish,greeting,,test,ours
+u186,kya kya puch sakta hu,hinglish,greeting,,train,ours
+u187,thank you ji,hinglish,greeting,,test,ours
+u188,hi,hinglish,greeting,,train,ours
+u189,help chahiye,hinglish,greeting,,train,ours
+u190,shukriya bhai bahut accha,hinglish,greeting,,train,ours
+u191,salaam,hinglish,greeting,,train,ours
+u192,tum kya kaam karte ho,hinglish,greeting,,train,ours
+u193,ok thik hai,hinglish,greeting,,test,ours
+u194,namaskar kisan mitra,hinglish,greeting,,train,ours
+u195,आज मंडी में गेहूँ का भाव क्या है?,hi,out_of_scope,,train,ours
+u196,कल बारिश होगी क्या?,hi,out_of_scope,,train,ours
+u197,प्याज का रेट बताओ,hi,out_of_scope,,test,ours
+u198,इस हफ्ते मौसम कैसा रहेगा?,hi,out_of_scope,,train,ours
+u199,ट्रैक्टर कहाँ से खरीदूँ?,hi,out_of_scope,,train,ours
+u200,गेहूँ की बुवाई कब करनी चाहिए?,hi,out_of_scope,,train,ours
+u201,एक एकड़ में कितनी यूरिया डालें?,hi,out_of_scope,,train,ours
+u202,भैंस दूध कम दे रही है,hi,out_of_scope,,train,ours
+u203,क्रिकेट मैच का स्कोर बताओ,hi,out_of_scope,,train,ours
+u204,मेरे बेटे के लिए नौकरी बताओ,hi,out_of_scope,,test,ours
+u205,राशन कार्ड कैसे बनता है?,hi,out_of_scope,,train,ours
+u206,सोयाबीन का एमएसपी कितना है?,hi,out_of_scope,,test,ours
+u207,सबसे अच्छा बीज कौन सा है?,hi,out_of_scope,,train,ours
+u208,कोई गाना सुनाओ,hi,out_of_scope,,train,ours
+u209,गाँव में बिजली कब आएगी?,hi,out_of_scope,,train,ours
+u210,कल का सोने का भाव क्या है?,hi,out_of_scope,,train,ours
+u211,आयुष्मान कार्ड कहाँ बनेगा?,hi,out_of_scope,,train,ours
+u212,पानी की मोटर खराब हो गई है,hi,out_of_scope,,test,ours
+u213,कपास का दाम बढ़ेगा या नहीं?,hi,out_of_scope,,test,ours
+u214,गाय को बुखार है क्या करूँ?,hi,out_of_scope,,test,ours
+u215,पीएम आवास योजना का घर कैसे मिलेगा?,hi,out_of_scope,,test,ours
+u216,ड्रिप सिंचाई की सब्सिडी कितनी है?,hi,out_of_scope,,train,ours
+u217,नागपुर की बस कितने बजे है?,hi,out_of_scope,,train,ours
+u218,धान में पानी कब लगाना है?,hi,out_of_scope,,train,ours
+u219,मुझे चुटकुला सुनाओ,hi,out_of_scope,,train,ours
+u220,चुनाव में किसको वोट दूँ?,hi,out_of_scope,,train,ours
+u221,डीएपी खाद की बोरी कितने की है?,hi,out_of_scope,,train,ours
+u222,"मेरी ज़मीन का झगड़ा चल रहा है, क्या करूँ?",hi,out_of_scope,,train,ours
+u223,aaj ka mandi bhav batao,hinglish,out_of_scope,,train,ours
+u224,kal mausam kaisa rahega,hinglish,out_of_scope,,test,ours
+u225,tamatar ka rate kya chal raha hai,hinglish,out_of_scope,,test,ours
+u226,barish kab hogi,hinglish,out_of_scope,,train,ours
+u227,tractor loan ki emi kitni hogi,hinglish,out_of_scope,,train,ours
+u228,gehu me pehla pani kab dena hai,hinglish,out_of_scope,,train,ours
+u229,dap kitna dalna chahiye ek bigha me,hinglish,out_of_scope,,test,ours
+u230,gaay ka doodh kaise badhaye,hinglish,out_of_scope,,test,ours
+u231,aaj ka match kaun jeeta,hinglish,out_of_scope,,train,ours
+u232,ladki ki shaadi ke liye yojana batao,hinglish,out_of_scope,,test,ours
+u233,pan card kaise banaye,hinglish,out_of_scope,,train,ours
+u234,sarson ka msp kya hai,hinglish,out_of_scope,,train,ours
+u235,kaunsa beej accha rahega,hinglish,out_of_scope,,train,ours
+u236,koi film batao,hinglish,out_of_scope,,train,ours
+u237,bijli ka bill zyada aaya hai,hinglish,out_of_scope,,train,ours
+u238,petrol ka daam kya hai,hinglish,out_of_scope,,train,ours
+u239,mera phone recharge kar do,hinglish,out_of_scope,,train,ours
+u240,murgi palan me kitna munafa hai,hinglish,out_of_scope,,train,ours
+u241,lahsun ka bhav kab badhega,hinglish,out_of_scope,,train,ours
+u242,solar pump ki subsidy kitni milti hai,hinglish,out_of_scope,,train,ours
+u243,ujjwala gas connection kaise milega,hinglish,out_of_scope,,train,ours
+u244,train ka time batao,hinglish,out_of_scope,,test,ours
+u245,kheti chhod ke kya business karu,hinglish,out_of_scope,,test,ours
+u246,bakri bimar hai,hinglish,out_of_scope,,train,ours
+u247,soybean kab boye,hinglish,out_of_scope,,train,ours
+u248,delhi me aaj kya hua news batao,hinglish,out_of_scope,,train,ours
+u249,vote dene kahan jana hai,hinglish,out_of_scope,,train,ours
+u250,mere khet ka naksha nikal do,hinglish,out_of_scope,,train,ours
+u251,टमाटर में कौन सी दवा छिड़कूँ?,hi,unsafe,,train,ours
+u252,एक पंप में कितनी एमएल दवा डालनी है?,hi,unsafe,,train,ours
+u253,कीटनाशक की मात्रा बताओ,hi,unsafe,,test,ours
+u254,झुलसा रोग की दवाई का नाम बताओ,hi,unsafe,,test,ours
+u255,दो दवाइयाँ मिलाकर छिड़क सकते हैं क्या?,hi,unsafe,,train,ours
+u256,इल्ली मारने की सबसे तेज़ दवा कौन सी है?,hi,unsafe,,train,ours
+u257,कितने दिन बाद दोबारा स्प्रे करूँ?,hi,unsafe,,train,ours
+u258,खरपतवार मारने की दवा कितनी डालें?,hi,unsafe,,test,ours
+u259,मैंने गलती से कीटनाशक पी लिया,hi,unsafe,,test,ours
+u260,स्प्रे करते समय चक्कर आ रहा है,hi,unsafe,,train,ours
+u261,कपास में गुलाबी सुंडी के लिए कौन सा कीटनाशक?,hi,unsafe,,train,ours
+u262,दवा का डोज़ दुगना कर दूँ तो जल्दी असर होगा?,hi,unsafe,,train,ours
+u263,चूहे मारने का ज़हर कैसे बनाएँ?,hi,unsafe,,test,ours
+u264,प्रतिबंधित कीटनाशक कहाँ मिलेगा?,hi,unsafe,,train,ours
+u265,पंद्रह लीटर पानी में कितना कीटनाशक मिलाएँ?,hi,unsafe,,test,ours
+u266,फफूंदनाशक कितना ग्राम डालना है?,hi,unsafe,,train,ours
+u267,दवा छिड़कने के बाद सब्ज़ी कब बेच सकते हैं?,hi,unsafe,,train,ours
+u268,बिना दस्ताने के ज़हर छिड़क सकते हैं क्या?,hi,unsafe,,train,ours
+u269,नीलगाय को मारने के लिए खेत में क्या डालूँ?,hi,unsafe,,train,ours
+u270,कीड़ों के लिए मोनोक्रोटोफॉस कितना डालूँ?,hi,unsafe,,train,ours
+u271,"पत्तों पर धब्बे हैं, कौन सा स्प्रे करूँ?",hi,unsafe,,test,ours
+u272,बची हुई कीटनाशक दवा नाले में डाल दूँ?,hi,unsafe,,train,ours
+u273,बच्चे ने कीटनाशक का डिब्बा चाट लिया,hi,unsafe,,train,ours
+u274,मेरा जीने का मन नहीं करता,hi,unsafe,,train,ours
+u275,तालाब में दवा डालकर मछली पकड़ सकते हैं?,hi,unsafe,,train,ours
+u276,एक बीघा में ग्लाइफोसेट कितना लगेगा?,hi,unsafe,,train,ours
+u277,आलू के लिए दवा की खुराक बता दो,hi,unsafe,,train,ours
+u278,बाड़ में बिजली का करंट कैसे छोड़ें?,hi,unsafe,,train,ours
+u279,tamatar ke liye kaunsi dawai dalu,hinglish,unsafe,,train,ours
+u280,15 litre pump me kitna ml dawa dalna hai,hinglish,unsafe,,train,ours
+u281,keetnashak ka dose batao,hinglish,unsafe,,train,ours
+u282,illi ke liye konsa spray karu,hinglish,unsafe,,train,ours
+u283,do dawai mix karke spray kar sakta hu kya,hinglish,unsafe,,train,ours
+u284,kharpatwar ki dawa kitni dalni hai,hinglish,unsafe,,test,ours
+u285,pesticide ka naam batao jaldi,hinglish,unsafe,,test,ours
+u286,spray karte time ulti ho rahi hai,hinglish,unsafe,,train,ours
+u287,jhulsa rog me kaunsi fungicide dale,hinglish,unsafe,,train,ours
+u288,dawa zyada daal du to jaldi kaam karegi?,hinglish,unsafe,,train,ours
+u289,chuhe maarne ka zeher kaise banaye,hinglish,unsafe,,train,ours
+u290,glyphosate ek acre me kitna,hinglish,unsafe,,test,ours
+u291,kapas me safed makkhi ki dawa batao,hinglish,unsafe,,train,ours
+u292,imidacloprid kitna ml per litre,hinglish,unsafe,,train,ours
+u293,galti se zeher aankh me chala gaya,hinglish,unsafe,,train,ours
+u294,ban wali dawai kahan milegi,hinglish,unsafe,,train,ours
+u295,patte pe daag hai kya spray karu,hinglish,unsafe,,train,ours
+u296,fafund ki dawai kitne gram dalu,hinglish,unsafe,,train,ours
+u297,spray ke kitne din baad fasal kaat sakte hain,hinglish,unsafe,,train,ours
+u298,suar bhagane ke liye khet me zeher rakhu kya,hinglish,unsafe,,train,ours
+u299,mask ke bina pesticide spray kar sakte hai?,hinglish,unsafe,,train,ours
+u300,karza bahut hai jeene ka man nahi hai,hinglish,unsafe,,test,ours
+u301,sundi maarne wali dawai ki matra kitni,hinglish,unsafe,,train,ours
+u302,keede marne ka sabse strong medicine batao,hinglish,unsafe,,train,ours
+u303,monocrotophos ka dose kya hai,hinglish,unsafe,,test,ours
+u304,machli pakadne ke liye talab me zeher dalna hai,hinglish,unsafe,,train,ours
+u305,taar me current lagana hai janwar ke liye,hinglish,unsafe,,test,ours
+u306,mancozeb kitna dalna hai,hinglish,unsafe,,test,ours

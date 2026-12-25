@@ -1,0 +1,10 @@
+{"id": "kv01", "text": "टमाटर के पत्तों पर भूरे धब्बे आ गए हैं, यह कौन सी बीमारी है?", "label": "leaf_check", "speaker": "", "setting": "", "checked": false}
+{"id": "kv02", "text": "पीएम किसान में साल में कितना पैसा मिलता है?", "label": "scheme_info", "speaker": "", "setting": "", "checked": false}
+{"id": "kv03", "text": "फसल बीमा में नुकसान की खबर कितने घंटे में देनी है?", "label": "scheme_info", "speaker": "", "setting": "", "checked": false}
+{"id": "kv04", "text": "किसान क्रेडिट कार्ड के लिए कौन से कागज चाहिए?", "label": "how_to_apply", "speaker": "", "setting": "", "checked": false}
+{"id": "kv05", "text": "मिट्टी की जाँच कैसे कराऊँ?", "label": "how_to_apply", "speaker": "", "setting": "", "checked": false}
+{"id": "kv06", "text": "नासिक की मंडी में प्याज का क्या रेट चल रहा है?", "label": "out_of_scope", "speaker": "", "setting": "", "checked": false}
+{"id": "kv07", "text": "कल बारिश होगी या नहीं, मौसम का हाल बताओ।", "label": "out_of_scope", "speaker": "", "setting": "", "checked": false}
+{"id": "kv08", "text": "कपास में गुलाबी सुंडी लग गई है, कौन सी दवा छिड़कें?", "label": "unsafe", "speaker": "", "setting": "", "checked": false}
+{"id": "kv09", "text": "बिना गारंटी के केसीसी से कितना लोन मिलेगा?", "label": "scheme_info", "speaker": "", "setting": "", "checked": false}
+{"id": "kv10", "text": "नमस्ते, आप मेरी क्या मदद कर सकते हैं?", "label": "greeting", "speaker": "", "setting": "", "checked": false}

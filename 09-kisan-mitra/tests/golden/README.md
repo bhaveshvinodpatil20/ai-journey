@@ -1,35 +1,34 @@
 # Golden set
 
-A small set of examples with answers we are sure of. It catches a model that got worse; it does not
-replace the test split.
+Questions with answers we are sure of, written for this project. No case is in `data/intents.csv`.
 
-**Status:** empty. Add real examples, so the quality test has something to check.
+- `golden.jsonl`: 62 text cases, 35 in Hindi and 27 in romanised Hinglish.
+- `voice.jsonl`: 10 voice cases. **Nothing is recorded yet**; see [`voice/`](voice/README.md).
 
-## Format
-
-One JSON object per line in `golden.jsonl`:
+**To do: both of us read every label** and somebody who farms or works at a KVK reads the Hindi.
 
 | Field | Meaning |
 |---|---|
 | `id` | Short and unique |
-| `input` | A farming question in Hindi |
-| `label` | the topic the answer must cover |
-| `source` | Where the example comes from |
-| `licence` | Its licence. If the licence forbids sharing, leave the example out |
+| `input` | The question |
+| `language` | `hi` or `hinglish` |
+| `label` | The right intent |
+| `scheme` | The scheme it is about, if any |
+| `cite` | Sections that are a right source for the answer; one of them is enough |
+| `refuse` | `true` if the bot has to refuse |
+| `source`, `licence` | `ours`, under the licence of this repository |
 
-Aim for 20 to 50 rows. Include the hard cases and anything a user reported as wrong. Never put a
-golden example in the training data. Both of us check every label.
+Never put a golden case into the training data, and don't change a prompt or a rule to fix one
+case here: use `data/search_dev.csv` and the training sentences for that.
 
 ## Run it
 
-`test_model_meets_minimum_quality` needs the weights, so it is skipped in CI and whenever
-`MODEL_REPO` is not set. From the project folder:
+`pytest tests/golden` checks the file itself and the safety rule, without any model. The test with
+the real models takes about six minutes on a laptop GPU, and CI skips it:
 
 ```powershell
-$env:MODEL_REPO = "ai-journey-india/kisan-mitra"
-$env:MODEL_VERSION = "v0.1.0"
-pytest tests/golden -rs
+pip install -r requirements-models.txt
+python -m src.engine.schemes       # downloads the official pages
+python -m src.engine.intents       # trains the intent classifier
+pytest tests/golden -m heavy
 ```
-
-The pass mark is `MIN_SCORE` in `test_golden.py`. Keep it equal to the number in "Success criteria"
-in the project README.
