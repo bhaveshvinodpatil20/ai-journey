@@ -1,0 +1,281 @@
+"""The scheme knowledge: official pages, cut into sections that an answer can cite.
+
+`data/schemes/sources.csv` lists the documents and `data/schemes/sections.csv` says where each
+section starts and ends. **The official text itself is not in git:** the terms of some of the
+websites ask for permission before it is published again. This module downloads the documents into
+`data/raw/schemes/` and cuts the sections out, so everybody gets the same chunks.
+
+`data/schemes/hindi.csv` says each section in simple Hindi, **in our own words**. The language model
+reads it next to the official text, because it made mistakes when it had to put the English of a
+law into Hindi by itself. People can check 65 short texts once; nobody can check every answer.
+
+python -m src.engine.schemes            # download what is missing, cut, check, write chunks.jsonl
+python -m src.engine.schemes --verify   # also read every PDF with a second program and compare
+"""
+
+import csv
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+import urllib.request
+from html.parser import HTMLParser
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[2] / "data"
+RAW = DATA / "raw" / "schemes"
+CHUNKS = RAW / "chunks.jsonl"
+SCHEMES = {
+    "PM-KISAN": "पीएम किसान सम्मान निधि (किसान सम्मान निधि)",
+    "PMFBY": "प्रधानमंत्री फसल बीमा योजना",
+    "KCC": "किसान क्रेडिट कार्ड",
+    "Soil Health Card": "मृदा स्वास्थ्य कार्ड (सॉइल हेल्थ कार्ड)",
+}
+
+# Lines that stand on every page and are not part of the text.
+PAGE_LINES = re.compile(
+    r"^\s*(www\.pmfby\.gov\.in|Revamped Operational Guidelines of PMFBY)?\s*\d{0,3}\s*$", re.M
+)
+# The PM-KISAN FAQ is a scan, and its hidden text has reading mistakes. We compared the sections we
+# use with the pictures of the pages, and these are all the corrections they need.
+FAQ_FIXES = {
+    "PIV-Kisan": "PM-Kisan",
+    "PIV-KISAN": "PM-KISAN",
+    "PI\\/-Kisan": "PM-Kisan",
+    "PI\\\\/-Kisan": "PM-Kisan",
+    "informatron": "information",
+    "requlred": "required",
+    "lr/eghalaya": "Meghalaya",
+    "31't N/arch": "31st March",
+    "ln these": "In these",
+    "lf the": "If the",
+    "lD Card": "ID Card",
+    "authoritres": "authorities",
+    "[\\tlobile": "Mobile",
+    "SlVlS": "SMS",
+    "www. pmkisan.qov. in": "www.pmkisan.gov.in",
+    "uploadrng": "uploading",
+    "lfduk I": "/ Taluk /",
+    "17. ls any": "17. Is any",
+    "18. ls any": "18. Is any",
+    "P[\\/-Kisan": "PM-Kisan",
+    "time{o-time": "time-to-time",
+    "farmers'family": "farmers' family",
+    # Question 18 and two list numbers stand in the wrong place in the hidden text of question 20.
+    " 18. Is any person / farmer who is cultivating a land but is not having the land holding in"
+    " his / her own name, for example tenant farmers, is eligible to get benefit under the Scheme?"
+    " (iii) (iv) Number and": " Number and",
+    "etc.) Bank Account Number": "etc.) (iii) Bank Account Number",
+    " Mobile number - though": " (iv) Mobile number - though",
+    "(ii) (iii) Beneficiary Status": "(iii) Beneficiary Status",
+    "options / links:- New Farmer's": "options / links:- (i) New Farmer's",
+    "for payment. Edit Aadhaar": "for payment. (ii) Edit Aadhaar",
+}
+
+
+def read_csv(path: Path) -> list[dict]:
+    with open(path, encoding="utf-8", newline="") as file:
+        return list(csv.DictReader(file))
+
+
+def sources() -> dict[str, dict]:
+    return {row["key"]: row for row in read_csv(DATA / "schemes" / "sources.csv")}
+
+
+def summaries() -> dict[str, str]:
+    return {row["id"]: row["hindi"] for row in read_csv(DATA / "schemes" / "hindi.csv")}
+
+
+def sections() -> list[dict]:
+    return read_csv(DATA / "schemes" / "sections.csv")
+
+
+# ---------------------------------------------------------------------------------------------
+# From a document to plain text
+
+
+class _Text(HTMLParser):
+    BREAKS = {"p", "br", "div", "li", "tr", "td", "th", "h1", "h2", "h3", "h4"}
+
+    def __init__(self):
+        super().__init__()
+        self.parts, self.hidden = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        self.hidden += tag in ("script", "style")
+        if tag in self.BREAKS:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        self.hidden -= tag in ("script", "style")
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
+
+
+def html_text(data: bytes) -> str:
+    parser = _Text()
+    parser.feed(data.decode("utf-8", "replace"))
+    return "".join(parser.parts)
+
+
+def pdf_text(path: Path) -> str:
+    import pypdfium2
+
+    document = pypdfium2.PdfDocument(str(path))
+    pages = [page.get_textpage().get_text_range().replace("\r\n", "\n") for page in document]
+    return "\n".join(PAGE_LINES.sub("", page) for page in pages)
+
+
+def tidy(text: str) -> str:
+    """One space between words, and none of the invisible marks that PDFs hide in a word."""
+    text = re.sub("[\u00ad\u200b\ufffe\ufeff]", "", text).replace("\xa0", " ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def document_text(key: str, path: Path) -> str:
+    text = tidy(pdf_text(path) if path.suffix == ".pdf" else html_text(path.read_bytes()))
+    if key == "pmkisan_faq":
+        for wrong, right in FAQ_FIXES.items():
+            text = text.replace(wrong, right)
+    return text
+
+
+def fetch(row: dict) -> Path:
+    path = RAW / row["file"]
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        request = urllib.request.Request(row["url"], headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(request, timeout=90) as response:
+            path.write_bytes(response.read())
+    return path
+
+
+# ---------------------------------------------------------------------------------------------
+# From text to sections
+
+
+def cut(text: str, start: str, end: str) -> str:
+    """The text from the first words of a section to its last words, both included."""
+    a = text.find(start)
+    if a < 0:
+        raise ValueError(f"start not found: {start!r}")
+    b = text.find(end, a)
+    if b < 0:
+        raise ValueError(f"end not found: {end!r}")
+    return text[a : b + len(end)]
+
+
+def fingerprint(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def build() -> list[dict]:
+    """Every section with its text. Raises ValueError if a document no longer says the same."""
+    texts, chunks = {}, []
+    documents, hindi = sources(), summaries()
+    for row in sections():
+        key = row["source"]
+        if key not in texts:
+            texts[key] = document_text(key, fetch(documents[key]))
+        text = cut(texts[key], row["start"], row["end"])
+        if row["sha256"] and fingerprint(text) != row["sha256"]:
+            raise ValueError(f"{row['scheme']}, {row['section']}: the source has changed")
+        name = f"{row['scheme']}, {row['section']}"
+        chunks.append(
+            {
+                "id": name,
+                "scheme": row["scheme"],
+                "section": row["section"],
+                "title": row["title"],
+                "title_hi": row["title_hi"],
+                "note": row["note"],
+                "hindi": hindi[name],
+                "text": text,
+                "source": documents[key]["title"],
+                "url": documents[key]["url"],
+                "date": documents[key]["date"],
+            }
+        )
+    return chunks
+
+
+def save(chunks: list[dict], path: Path = CHUNKS) -> None:
+    lines = [json.dumps(chunk, ensure_ascii=False) for chunk in chunks]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def load(path: Path = CHUNKS) -> list[dict]:
+    if not path.exists():
+        save(build(), path)
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
+def passage(chunk: dict) -> str:
+    """What the search reads: our titles, our note, our Hindi and the official text."""
+    head = f"{chunk['scheme']} ({SCHEMES[chunk['scheme']]}): {chunk['title']}. {chunk['title_hi']}"
+    return "\n".join(part for part in (head, chunk["note"], chunk["hindi"], chunk["text"]) if part)
+
+
+# ---------------------------------------------------------------------------------------------
+# Checking the sections against the documents a second time
+
+
+def second_reading(path: Path, page: int) -> str:
+    """A page and the next one through another program (pdfminer), which shares no code with
+    the first."""
+    from pdfminer.high_level import extract_text
+
+    return extract_text(str(path), page_numbers=[page, page + 1])
+
+
+def letters(text: str) -> str:
+    """Letters and digits only: the two programs don't agree on where a space is."""
+    text = unicodedata.normalize("NFKC", tidy(text)).lower()  # "ﬁ" is one letter in some PDFs
+    return re.sub(r"[^a-z0-9]", "", text)
+
+
+def agreement(section: str, document: str, size: int = 12) -> float:
+    """The share of a section's runs of 12 letters that the other reading has too."""
+    section, document = letters(section), letters(document)
+    runs = [section[i : i + size] for i in range(max(1, len(section) - size + 1))]
+    return sum(run in document for run in runs) / len(runs)
+
+
+def verify(chunks: list[dict]) -> list[tuple[str, float]]:
+    """Read each PDF section a second time. Web pages have no second reading: we read them."""
+    import pypdfium2
+
+    documents, pages, result = sources(), {}, []
+    for row, chunk in zip(sections(), chunks, strict=True):
+        path = RAW / documents[row["source"]]["file"]
+        if path.suffix != ".pdf":
+            continue
+        if path not in pages:
+            pages[path] = [
+                letters(page.get_textpage().get_text_range())
+                for page in pypdfium2.PdfDocument(str(path))
+            ]
+        start = letters(row["start"])
+        # An index at the front repeats some headings, so take the page that fits best.
+        found = [i for i, page in enumerate(pages[path]) if start in page] or [0]
+        page = max(found, key=lambda i: agreement(chunk["text"], "".join(pages[path][i : i + 2])))
+        result.append((chunk["id"], agreement(chunk["text"], second_reading(path, page))))
+    return result
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    chunks = build()
+    save(chunks)
+    for scheme in SCHEMES:
+        print(f"{scheme}: {sum(c['scheme'] == scheme for c in chunks)} sections")
+    if "--verify" in sys.argv:
+        for name, share in verify(chunks):
+            print(f"{share:5.0%}  {name}")
+
+
+if __name__ == "__main__":
+    main()
