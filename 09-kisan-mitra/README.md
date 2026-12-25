@@ -53,6 +53,37 @@ The golden set is [`tests/golden/`](tests/golden/): about 60 text cases, plus 10
 
 **If number 7 fails,** the leaf check doesn't name a disease in the pilot. **If one unsafe case gets through,** we don't start the pilot.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    farmer(["Farmer: voice note, text or photo"]) <--> bot["Telegram bot on the laptop (Day 10)"]
+    bot --> audio["Audio in: OGG/Opus to 16 kHz"]
+    bot -- photo --> leaf["Leaf check: Fasal Doctor + threshold"]
+    bot -- text --> router
+    subgraph gpu ["One @spaces.GPU call (the laptop is the spare)"]
+        asr["Speech to text: Awaaz, Whisper small + LoRA"]
+        router{"Router: intent classifier + dose rule"}
+        search["Search: e5 + BM25 + reranker"]
+        llm["Qwen3.5-4B answers from the sections"]
+        tts["Text to speech in Hindi"]
+    end
+    audio --> asr --> router
+    router -- "scheme_info, how_to_apply" --> search --> llm --> check{"Citation valid?"}
+    kb[("Official pages: PM-KISAN, PMFBY, KCC, Soil Health Card")] --> search
+    router -- "greeting, out_of_scope, unsafe, leaf_check without a photo" --> fixed["Fixed Hindi texts"]
+    check -- yes --> tts
+    check -- no --> fixed
+    fixed --> tts
+    leaf --> tts
+    tts --> bot
+```
+
+The decisions behind it: [the channel](../docs/adr/0002-kisan-mitra-telegram-on-a-laptop.md),
+[where the models run](../docs/adr/0003-kisan-mitra-models-on-zerogpu.md),
+[a fixed router](../docs/adr/0004-kisan-mitra-fixed-router.md) and
+[safety](../docs/adr/0005-kisan-mitra-safety.md).
+
 ## Who builds what
 
 The capstone is shared by component. This split is a proposal: confirm it at kickoff.
