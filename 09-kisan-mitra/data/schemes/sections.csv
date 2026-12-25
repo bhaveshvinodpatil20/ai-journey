@@ -1,0 +1,66 @@
+scheme,section,title,title_hi,source,start,end,note,sha256
+PM-KISAN,2,What the scheme pays,कितना पैसा मिलता है: साल में 6000 रुपये,pmkisan_guidelines,2. Objective and Benefits,subject to certain exclusions.,,56ffbb83a0dbd0f4
+PM-KISAN,3,Who counts as a farmer's family,"किसान परिवार किसे कहते हैं: पति, पत्नी और नाबालिग बच्चे",pmkisan_guidelines,3. Definition of farmer,for calculation of benefit.,,2c5f193db7957e57
+PM-KISAN,4.1,Who cannot get it,"किसे नहीं मिलेगा: आयकर देने वाले, सरकारी कर्मचारी, पेंशन, डॉक्टर, वकील",pmkisan_guidelines,4.1 The following categories,any benefit under the Scheme.,,b748a1579122dcb2
+PM-KISAN,4.2,Wrong self-declaration,गलत जानकारी देने पर पैसा वापस लिया जाएगा,pmkisan_guidelines,4.2 For the purpose of exclusion,penal actions as per law.,,e2176819a7af7f74
+PM-KISAN,5.1,Name in the land records,ज़मीन के कागज़ (खतौनी) में नाम होना ज़रूरी,pmkisan_guidelines,5.1 The benefit shall be paid,in this regard.,,c0e76e136b1550bd
+PM-KISAN,5.2,The cut-off date for land ownership,ज़मीन 1 फरवरी 2019 से पहले नाम पर होनी चाहिए,pmkisan_guidelines,5.2 The cut-off date,succession due to death.,,a408673553acb156
+PM-KISAN,5.3.3,"Land inherited, bought or received as a gift later","ज़मीन विरासत में मिली, खरीदी या दान में मिली तो",pmkisan_guidelines,5.3.3 Subsequent to 01.02.2019,subsequent to such a transfer.,,02dfcd11d1337c3a
+PM-KISAN,7.2,Complaints,शिकायत कहाँ करें,pmkisan_guidelines,7.2 The States shall also notify,within two weeks time.,,192211f64a70f533
+PM-KISAN,10.1,The three instalments,"तीन किस्तें, हर किस्त 2000 रुपये, हर चार महीने में",pmkisan_guidelines,10.1 The financial benefit,December-March.,,2c5fb5b70a66d467
+PM-KISAN,FAQ 10,More than two hectares of land,दो हेक्टेयर से ज़्यादा ज़मीन वाले किसान,pmkisan_faq,10. Will any individual,size of their land holdings.,,8ff8dc65f4c974ec
+PM-KISAN,FAQ 17,Land in the father's name,ज़मीन पिता या दादा के नाम पर है,pmkisan_faq,17. Is any person,then he / she will be eligible.,,ec7dec2a1822935e
+PM-KISAN,FAQ 18,Tenant farmers,बटाईदार और किराये की ज़मीन वाले किसान,pmkisan_faq,No. Land holding is the sole criteria,benefit under the Scheme,"The question: is a person who cultivates land that is not in their own name, for example a tenant farmer, eligible?",5dcff7806ad35389
+PM-KISAN,FAQ 20,Papers needed to register,"पंजीकरण के लिए कागज़: आधार, बैंक खाता, IFSC, मोबाइल नंबर",pmkisan_faq,20. What is the mandatory,can be communicated.,,ae4780796d791aa6
+PM-KISAN,FAQ 21,How to know that your name is on the list,लाभार्थी सूची में नाम कैसे देखें,pmkisan_faq,21. How does a landholder,in the PM-Kisan portal.,,7dfdf4b87eb8baae
+PM-KISAN,FAQ 22,"How to register, and what to do if your name is missing","नया पंजीकरण (आवेदन) कैसे करें, नाम सूची में नहीं है तो क्या करें",pmkisan_faq,22. What is the remedy,payment of their installments.,,21143f14eddc802c
+PM-KISAN,FAQ 34,Applying through the village Patwari,पटवारी या राजस्व अधिकारी के पास आवेदन,pmkisan_faq,34. What is the procedure,time-to-time on the portal.,,4685d4c30da97055
+PM-KISAN,FAQ 35,An instalment did not come,किस्त नहीं आई तो बाद में मिलेगी या नहीं,pmkisan_faq,35. If a farmer registered,delay is removed / resolved.,,3fab217fe4b7908a
+PM-KISAN,eKYC,eKYC is compulsory,"ई-केवाईसी (eKYC) ज़रूरी है, कहाँ कराएँ",pmkisan_home,eKYC is MANDATORY,State Authorized User Logins.,CSC is the Common Service Centre (जन सेवा केंद्र).,64da7ca690412e57
+PM-KISAN,Status,How to check your payment,"पैसा आया या नहीं, स्टेटस कैसे देखें, शिकायत कैसे करें",pib_pmkisan,A dedicated ‘Farmers Corner’,Monitoring System (CPGRAMS) Portal.,,2bc0daa7309d7c30
+PMFBY,3.1,Who can insure,कौन बीमा करा सकता है: बटाईदार और किरायेदार किसान भी,pmfby_guidelines,3.1 All farmers including sharecroppers,crops intended to be sown.,,aae7815ed37d2968
+PMFBY,3.1.1.1,Is it compulsory with a KCC loan?,"क्या केसीसी या लोन वाले किसान के लिए बीमा ज़रूरी है, बीमा नहीं चाहिए तो",pmfby_guidelines,3.1.1.1 The scheme is optional,essentially covered.,,112b3a61b5b2758a
+PMFBY,4,Which crops,"कौन सी फसलें: अनाज, दालें, तिलहन, बागवानी",pmfby_guidelines,4. Coverage of Crops:,estimation is available.,,6d33ca145b8bd816
+PMFBY,5.1,Which risks are covered,"किस नुकसान का बीमा: सूखा, बाढ़, कीट, रोग, ओले, तूफान",pmfby_guidelines,5.1 Basic Cover:,"hailstorm, and cyclone.",,a66cfe7375e43f43
+PMFBY,5.2.1,Sowing was not possible,बारिश न होने से बुवाई नहीं हो पाई,pmfby_guidelines,5.2.1 Prevented Sowing,climatic conditions.,Only where the State has notified this cover.,2f6d3a60457b52f4
+PMFBY,5.2.3,Damage after the harvest,"कटाई के बाद खेत में रखी फसल का नुकसान, 14 दिन तक",pmfby_guidelines,5.2.3 Post-Harvest Losses:,unseasonal rains.,Only where the State has notified this cover.,fa884cc9bdce0524
+PMFBY,5.2.4,Damage on one farm,"सिर्फ मेरे खेत में ओले, भूस्खलन, जलभराव या बिजली से आग",pmfby_guidelines,5.2.4 Localized Calamities:,in the notified area.,Only where the State has notified this cover.,4a25e48757eeff1b
+PMFBY,5.4,What is not covered,"किसका बीमा नहीं: युद्ध, जानबूझकर नुकसान, रोका जा सकने वाला नुकसान",pmfby_guidelines,5.4 General Exclusions:,shall be excluded.,,9c0be6a8ab9fb529
+PMFBY,8.3,No fee at the CSC,जन सेवा केंद्र पर कोई फीस नहीं,pmfby_guidelines,8.3 No charges/fee,any fees from the farmers.,,2217444c5dc22b94
+PMFBY,13.1,How much the farmer pays,"किसान को कितना प्रीमियम देना है: खरीफ 2%, रबी 1.5%, बागवानी 5%",pmfby_guidelines,13.1 The Actuarial Premium Rate,as per the following Table 1:,"Table 1, the most a farmer pays: Kharif food grain and oilseed crops 2.0% of the sum insured; Rabi food grain and oilseed crops 1.5%; annual commercial and annual horticultural crops 5%, in Kharif and Rabi; perennial horticultural and commercial crops (pilot) 5%. If the actuarial rate is lower, the farmer pays that.",3a5ef08f1880cd3c
+PMFBY,16.2,Last date to apply,"आखिरी तारीख: खरीफ 15 जुलाई, रबी 15 दिसंबर",pmfby_guidelines,16.2 The cut-off date for enrolment,15 December for Rabi crops.,Each State sets the date for each crop and district.,8b7cc9086d5bb7a6
+PMFBY,17.6.1,Where to apply without a loan,बिना लोन वाले किसान आवेदन कहाँ करें: बैंक या जन सेवा केंद्र,pmfby_guidelines,17.6.1 All non-loanee farmers,of insurance company.,,bb969636d67b6b74
+PMFBY,17.6.4,Applying at a CSC,जन सेवा केंद्र से आवेदन: आधार और बैंक खाता,pmfby_guidelines,17.6.4 In case of application submitted through CSCs,proper filling of application form.,,1d82b4cd3459aba2
+PMFBY,17.7.2,Applying online or in the app,ऑनलाइन या क्रॉप इंश्योरेंस ऐप से आवेदन,pmfby_guidelines,17.7.2 Non-loanee farmer can also submit,proper filling of application form.,,ab2f130aeedb3b8b
+PMFBY,21.3.2.7,Payment when sowing failed,बुवाई नहीं हुई तो कितना पैसा मिलेगा: बीमा राशि का 25%,pmfby_guidelines,21.3.2.7 The amount payable,period for the same.,,97ac86a05b3d6668
+PMFBY,21.5.4.1,Report damage within 72 hours: what to say,"72 घंटे के अंदर सूचना दें, क्या-क्या बताना है",pmfby_guidelines,21.5.4.1 Time and method,48 hours of receipt of such request.,,ca1a9664d8fc761f
+PMFBY,21.5.4.2,Report damage within 72 hours: whom to tell,"फसल खराब हो गई, नुकसान की सूचना किसे दें: ऐप, टोल-फ्री नंबर, बैंक, कृषि विभाग",pmfby_guidelines,21.5.4.2 Channel of reporting,investigation/assessment.,,cdf0b96283f61560
+PMFBY,21.5.8.7,How soon the claim is paid,क्लेम का पैसा कितने दिन में: सर्वे के 15 दिन के अंदर,pmfby_guidelines,21.5.8.7 The Insurance Company,survey of loss.,,85c13e964ab30923
+PMFBY,23.7,How the claim is paid,क्लेम का पैसा सीधे बैंक खाते में,pmfby_guidelines,23.7 In case of farmers covered,National Crop Insurance Portal.,,1bbdb01461afe83d
+PMFBY,30.2,Complaints,बीमा की शिकायत कहाँ करें: तहसील या जिला कृषि अधिकारी,pmfby_guidelines,30.2 At the initial level,Redressal Committee (DGRC).,,1446ab14dee07f67
+PMFBY,Wild animals,"Damage by wild animals, and flooded paddy, from Kharif 2026","जंगली जानवर (नीलगाय, सूअर, हाथी) से नुकसान, धान में जलभराव",pib_pmfby,"Under the revised framework, crop loss",from Kharif 2026.,,cb165d638fad03d5
+KCC,2,From when these rules apply,ये नियम कब से लागू हैं,kcc_rbi,2. The Directions shall be applicable,next renewal.,,140ca879f1fa43e5
+KCC,8,What the loan is for,"केसीसी का पैसा किस काम के लिए: खेती, पशुपालन, मछली पालन, घर खर्च",kcc_rbi,"8. Under the KCC Scheme, banks shall",(8) Investment requirements for agriculture and allied activities.,,a95af0d40536e47a
+KCC,12,Who can get it,"किसे मिल सकता है: ज़मीन के मालिक, किरायेदार, बटाईदार, समूह",kcc_rbi,12. Eligibility,"oral lessees, and sharecroppers.",,b83d624f262d5b40
+KCC,13(1),How the limit is worked out,"लिमिट कैसे तय होती है, कितना लोन मिलेगा",kcc_rbi,(1) The drawing limit for each crop season,"asset insurance, if any.",,ce890dea4e4dfa59
+KCC,13(7),Marginal farmers: Flexi KCC,"सीमांत किसान (एक हेक्टेयर तक): 10,000 से 50,000 रुपये",kcc_rbi,(7) Marginal farmers shall also be,fixed for a period of six years on this basis.,A marginal farmer has up to one hectare.,5e48782e31f4a69d
+KCC,14,When to pay the crop loan back,फसल लोन कब चुकाना है,kcc_rbi,14. Repayment Period,crop season applicable.,,628c268f1adfc549
+KCC,15,Animal husbandry and fisheries,"पशुपालन, डेयरी और मछली पालन वाले किसान",kcc_rbi,15. Eligibility,(2) SHGs / JLGs of individuals as above.,,48426b0f181c3101
+KCC,21,Interest rate,ब्याज दर कितनी है,kcc_rbi,21. The rate of interest,agricultural advances.,,a2b965e9d72634eb
+KCC,23,Loans without security up to 2 lakh rupees,बिना गारंटी (बिना ज़मीन गिरवी रखे) 2 लाख रुपये तक,kcc_rbi,23. Banks shall waive collateral,financed by the loan.,,7853485982412980
+KCC,29,Papers the bank asks for,बैंक कौन से कागज़ माँगता है: ज़मीन का रिकॉर्ड या किरायेदारी प्रमाण पत्र,kcc_rbi,29. Banks shall obtain,proposed activity / activities.,,33f812447ec20e5b
+KCC,30,Papers for sharecroppers,बटाईदार के लिए कागज़: पंचायत का प्रमाण पत्र या शपथ पत्र,kcc_rbi,30. In case of loans to sharecroppers,"loans up to ₹50,000.",,86893bff56493457
+KCC,31,Fees,फीस और चार्ज कितना है,kcc_rbi,31. Processing fees,"guidelines, if any.",,ee90dbdc83655175
+KCC,32,Insurance through the KCC account,"केसीसी खाते से बीमा, मर्ज़ी से",kcc_rbi,32. The KCC holder will have,through the KCC account.,,71c786aa9622a682
+KCC,34,Taking out the money,"पैसा कैसे निकालें: एटीएम, बैंक मित्र, मोबाइल",kcc_rbi,34. Draw down of the limit,permitted digital delivery channel,,b0e2c7de138f6468
+KCC,How to apply,How to apply: the one-page form,"आवेदन कैसे करें: एक पेज का फॉर्म, बैंक या जन सेवा केंद्र",kcc_pib,Simple one-page form has been developed,concerned bank branches.,From a factsheet of 2022; ask the bank for its current form.,d93324523986a059
+Soil Health Card,What it is,What a Soil Health Card is,सॉइल हेल्थ कार्ड क्या है: मिट्टी की 12 चीज़ों की जाँच,shc_faq,SHC is a printed report,required for the farm.,,1bae8f5e919d562f
+Soil Health Card,Use,How the card helps,कार्ड से क्या फायदा: कौन सी खाद कितनी डालें,shc_faq,The card will contain an advisory,optimal yields.,,01dc65aacb18caea
+Soil Health Card,How often,How often a card is made,कार्ड कितने साल में बनता है: हर 2 साल,shc_pib_2020,The objectives of the Soil Health Card scheme are to issue,fertilization practises.,,141fac525c54e265
+Soil Health Card,When,When the soil sample is taken,"मिट्टी का नमूना कब लें: फसल कटने के बाद, जब खेत खाली हो",shc_faq,Soil Samples are taken generally,crop in the field.,,d9f11e851fa84ecb
+Soil Health Card,Who takes the sample,Who takes the soil sample,मिट्टी का नमूना कौन लेता है: कृषि विभाग के कर्मचारी,shc_faq,The State Government will collect samples,Science Colleges.,,434645a047d77676
+Soil Health Card,How the sample is taken,How the soil sample is taken,"मिट्टी का नमूना कैसे लें: 15 से 20 सेंटीमीटर, चारों कोने और बीच से",shc_faq,Soil Samples will be collected by a trained person,for analysis.,,de64b5b921e7a494
+Soil Health Card,Where,Where the soil is tested,"मिट्टी की जाँच कहाँ होती है: मृदा परीक्षण प्रयोगशाला, केवीके",shc_faq,The soil sample will be tested as per,Professor/ Scientist.,,7225fcd57826d2b3
+Soil Health Card,Cost,Who pays for the test,जाँच का खर्च कौन देता है,shc_faq,A sum of Rs. 190,card to the farmer.,,513dd6820bed375b
+Soil Health Card,Print,Where to follow the sample and print the card,"कार्ड कहाँ से निकालें, नमूने की स्थिति: जन सेवा केंद्र या पोर्टल",shc_pib_2020,Farmer can track their samples,www.soilhealth.gov.in,The address of the portal today is soilhealth.dac.gov.in.,44489d0962e836e9
+Soil Health Card,Contact,Whom to ask for a card,कार्ड बनवाने के लिए किससे मिलें: जिला कृषि अधिकारी,shc_faq,State Government: The concerned,Soil Health Card Scheme.,,1461bc91f29f5a3d
