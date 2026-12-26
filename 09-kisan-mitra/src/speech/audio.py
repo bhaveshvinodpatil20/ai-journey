@@ -32,6 +32,12 @@ def resample(audio: np.ndarray, rate: int, to: int = RATE) -> np.ndarray:
     return resample_poly(audio, to // divisor, rate // divisor).astype(np.float32)
 
 
+def read_samples(data: bytes) -> np.ndarray:
+    """Our own voice reply -> 16 kHz samples for the player of the Space."""
+    audio, rate = sf.read(io.BytesIO(data), dtype="float32", always_2d=True)
+    return (resample(audio.mean(axis=1), rate) * 32767).clip(-32768, 32767).astype(np.int16)
+
+
 def read_voice(data: bytes) -> np.ndarray:
     """The bytes of a voice note (OGG/Opus, WAV, FLAC, MP3) -> one channel at 16 kHz."""
     try:

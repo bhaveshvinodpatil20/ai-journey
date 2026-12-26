@@ -3,6 +3,7 @@
 import numpy as np
 
 from src.speech.audio import RATE
+from src.speech.names import PROMPT
 
 MODEL = ("ai-journey-india/awaaz-whisper-small-hi", "v0.1.0")
 MAX_NEW_TOKENS = 200  # 30 seconds of speech need fewer
@@ -15,7 +16,9 @@ def is_stuck(text: str) -> bool:
 
 
 class Listener:
-    def __init__(self, device: str = "cuda", model: tuple[str, str] = MODEL):
+    def __init__(
+        self, device: str = "cuda", model: tuple[str, str] = MODEL, prompt: str | None = PROMPT
+    ):
         import torch
         from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
@@ -27,12 +30,16 @@ class Listener:
         )
         self.model.generation_config.max_length = None  # we set max_new_tokens ourselves
         self.model.to(device).eval()
+        self.prompt = None
+        if prompt:
+            self.prompt = self.processor.get_prompt_ids(prompt, return_tensors="pt").to(device)
 
     def write_down(self, audio: np.ndarray) -> str:
         """16 kHz samples -> Hindi text. The words are never logged."""
         inputs = self.processor(
             audio, sampling_rate=RATE, return_tensors="pt", return_attention_mask=True
         )
+        start = {} if self.prompt is None else {"prompt_ids": self.prompt}
         text = ""
         for block in ({}, {"no_repeat_ngram_size": 6}):  # the second one only after a loop
             with self.torch.inference_mode():
@@ -44,6 +51,7 @@ class Listener:
                     num_beams=1,
                     do_sample=False,
                     max_new_tokens=MAX_NEW_TOKENS,
+                    **start,
                     **block,
                 )
             text = self.processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
