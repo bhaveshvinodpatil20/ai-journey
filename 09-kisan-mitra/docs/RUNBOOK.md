@@ -56,7 +56,8 @@ python -m api --local             # a second terminal: python -m bot
 
 - It needs the 4 GB GPU for itself, `pip install -r requirements-models.txt`, and about a minute to start.
 - It takes one question at a time, 14 to 17 seconds for a voice question.
-- `--local --private` also reads the sections that we may not publish. Not for a public address.
+- `--local --private` also reads the sections that we may not publish. Not for a public address. It needs
+  `data/private/hindi.csv`, which is not in git: one of us sends it to the other directly, never through the repo.
 - The quota comes back 24 hours after its first use. Go back with `Ctrl+C` in both terminals and `docker compose up -d`.
 
 ## What normal looks like

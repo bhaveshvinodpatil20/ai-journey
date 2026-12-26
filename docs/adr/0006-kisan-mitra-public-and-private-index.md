@@ -20,13 +20,16 @@ Two indexes from one source list. The **public** one has the 19 sections, and fo
 the address of the official website. If the search finds a pointer first, the farmer gets the address. The **private** one has
 everything, stays on our computers, and needs a flag.
 
+Our own Hindi versions follow their sections closely, so they are treated like the source: 19 are in git, 46 are in
+`data/private/`, which git ignores.
+
 ## Alternatives
 
 | Option | Good | Bad | Why not |
 |---|---|---|---|
 | Everything on the Space | Answers most questions | Against the terms of three ministries' websites | No permission |
 | A private data set that the Space reads | The files stay hidden | A public page would still give out the content | Doesn't solve it |
-| Only our own Hindi versions on the Space | Answers most questions, in our words | They follow the documents closely | Possible, once we have asked or both agree |
+| Only our own Hindi versions on the Space | Answers most questions, in our words | They follow the documents closely | As restricted as the documents |
 | 19 sections and no pointers | Simple | Wrong answers with a real citation | Worse than no answer |
 
 ## Consequences
