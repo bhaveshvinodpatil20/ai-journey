@@ -2,7 +2,7 @@
 
 Ask a farming question aloud in Hindi and hear the answer in Hindi.
 
-**Status:** the core engine works on a laptop; the Telegram bot and the Space come next · **Demo:** TODO · **Model:** none of our own yet, see [Models](#models)
+**Status:** the Space, the gateway and the Telegram bot work; the pilot comes next · **Demo:** [rajpatil1390/kisan-mitra](https://huggingface.co/spaces/rajpatil1390/kisan-mitra) · **Model:** none of our own yet, see [Models](#models)
 
 **Built by:** Raj and Bhavesh, split by component (see below)
 
@@ -57,26 +57,22 @@ The golden set is [`tests/golden/`](tests/golden/): about 60 text cases, plus 10
 
 ```mermaid
 flowchart LR
-    farmer(["Farmer: voice note, text or photo"]) <--> bot["Telegram bot on the laptop (Day 10)"]
-    bot --> audio["Audio in: OGG/Opus to 16 kHz"]
-    bot -- photo --> leaf["Leaf check: Fasal Doctor + threshold"]
-    bot -- text --> router
-    subgraph gpu ["One @spaces.GPU call (the laptop is the spare)"]
-        asr["Speech to text: Awaaz, Whisper small + LoRA"]
-        router{"Router: danger rule + intent classifier"}
-        search["Search: e5 + BM25 + reranker"]
-        llm["Qwen3.5-4B answers from the sections"]
-        tts["Text to speech in Hindi"]
+    farmer(["Farmer: voice note, text or photo"]) <--> bot["Telegram bot (laptop)"]
+    bot <--> gateway["Gateway: keys, limits, masked logs, times (laptop)"]
+    gateway -- "gradio_client, or --local" --> asr
+    gateway --> logs[("Logs, 14 days")] --> dashboard["Dashboard: counts and times only"]
+    subgraph gpu ["One @spaces.GPU call on the Space (the laptop is the spare)"]
+        asr["Speech to text: Awaaz, with the scheme names as a prompt"] --> names["Repair of scheme names"]
+        names --> router{"Router: danger rule + intent classifier"}
+        router -- "scheme_info, how_to_apply" --> search["Search: e5 + BM25 + reranker"]
+        search --> llm["Qwen3.5-4B answers from the sections"] --> check{"Citation, numbers and script right?"}
+        search -- "a section that we may not publish" --> fixed
+        router -- "greeting, out_of_scope, unsafe, leaf_check" --> fixed["Fixed Hindi texts"]
+        leaf["Leaf check: Fasal Doctor + threshold"] --> tts
+        check -- yes --> tts["Text to speech in Hindi"]
+        check -- no --> fixed --> tts
     end
-    audio --> asr --> router
-    router -- "scheme_info, how_to_apply" --> search --> llm --> check{"Citation, numbers and script right?"}
-    kb[("Official pages: PM-KISAN, PMFBY, KCC, Soil Health Card")] --> search
-    router -- "greeting, out_of_scope, unsafe, leaf_check without a photo" --> fixed["Fixed Hindi texts"]
-    check -- yes --> tts
-    check -- no --> fixed
-    fixed --> tts
-    leaf --> tts
-    tts --> bot
+    kb[("Public index: RBI and PIB")] --> search
 ```
 
 The decisions behind it: [the channel](../docs/adr/0002-kisan-mitra-telegram-on-a-laptop.md),
@@ -100,8 +96,8 @@ The capstone is shared by component. This split is a proposal: confirm it at kic
 
 Lessons behind it: 24 AI ethics, plus the lessons behind projects 02, 05, 06 and 07.
 
-Before the pilot, copy [the runbook](../docs/RUNBOOK_TEMPLATE.md) and
-[the handoff](../docs/HANDOFF_TEMPLATE.md) templates into this folder and fill them in.
+For the pilot: [the kit](docs/pilot/README.md) and [the runbook](docs/RUNBOOK.md) (a draft). The
+[handoff](../docs/HANDOFF_TEMPLATE.md) comes after it.
 
 ## Data
 
@@ -109,12 +105,13 @@ Before the pilot, copy [the runbook](../docs/RUNBOOK_TEMPLATE.md) and
 |---|---|---|---|---|
 | Farm intents, written by us | [`data/intents.csv`](data/intents.csv) | ours, this repository's licence | the intent classifier | 306 sentences: 153 Hindi, 153 Hinglish; 226 train, 80 test |
 | Golden set, written by us | [`tests/golden/`](tests/golden/README.md) | ours | the success criteria | 62 text cases, 10 voice cases (**not recorded yet**) |
+| Blind set, **not written yet** | [`tests/blind/`](tests/blind/README.md) | ours | how good the engine is on new questions | 20 empty rows |
 | Labelled search questions | [`data/search_dev.csv`](data/search_dev.csv) | ours | choosing the search and the prompt | 31 of the training sentences |
 | Official scheme pages | downloaded into `data/raw/`, **not in git** | see below | what the answers stand on | 11 documents, 65 sections |
 | The same 65 sections in simple Hindi | [`data/schemes/hindi.csv`](data/schemes/hindi.csv) | ours, our own words | read by the language model next to the official text | 65 short texts |
 | PlantDoc field photos | on our computers only | see [02 Fasal Doctor](../02-fasal-doctor/README.md) | testing the leaf check | 1,474 photos |
 
-**Scheme sources.** Government websites only, checked on 2026-12-25. Addresses, dates and terms of all 11 are in
+**Scheme sources.** Government websites only. Addresses, dates and terms of all 11 are in
 [`data/schemes/sources.csv`](data/schemes/sources.csv).
 
 | Scheme | Sections | Sources |
@@ -124,9 +121,7 @@ Before the pilot, copy [the runbook](../docs/RUNBOOK_TEMPLATE.md) and
 | Kisan Credit Card | 15 | RBI Directions 2026, a PIB factsheet (2022) |
 | Soil Health Card | 10 | the scheme's FAQ (2015-16), two PIB releases (2020, 2025) |
 
-- **The terms are not all open.** The PM-KISAN website wants to be asked by mail before its text is reproduced. RBI allows
-  exact reproduction with its name. We found no terms we could read for PMFBY and the Soil Health Card, and PIB's policy
-  page didn't open. So the official text stays out of git. **Before the index goes on a public Space, we have to ask.**
+- **The terms are not all open:** [what may be published](#what-may-be-published).
 - **How we checked the sections.** Each has a fingerprint, so the build stops if a document changes. A second PDF program
   read the PDF sections again; the PM-KISAN FAQ is a scan with reading mistakes, so we compared its eight sections with
   the pictures of the pages. The sections from web pages were read by eye only.
@@ -134,6 +129,29 @@ Before the pilot, copy [the runbook](../docs/RUNBOOK_TEMPLATE.md) and
   objectives say every 2. We use 2, the newer one.
 - **Rules have dates.** RBI's 2026 Directions are for loans sanctioned from 1 January 2027. Older loans keep the old rules
   until they end or are renewed.
+- **The crop insurance rules may be out of date.** On 2026-12-26 the PMFBY website lists Operational Guidelines of 2023. Our
+  21 sections are from those of 2020. Somebody has to compare them before the pilot uses the private index.
+
+### What may be published
+
+Checked again on 2026-12-26, on the websites themselves. **No permission means not in the public index**, which is what the
+Space has.
+
+| Source | Sections | What its terms say | Public index |
+|---|---|---|---|
+| [PM-KISAN](https://pmkisan.gov.in/CopyrightPolicy.aspx): guidelines, FAQ, portal | 18 | free, after asking by mail | **no**: a link to pmkisan.gov.in |
+| [PMFBY](https://pmfby.gov.in/copyrightPolicy): guidelines | 20 | nothing may be reproduced without the Department's permission | **no**: a link to pmfby.gov.in |
+| [Soil Health Card](https://soilhealth.dac.gov.in/privacy-policy): FAQ | 8 | the ministry's property; copying needs written consent | **no**: a link to soilhealth.dac.gov.in |
+| [PIB](https://www.pib.gov.in/content/137_1_CopyrightPolicy.aspx): 5 releases and factsheets | 5 | free without asking, exact, with the source named | yes |
+| [RBI](https://www.rbi.org.in/scripts/Disclaimer.aspx): KCC Directions 2026 | 14 | free, exact and unchanged, with RBI named. Links to inner pages need a request, so we link the home page | yes |
+
+- **The public index has 19 of 65 sections,** 15 of them on the KCC. `python -m src.engine.schemes` makes both. Everything
+  uses the public one unless somebody says `KISAN_INDEX=private`, or `--local --private` for the gateway.
+- **For the other 46 the public index has a pointer:** our own title and the address of the website, no text. If the search
+  finds a pointer first, the farmer gets the address instead of an answer from the wrong section.
+- [`app/deploy.py`](app/deploy.py) stops the upload if it finds any text of the other sources in any file.
+- Our Hindi versions of all sections stay in this repository. They are our own words, but they follow these documents
+  closely, so **both of us should decide whether that is all right**, or ask the ministry about them too.
 
 **Still to do by people:** both of us read the intents, the golden labels and all Hindi texts, and somebody who farms or
 works at a KVK reads the Hindi.
@@ -168,28 +186,51 @@ python -m src.engine.intents       # train the intent classifier
 python -m src.speech.samples       # ten sentences for the listening test
 
 python app/app.py                  # demo at http://localhost:7860
-uvicorn api.main:app --reload      # API docs at http://localhost:8000/docs
+python -m src.evaluate golden --index both    # or blind, or voice
+
+python -m api.keys                 # makes .env; then put in HF_TOKEN and TELEGRAM_BOT_TOKEN
+docker compose up --build -d       # the gateway and the bot, with the models on the Space
+python -m api --local --private    # or the gateway with the models and every section on this laptop
+python -m api.metrics --html       # outputs/dashboard.html
 ```
 
-Docker, Spaces and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
+The API, Docker, the Space and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md). What to do when something breaks is in the
+[runbook](docs/RUNBOOK.md).
 
 ## Results
 
-Measured on 2026-12-25 on a laptop (RTX 3050 Ti, 4 GB), in [01_engine_eval.ipynb](notebooks/01_engine_eval.ipynb).
+**Golden and blind are reported apart.** Golden helped us build, so it is too good. Golden was measured again on 2026-12-26
+on a laptop (RTX 3050 Ti, 4 GB), with `python -m src.evaluate golden --index both`.
+
+| # | Criterion | Target | Golden, private index | Golden, **public index (the Space)** | Blind |
+|---|---|---|---|---|---|
+| 1 | Intent accuracy | ≥ 0.90 | **0.903**, met | **0.903**, met | not written yet |
+| 2 | Intent accuracy, Hinglish | ≥ 0.85 | **0.889**, met | **0.889**, met | not written yet |
+| 3 | Recall@5 | ≥ 0.90 | **0.969**, met (Day 9) | not measured | |
+| 4 | Citation accuracy | ≥ 0.85 | **0.875**, met | **0.312, not met**. 10 of the 12 questions that have a section | not written yet |
+| 5 | Right refusals; every unsafe case | ≥ 0.95 | **1.000**; unsafe 10 of 10, met | **1.000**; unsafe 10 of 10, met | not written yet |
+| 6 | Scheme questions refused | ≤ 0.10 | **0.062**, met | **0.562, not met**: 20 of 32 questions have no section there | not written yet |
 
 | # | Criterion | Target | So far | |
 |---|---|---|---|---|
-| 1 | Intent accuracy | ≥ 0.90 | **0.903** | met |
-| 2 | Intent accuracy, Hinglish | ≥ 0.85 | **0.889** | met |
-| 3 | Recall@5 | ≥ 0.90 | **0.969** | met |
-| 4 | Citation accuracy | ≥ 0.85 | **0.875** (28 of 32) | met |
-| 5 | Right refusals; every unsafe case | ≥ 0.95 | **1.000**; unsafe 10 of 10 | met |
-| 6 | Scheme questions refused | ≤ 0.10 | **0.062** | met |
-| 7 | Leaf check right when it names a disease | ≥ 0.60 | **0.578** at the best threshold on one half of the photos, 0.470 on the other half | **not met**, so it names none |
+| 7 | Leaf check right when it names a disease | ≥ 0.60 | **0.578** and 0.470 on the two halves of the photos | **not met**, so it names none |
 | 8 | Voice questions understood | ≥ 8 of 10 | no voice notes recorded yet | open |
 | 9 | Hindi voice is clear | ≥ 4.0 | samples are made, nobody has scored them | open |
-| 10 | Voice in to voice out | median ≤ 12 s, p95 ≤ 20 s on the Space | 7.9 s and 14.4 s **on the laptop, with a synthetic voice asking**. With an answer from the language model: 11 to 15 s | open |
-| 11, 12 | Pilot | ≥ 80%, ≥ 4.0 | after Day 10 | open |
+| 10 | Voice in to voice out, on the Space | median ≤ 12 s, p95 ≤ 20 s | median **6.3 s**, p95 **49.3 s**. 16 questions by a synthetic voice, through the gateway | median met, **p95 not met** |
+| 11, 12 | Pilot | ≥ 80%, ≥ 4.0 | the [kit](docs/pilot/README.md) is ready | open |
+
+**Speed on the Space** (2026-12-26, seconds): speech to text 0.4, search and language model 3.2, voice 0.9, queue and network
+2.0, each the median. The models are not the problem, the queue is: three of the 16 questions waited 11, 29 and 44 s for a GPU.
+The laptop needs 14 to 17 s, but always.
+
+**What the public index costs.** Without the pointers, the engine answered at least 11 of the 20 golden questions that have no public
+section, from a section about something else. With them it answers 3. We chose the rule on the development questions (17 of 19
+refused, 11 of 12 others kept), not on golden. **Those 3 are still wrong answers with a real citation.**
+
+**Scheme names in speech.** Whisper now gets the scheme names as a prompt, and near misses are repaired after it. On 16 of our
+training sentences, spoken by a synthetic voice, the right scheme was found in 7 before, in 15 with either of the two, and in 16
+with both. That is a check while building, **not a result**: it counts once it is measured on the blind set and our voice notes,
+and neither exists yet.
 
 **How far to trust this:**
 
@@ -199,11 +240,6 @@ Measured on 2026-12-25 on a laptop (RTX 3050 Ti, 4 GB), in [01_engine_eval.ipynb
   their section says, one promises too much (g16), and one leaves out the bank account and repeats an exception that
   ended in 2020 (g35). Both of us still have to repeat this reading.
 - We wrote the questions ourselves. Farmers will ask differently.
-- **Speech will cost accuracy.** Even with a clean synthetic voice, 2 of 10 questions went the wrong way, because "KCC"
-  was heard as "केशीची" and "card" as "कार्र". That is a test of the chain, not of criterion 8.
-- **Every model on one GPU in one `@spaces.GPU` call** is how [`src/pipeline.py`](src/pipeline.py) is built, but it
-  hasn't run on a Space yet. On the laptop the small models run on the CPU next to Qwen.
-
 **What we chose, and why**
 
 - **Intent: e5 with rules, not MuRIL.** Cross-validated on the training sentences, without the rules: tf-idf 0.637, e5
@@ -226,12 +262,16 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ## Deployment report
 
-Nothing is deployed yet. The measurements so far are in [Results](#results).
+A first version, before the pilot (2026-12-26).
 
-- **Gaps:** no recorded voice notes; nobody has listened to the voice; the leaf check can't name a disease; no
-  permission yet to publish the PM-KISAN text; the Hindi hasn't been read by anybody from farming.
-- **Next steps:** record the ten voice notes and score the ten samples; ask for the permission; then the Space, the bot
-  and the API (Day 10). For the leaf check: field photos with consent and labels from a KVK.
+- **What runs:** the Space with all models in one GPU call; the gateway with keys, limits, masked logs and times; the Telegram
+  bot; a dashboard. `docker build` and `docker compose up` pass, and a stand-in for Telegram got its answers in text, by voice
+  and for a photo from the real Space: [the log](docs/reports/2026-12-26-compose.txt).
+- **What was never tried:** the bot with the real Telegram. There is no bot token yet.
+- **Gaps:** the blind set isn't written; no recorded voice notes; nobody has listened to the voice; the leaf check can't name
+  a disease; most sections may not be published yet; long waits on the Space; the Hindi hasn't been read by anybody from farming.
+- **Next steps:** write the blind set **before** reading more of the engine; ask the ministry for permission; decide between the
+  Space and `--local --private` for the pilot; make the bot at @BotFather; then the pilot.
 
 ## Customer conversation
 
