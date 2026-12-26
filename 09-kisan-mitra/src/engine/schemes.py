@@ -5,16 +5,20 @@ section starts and ends. **The official text itself is not in git:** the terms o
 websites ask for permission before it is published again. This module downloads the documents into
 `data/raw/schemes/` and cuts the sections out, so everybody gets the same chunks.
 
-`data/schemes/hindi.csv` says each section in simple Hindi, **in our own words**. The language model
-reads it next to the official text, because it made mistakes when it had to put the English of a
-law into Hindi by itself. People can check 65 short texts once; nobody can check every answer.
+Each section also has a short text in simple Hindi, **in our own words**. The language model reads
+it next to the official text, because it made mistakes when it had to put the English of a law into
+Hindi by itself. People can check 65 short texts once; nobody can check every answer. The Hindi
+follows its section closely, so it is as public as its source: `data/schemes/hindi_public.csv` is in
+git, and `data/private/hindi.csv` is not. Ask Raj or Bhavesh for that file.
 
 **Two indexes.** `public` in sources.csv says whether the terms let us publish a document's text.
 The public index has only those sections, and it is the default everywhere. The private one has all
 of them and stays on our own computers: `KISAN_INDEX=private`, or `--local --private` for the API.
+Building the public one never opens the private Hindi or a document that we may not publish.
 
-python -m src.engine.schemes            # download what is missing, cut, check, write chunks.jsonl
-python -m src.engine.schemes --verify   # also read every PDF with a second program and compare
+python -m src.engine.schemes             # download what is missing, check, write the public index
+python -m src.engine.schemes --private   # the private one, which needs data/private/hindi.csv
+python -m src.engine.schemes --private --verify   # also read every PDF with a second program
 """
 
 import csv
@@ -30,8 +34,11 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 RAW = DATA / "raw" / "schemes"
-CHUNKS = RAW / "chunks.jsonl"  # every section: never publish this file
-INDEXES = ("public", "private")
+PRIVATE_HINDI = DATA / "private" / "hindi.csv"  # not in git: never publish this file
+CHUNKS = {
+    "public": RAW / "chunks-public.jsonl",
+    "private": RAW / "chunks.jsonl",  # every section: never publish this file
+}
 SCHEMES = {
     "PM-KISAN": "पीएम किसान सम्मान निधि (किसान सम्मान निधि)",
     "PMFBY": "प्रधानमंत्री फसल बीमा योजना",
@@ -48,7 +55,7 @@ SITES = {
 
 # Lines that stand on every page and are not part of the text.
 PAGE_LINES = re.compile(
-    r"^\s*(www\.pmfby\.gov\.in|Revamped Operational Guidelines of PMFBY)?\s*\d{0,3}\s*$", re.M
+    r"^\s*(www\.pmfby\.gov\.in|Operational Guidelines 2023( of PMFBY)?)?\s*\d{0,3}\s*$", re.M
 )
 # The PM-KISAN FAQ is a scan, and its hidden text has reading mistakes. We compared the sections we
 # use with the pictures of the pages, and these are all the corrections they need.
@@ -96,12 +103,30 @@ def sources() -> dict[str, dict]:
     return {row["key"]: row for row in read_csv(DATA / "schemes" / "sources.csv")}
 
 
-def summaries() -> dict[str, str]:
-    return {row["id"]: row["hindi"] for row in read_csv(DATA / "schemes" / "hindi.csv")}
-
-
 def sections() -> list[dict]:
     return read_csv(DATA / "schemes" / "sections.csv")
+
+
+def names() -> list[str]:
+    """What an answer can cite, for example "PMFBY, 5.1"."""
+    return [f"{row['scheme']}, {row['section']}" for row in sections()]
+
+
+def public_sources() -> set[str]:
+    return {key for key, row in sources().items() if row["public"] == "yes"}
+
+
+def summaries(index: str = "public") -> dict[str, str]:
+    """Our Hindi for each section. Only the private index reads the private file."""
+    rows = read_csv(DATA / "schemes" / "hindi_public.csv")
+    if index == "private":
+        if not PRIVATE_HINDI.exists():
+            raise FileNotFoundError(
+                f"{PRIVATE_HINDI} is missing. It is not in git, because it follows documents"
+                " that we may not publish. Ask Raj or Bhavesh for it, or use the public index."
+            )
+        rows += read_csv(PRIVATE_HINDI)
+    return {row["id"]: row["hindi"] for row in rows}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -185,18 +210,21 @@ def fingerprint(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def build() -> list[dict]:
-    """Every section with its text. Raises ValueError if a document no longer says the same."""
+def build(index: str = "public") -> list[dict]:
+    """Every section with its text. Raises ValueError if a document no longer says the same.
+
+    For the public index, a section that we may not publish has no text and no Hindi.
+    """
     texts, chunks = {}, []
-    documents, hindi = sources(), summaries()
+    documents, hindi, allowed = sources(), summaries(index), public_sources()
     for row in sections():
-        key = row["source"]
-        if key not in texts:
-            texts[key] = document_text(key, fetch(documents[key]))
-        text = cut(texts[key], row["start"], row["end"])
-        if row["sha256"] and fingerprint(text) != row["sha256"]:
-            raise ValueError(f"{row['scheme']}, {row['section']}: the source has changed")
-        name = f"{row['scheme']}, {row['section']}"
+        key, name, text = row["source"], f"{row['scheme']}, {row['section']}", ""
+        if index == "private" or key in allowed:
+            if key not in texts:
+                texts[key] = document_text(key, fetch(documents[key]))
+            text = cut(texts[key], row["start"], row["end"])
+            if row["sha256"] and fingerprint(text) != row["sha256"]:
+                raise ValueError(f"{name}: the source has changed")
         chunks.append(
             {
                 "id": name,
@@ -205,7 +233,7 @@ def build() -> list[dict]:
                 "title": row["title"],
                 "title_hi": row["title_hi"],
                 "note": row["note"],
-                "hindi": hindi[name],
+                "hindi": hindi[name] if text else "",
                 "text": text,
                 "source": documents[key]["title"],
                 "document": key,
@@ -216,25 +244,26 @@ def build() -> list[dict]:
     return chunks
 
 
-def save(chunks: list[dict], path: Path = CHUNKS) -> None:
+def save(chunks: list[dict], path: Path) -> None:
     lines = [json.dumps(chunk, ensure_ascii=False) for chunk in chunks]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def load(index: str | None = None, path: Path = CHUNKS) -> list[dict]:
+def load(index: str | None = None, path: Path | None = None) -> list[dict]:
     """The sections of one index. Without a name, KISAN_INDEX decides, and otherwise "public"."""
     index = index or os.getenv("KISAN_INDEX") or "public"
-    if index not in INDEXES:
-        raise ValueError(f"unknown index {index!r}, expected one of {INDEXES}")
+    if index not in CHUNKS:
+        raise ValueError(f"unknown index {index!r}, expected one of {tuple(CHUNKS)}")
+    path = path or CHUNKS[index]
     if not path.exists():
-        save(build(), path)
+        save(build(index), path)
     chunks = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
     return chunks if index == "private" else publishable(chunks) + pointers(chunks)
 
 
 def publishable(chunks: list[dict]) -> list[dict]:
     """Only what we may publish. A section that doesn't say where it is from is left out."""
-    allowed = {key for key, row in sources().items() if row["public"] == "yes"}
+    allowed = public_sources()
     return [chunk for chunk in chunks if chunk.get("document") in allowed]
 
 
@@ -293,7 +322,7 @@ def verify(chunks: list[dict]) -> list[tuple[str, float]]:
     documents, pages, result = sources(), {}, []
     for row, chunk in zip(sections(), chunks, strict=True):
         path = RAW / documents[row["source"]]["file"]
-        if path.suffix != ".pdf":
+        if path.suffix != ".pdf" or not chunk["text"]:
             continue
         if path not in pages:
             pages[path] = [
@@ -310,8 +339,9 @@ def verify(chunks: list[dict]) -> list[tuple[str, float]]:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    chunks = build()
-    save(chunks)
+    index = "private" if "--private" in sys.argv else "public"
+    chunks = build(index)
+    save(chunks, CHUNKS[index])
     for scheme in SCHEMES:
         total = sum(c["scheme"] == scheme for c in chunks)
         public = sum(c["scheme"] == scheme for c in publishable(chunks))

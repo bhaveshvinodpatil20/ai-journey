@@ -1,7 +1,7 @@
 """Write the answer from the sections that the search found, and check it before it is sent.
 
 Qwen3.5-4B, as in 06 Samvidhan Saathi. It reads each section twice: the official text, and our own
-short Hindi version of it (`data/schemes/hindi.csv`). Its answer is only sent if
+short Hindi version of it (`src/engine/schemes.py`). Its answer is only sent if
 
 - it cites a section that it was given, and no other,
 - every number in it stands in the question or in a section that it cites,
