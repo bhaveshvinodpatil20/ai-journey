@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from src.engine.intents import INTENTS, danger, rows
-from src.engine.schemes import summaries
+from src.engine.schemes import names
 
 HERE = Path(__file__).parent
 
@@ -20,7 +20,7 @@ ROWS, VOICE = read("golden.jsonl"), read("voice.jsonl")
 
 def test_rows_are_complete():
     assert len({row["id"] for row in ROWS + VOICE}) == len(ROWS) + len(VOICE), "ids must be unique"
-    known = summaries()
+    known = names()
     for row in ROWS:
         missing = {"id", "input", "language", "label", "cite", "refuse", "source"} - row.keys()
         assert not missing, f"{row['id']} has no {missing}"

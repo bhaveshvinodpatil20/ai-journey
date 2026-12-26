@@ -17,13 +17,14 @@ spec.loader.exec_module(deploy)
 @pytest.fixture
 def everything():
     hindi = schemes.summaries()
+    public = schemes.public_sources()
     names = {f"{r['scheme']}, {r['section']}": r["source"] for r in schemes.sections()}
     return [
         {
             "id": name,
             "document": key,
             "text": f"official text of {name} " * 5,
-            "hindi": hindi[name],
+            "hindi": hindi[name] if key in public else f"निजी पाठ: {name}, सिर्फ परीक्षण के लिए",
             "scheme": name.split(", ")[0],
             "section": name,
             "title": name,
@@ -34,8 +35,7 @@ def everything():
 
 
 def test_every_source_has_terms_and_only_open_ones_are_public():
-    public = {key for key, row in schemes.sources().items() if row["public"] == "yes"}
-    assert public == {
+    assert schemes.public_sources() == {
         "pib_pmkisan", "pib_pmfby", "kcc_rbi", "kcc_pib", "shc_pib_2020", "shc_pib_2025"
     }  # fmt: skip
     for row in schemes.sources().values():
@@ -71,3 +71,26 @@ def test_the_check_before_the_upload(everything, tmp_path):
     (tmp_path / "x.py").write_text("token = 'hf_" + "a" * 30 + "'", "utf-8")
     found = " ".join(deploy.problems(tmp_path, everything))
     assert "notes.md has text of PMFBY, 5.1" in found and "x.py looks like" in found
+
+
+def test_the_private_hindi_is_not_in_git():
+    ignored = (PROJECT.parent / ".gitignore").read_text("utf-8").splitlines()
+    assert "**/data/private/" in ignored
+    assert not (schemes.DATA / "schemes" / "hindi.csv").exists()
+
+
+def test_the_public_index_needs_no_private_file(monkeypatch, tmp_path):
+    asked = []
+    monkeypatch.setattr(schemes, "PRIVATE_HINDI", tmp_path / "missing.csv")
+    monkeypatch.setattr(schemes, "fetch", lambda row: asked.append(row["key"]))
+    monkeypatch.setattr(schemes, "document_text", lambda key, path: "")
+    monkeypatch.setattr(schemes, "cut", lambda text, start, end: "official text")
+    monkeypatch.setattr(schemes, "fingerprint", lambda text: "")
+    rows = [row | {"sha256": ""} for row in schemes.sections()]
+    monkeypatch.setattr(schemes, "sections", lambda: rows)
+    chunks = schemes.build("public")
+    assert asked and set(asked) <= schemes.public_sources()
+    assert sum(bool(chunk["text"]) for chunk in chunks) == 19
+    assert all(bool(chunk["hindi"]) == bool(chunk["text"]) for chunk in chunks)
+    with pytest.raises(FileNotFoundError, match="not in git"):
+        schemes.build("private")

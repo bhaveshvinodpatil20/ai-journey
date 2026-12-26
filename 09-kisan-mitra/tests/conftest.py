@@ -10,20 +10,21 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.engine.intents import INTENTS  # noqa: E402
-from src.engine.schemes import SCHEMES, summaries  # noqa: E402
+from src.engine.schemes import sections, summaries  # noqa: E402
 
 
 @pytest.fixture
 def chunks() -> list[dict]:
-    """Every section, with our own Hindi in the place of the official text."""
-    result = []
-    for name, hindi in summaries().items():
-        scheme, section = next((s, name[len(s) + 2 :]) for s in SCHEMES if name.startswith(s))
+    """Every section. Our own Hindi, or its title, stands in the place of the official text."""
+    result, public = [], summaries()
+    for row in sections():
+        name = f"{row['scheme']}, {row['section']}"
+        hindi = public.get(name, row["title_hi"])
         result.append(
             {
-                "id": name, "scheme": scheme, "section": section, "title": section,
-                "title_hi": "", "note": "", "hindi": hindi, "text": hindi,
-                "url": f"https://example.gov.in/{scheme}",
+                "id": name, "scheme": row["scheme"], "section": row["section"],
+                "title": row["section"], "title_hi": "", "note": "", "hindi": hindi, "text": hindi,
+                "url": f"https://example.gov.in/{row['scheme']}",
             }
         )  # fmt: skip
     return result

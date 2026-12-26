@@ -8,6 +8,8 @@
 
 # Raw data and local outputs
 **/data/raw/
+# Text that follows documents which we may not publish
+**/data/private/
 **/data/generated/
 runs/
 outputs/
