@@ -1,12 +1,8 @@
 # The real models: speech in, search, language model, speech out. CI doesn't install these.
 # On a machine with an NVIDIA GPU, install the CUDA build of PyTorch first (see CONTRIBUTING.md).
 -r requirements.txt
-accelerate>=1.0
 bitsandbytes>=0.45        # Qwen in 4-bit on a 4 GB laptop
-kokoro==0.9.4             # Hindi voice, Apache-2.0. Brings espeak-ng, which is GPL-3.0
 matplotlib>=3.9           # the plots in notebooks/01_engine_eval.ipynb
 pdfminer.six              # the second reading in `python -m src.engine.schemes --verify`
 pypdfium2>=4
 scikit-learn>=1.5
-torchvision>=0.21
-transformers>=5.0
