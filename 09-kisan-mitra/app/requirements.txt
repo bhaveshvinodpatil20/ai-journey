@@ -1,4 +1,14 @@
-# What the Space installs. Keep gradio equal to sdk_version in app/README.md.
+# What the Space installs. Keep gradio equal to sdk_version in app/README.md. No torch here: the
+# Space brings its own (see docs/deploy-options.md).
+accelerate>=1.1
 gradio==6.33.1
 huggingface_hub>=1.0
+kokoro==0.9.4             # Apache-2.0. Brings espeak-ng, which is GPL-3.0
+numpy>=2
+pillow>=11
 safetensors>=0.5
+scipy>=1.14
+soundfile>=0.13
+spaces>=0.40
+torchvision>=0.21
+transformers>=5
