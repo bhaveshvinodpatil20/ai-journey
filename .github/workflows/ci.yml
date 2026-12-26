@@ -87,6 +87,20 @@ jobs:
       - run: uv pip install -e . -r "${{ matrix.project }}/requirements.txt"
       - run: pytest "${{ matrix.project }}" -rs
 
+  # The capstone's golden set with fakes for the models, on every pull request, whatever it changes.
+  # The real models, the blind set and the voice notes run on our own computers.
+  golden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv pip install -e . -r 09-kisan-mitra/api/requirements.txt httpx numpy pytest scipy soundfile
+      - run: pytest 09-kisan-mitra/tests/golden
+
   apps:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -110,7 +124,7 @@ jobs:
   # One stable check name for the branch protection rule.
   ci-ok:
     if: always()
-    needs: [lint, common, changes, project, apps]
+    needs: [lint, common, changes, project, golden, apps]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
