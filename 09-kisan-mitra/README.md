@@ -108,7 +108,8 @@ For the pilot: [the kit](docs/pilot/README.md) and [the runbook](docs/RUNBOOK.md
 | Blind set, **not written yet** | [`tests/blind/`](tests/blind/README.md) | ours | how good the engine is on new questions | 20 empty rows |
 | Labelled search questions | [`data/search_dev.csv`](data/search_dev.csv) | ours | choosing the search and the prompt | 31 of the training sentences |
 | Official scheme pages | downloaded into `data/raw/`, **not in git** | see below | what the answers stand on | 11 documents, 65 sections |
-| The same 65 sections in simple Hindi | [`data/schemes/hindi.csv`](data/schemes/hindi.csv) | ours, our own words | read by the language model next to the official text | 65 short texts |
+| The public sections in simple Hindi | [`data/schemes/hindi_public.csv`](data/schemes/hindi_public.csv) | ours, our own words, after PIB and RBI | read by the language model next to the official text | 19 short texts |
+| The other sections in simple Hindi | `data/private/hindi.csv`, **not in git** | ours, but they follow documents that need permission | the same, only with the private index | 46 short texts |
 | PlantDoc field photos | on our computers only | see [02 Fasal Doctor](../02-fasal-doctor/README.md) | testing the leaf check | 1,474 photos |
 
 **Scheme sources.** Government websites only. Addresses, dates and terms of all 11 are in
@@ -117,7 +118,7 @@ For the pilot: [the kit](docs/pilot/README.md) and [the runbook](docs/RUNBOOK.md
 | Scheme | Sections | Sources |
 |---|---|---|
 | PM-KISAN | 19 | Operational Guidelines (2020), revised FAQ, portal home page, a PIB release (2025) |
-| PMFBY (crop insurance) | 21 | Revamped Operational Guidelines (2020), a PIB release on wild animals (2025) |
+| PMFBY (crop insurance) | 21 | Operational Guidelines 2023, a PIB release on wild animals (2025) |
 | Kisan Credit Card | 15 | RBI Directions 2026, a PIB factsheet (2022) |
 | Soil Health Card | 10 | the scheme's FAQ (2015-16), two PIB releases (2020, 2025) |
 
@@ -129,8 +130,11 @@ For the pilot: [the kit](docs/pilot/README.md) and [the runbook](docs/RUNBOOK.md
   objectives say every 2. We use 2, the newer one.
 - **Rules have dates.** RBI's 2026 Directions are for loans sanctioned from 1 January 2027. Older loans keep the old rules
   until they end or are renewed.
-- **The crop insurance rules may be out of date.** On 2026-12-26 the PMFBY website lists Operational Guidelines of 2023. Our
-  21 sections are from those of 2020. Somebody has to compare them before the pilot uses the private index.
+- **The crop insurance rules are those of 2023 since 2026-12-26.** The guidelines apply from Kharif 2023; the PMFBY website
+  lists them with the date 2024-11-07, and the file itself was made on 2025-01-19. Before, we had those of 2020. Of the 20
+  sections, 4 are word for word the same, 16 have new text, and 8 of those also a new number. New for a farmer: the
+  helpline 14447, 15 February as the last date for summer crops, and cover for farmers on forest-rights land. **A person
+  still has to check our new Hindi.**
 
 ### What may be published
 
@@ -145,8 +149,9 @@ Space has.
 | [PIB](https://www.pib.gov.in/content/137_1_CopyrightPolicy.aspx): 5 releases and factsheets | 5 | free without asking, exact, with the source named | yes |
 | [RBI](https://www.rbi.org.in/scripts/Disclaimer.aspx): KCC Directions 2026 | 14 | free, exact and unchanged, with RBI named. Links to inner pages need a request, so we link the home page | yes |
 
-- **The public index has 19 of 65 sections,** 15 of them on the KCC. `python -m src.engine.schemes` makes both. Everything
-  uses the public one unless somebody says `KISAN_INDEX=private`, or `--local --private` for the gateway.
+- **The public index has 19 of 65 sections,** 15 of them on the KCC. `python -m src.engine.schemes` makes it, and
+  with `--private` the other one, which needs `data/private/hindi.csv` from one of us. Everything uses the public one
+  unless somebody says `KISAN_INDEX=private`, or `--local --private` for the gateway.
 - **For the other 46 the public index has a pointer:** our own title and the address of the website, no text. If the search
   finds a pointer first, the farmer gets the address instead of an answer from the wrong section.
 - [`app/deploy.py`](app/deploy.py) stops the upload if it finds any text of the other sources in any file.
@@ -181,7 +186,7 @@ pip install -e .. -r requirements.txt
 pytest -m "not heavy"              # fast tests, no weights needed
 
 pip install -r requirements-models.txt
-python -m src.engine.schemes       # download the official pages and cut out the sections
+python -m src.engine.schemes       # download the official pages, make the public index (--private: the other)
 python -m src.engine.intents       # train the intent classifier
 python -m src.speech.samples       # ten sentences for the listening test
 
