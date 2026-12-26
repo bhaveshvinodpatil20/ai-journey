@@ -1,0 +1,4 @@
+# The bot only talks to Telegram and to the gateway.
+httpx>=0.27
+python-dotenv>=1.0
+python-telegram-bot>=22,<23
