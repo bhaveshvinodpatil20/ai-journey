@@ -1,93 +1,93 @@
 # Deploying Kisan Mitra
 
+Three parts: the **Space** with the models, and on the laptop the **gateway** and the **bot**. For daily use and for trouble,
+see the [runbook](docs/RUNBOOK.md).
+
+## The gateway
+
+| | | Needs a key |
+|---|---|---|
+| `POST /ask` | a form with exactly one of `text`, `voice` or `photo`; `speak=0` for no voice | yes |
+| `POST /feedback` | `{"request_id": "...", "helpful": true}` | yes |
+| `DELETE /me` | removes every log line of this user | yes |
+| `GET /metrics` | counts and times from the logs of 14 days | yes |
+| `GET /health`, `/health?deep=1` | is it alive; can the models be reached | no |
+| `GET /version` | version, commit, where the models run | no |
+
+The key goes into `X-API-Key`, and a number for the person who asks into `X-User`. The gateway turns that number into a code at
+once, for the limits, the log and `DELETE /me`.
+
+```powershell
+$key = (Select-String "^BOT_API_KEY=(.*)$" .env).Matches[0].Groups[1].Value
+curl.exe -s http://localhost:8000/ask -H "X-API-Key: $key" -H "X-User: me" -F "voice=@question.ogg" -o answer.json
+```
+
+An answer has `intent`, `text`, `voice` (OGG as base64), `heard`, `refused`, `cited`, `links`, `request_id` and `seconds` with one
+time for each step: `asr`, `router`, `rag`, `leaf`, `tts`, `wait` (queue and network) and `total`. An error has a code:
+`key`, `rate`, `invalid`, `too_large`, `quota`, `timeout`, `unavailable` or `internal`.
+
 ## Settings
 
-The API and the demo app read the same environment variables.
+In `.env`, which `python -m api.keys` makes from [`env.example`](env.example). Git ignores it.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `MODEL_REPO` | empty | Hub repo, for example `ai-journey-india/kisan-mitra`. Empty means "run without a model" |
-| `MODEL_VERSION` | `main` | Hub tag. Always pin a tag such as `v0.1.0` outside development |
-| `MODEL_FILE` | `model.safetensors` | File inside the Hub repo |
-| `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR` |
-| `FEEDBACK_PATH` | `feedback.jsonl` | Where the demo app stores feedback |
+| `API_KEYS` | made for you | `name:key,name:key` |
+| `BOT_API_KEY` | made for you | the key that the bot uses |
+| `USER_SALT` | made for you | turns people into codes. Changing it breaks `/delete` for older lines |
+| `HF_TOKEN` | empty | whose GPU time the Space uses. Empty: 2 minutes a day |
+| `TELEGRAM_BOT_TOKEN` | empty | from @BotFather |
+| `BACKEND`, `KISAN_INDEX` | `space`, `public` | or `local` and `private`; easier as `python -m api --local --private` |
+| `RATE_PER_MINUTE`, `RATE_PER_DAY` | 6, 60 | for each person |
+| `LOG_QUESTIONS` | 0 | 1 also keeps the masked text of questions, and the consent text says so |
 
-## Publish a model version
+## What the logs hold
 
-Weights live on the Hub, never in git. Check that you are logged in with `hf auth whoami` first.
+One JSON line for each request, in `logs/YYYY-MM-DD.jsonl`, deleted after 14 days: time, request id, a code for the person, kind,
+topic, refused or not, cited sections, seconds, errors. **Not** the question, the voice, the photo or the answer. Phone
+numbers, Aadhaar-like numbers, account numbers, emails and names after an introduction are masked in every field. The mask
+finds many names, but not all: that is why questions aren't kept.
 
-```powershell
-hf upload ai-journey-india/kisan-mitra outputs/model.safetensors model.safetensors
-hf upload ai-journey-india/kisan-mitra MODEL_CARD.md README.md
-hf repos tag create ai-journey-india/kisan-mitra v0.1.0
-```
-
-## Run it locally
-
-From this folder:
+## Docker
 
 ```powershell
-$env:MODEL_REPO = "ai-journey-india/kisan-mitra"
-$env:MODEL_VERSION = "v0.1.0"
-uvicorn api.main:app --port 8000
+docker compose up --build -d
 ```
+
+Two images on `python:3.12-slim`, neither with a model or PyTorch, both without root. The gateway listens on this computer
+only. To test everything without a bot token:
 
 ```powershell
-Invoke-RestMethod http://localhost:8000/health
-Invoke-RestMethod http://localhost:8000/predict -Method Post -ContentType "application/json" -Body '{"input": "test"}'
+docker compose -f docker-compose.yml -f docker-compose.test.yml up --build -d
+docker compose -f docker-compose.yml -f docker-compose.test.yml logs -f telegram
 ```
 
-## Run it in Docker
-
-From the repository root (CPU only):
+## The Space
 
 ```powershell
-docker build -f 09-kisan-mitra/api/Dockerfile -t kisan-mitra-api:v0.1.0 .
-docker run --rm -p 8000:8000 -e MODEL_REPO=ai-journey-india/kisan-mitra -e MODEL_VERSION=v0.1.0 kisan-mitra-api:v0.1.0
+python app/deploy.py            # builds build/space, and checks that no text is in it that we may not publish
+python app/deploy.py --upload
 ```
 
-## Run the demo as a Hugging Face Space
+The Space needs no secret: all its models are public. If it ever does, it goes under Settings → Variables and secrets.
 
-From this folder. The Space needs its own layout, so collect the files first:
+## Measured on 2026-12-26
 
-```powershell
-Remove-Item build/space -Recurse -Force -ErrorAction SilentlyContinue
-New-Item build/space -ItemType Directory -Force | Out-Null
-Copy-Item app/README.md, app/requirements.txt build/space
-Copy-Item app, src build/space -Recurse
-Copy-Item ../src/common build/space/common -Recurse
-hf upload ai-journey-india/kisan-mitra-demo build/space . --repo-type space --exclude "**/__pycache__/**"
-```
-
-Set `MODEL_REPO` and `MODEL_VERSION` under the Space's **Settings > Variables**. A free Space loses
-its local files on restart, so download `feedback.jsonl` before you restart it.
-
-## Budget
-
-Fill in the targets from "Success criteria" in the README, then measure on a CPU.
-
-| | Budget | Measured |
-|---|---|---|
-| p95 latency of `/predict` | TODO ms | TODO |
-| Cold start (container start to `model_loaded: true`) | TODO s | TODO |
-| Model file | TODO MB | TODO |
-| Docker image | TODO MB | TODO |
-| Memory in use | TODO MB | TODO |
+| | |
+|---|---|
+| Voice question on the Space, through the gateway | median 6.3 s, p95 49.3 s (16 questions, synthetic voice) |
+| Voice question with `--local --private` on the laptop | 14 to 17 s (2 questions) |
+| Start of `--local` | 51 s |
+| Docker images | gateway 248 MB, bot 194 MB |
 
 ## Check after every deploy
 
-- [ ] `/health` shows `"model_loaded": true`
-- [ ] `/version` shows the tag you meant to ship
-- [ ] One real example gives a sensible answer
-- [ ] The golden set test passes against the same tag
-- [ ] The logs hold no personal data
+- [ ] `/health?deep=1` shows `"models": true`
+- [ ] One question about the KCC gets an answer with a citation
+- [ ] A question about a pesticide is refused
+- [ ] A question about PM-KISAN instalments gets the link (public index)
+- [ ] The new lines in `logs/` hold no personal data
 
 ## Roll back
 
-1. Set `MODEL_VERSION` back to the last good tag, then restart the API or the Space.
-2. If the code is at fault, run the previous Docker image tag, or revert the commit and upload the
-   Space again.
-3. Check `/version` and one real example.
-4. Open a `bug` issue: what broke, how we noticed, and which golden row would have caught it.
-
-Last good version: TODO
+In the [runbook](docs/RUNBOOK.md#update-and-roll-back-the-space).
