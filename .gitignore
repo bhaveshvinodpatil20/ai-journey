@@ -40,3 +40,6 @@ Thumbs.db
 !07-awaaz/tests/voice_notes/transcripts.csv
 09-kisan-mitra/tests/golden/voice/*
 !09-kisan-mitra/tests/golden/voice/README.md
+
+# The log of the Kisan Mitra gateway
+09-kisan-mitra/logs/
