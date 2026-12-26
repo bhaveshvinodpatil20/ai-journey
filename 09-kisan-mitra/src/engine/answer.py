@@ -22,6 +22,7 @@ from src.engine.schemes import SCHEMES
 LLM = ("Qwen/Qwen3.5-4B", "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a")  # Apache-2.0
 SECTIONS = 4  # how many sections the model reads
 MAX_NEW_TOKENS = 200
+WITHHELD = "we may not publish the section"
 
 SYSTEM_PROMPT = """You help Indian farmers understand government schemes. The farmer will HEAR \
 your answer, so write the way people speak.
@@ -185,6 +186,10 @@ def answer(question: str, search, generator) -> Answer:
     found = [chunk["id"] for chunk in chunks]
     if not chunks:
         return Answer(None, found=found, reason="nothing found")
+    if chunks[0].get("withheld"):  # on data/search_dev.csv: 17 of 19 such questions, 1 of 12 others
+        seconds = time.perf_counter() - start
+        return Answer(None, found=found, reason=WITHHELD, seconds=seconds)
+    chunks = [chunk for chunk in chunks if not chunk.get("withheld")]
     raw = generator.write(build_messages(question, chunks))
     text, cited, reason = check(raw, question, chunks)
     seconds = time.perf_counter() - start

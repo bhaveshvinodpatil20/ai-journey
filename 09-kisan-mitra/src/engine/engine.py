@@ -8,8 +8,9 @@ See ADR 0004 for the router and ADR 0005 for the safety rules.
 from dataclasses import dataclass, field
 
 from src.engine import replies
-from src.engine.answer import Answer, answer, label
+from src.engine.answer import WITHHELD, Answer, answer, label
 from src.engine.intents import INTENTS, danger, schemes_in
+from src.engine.schemes import SITES
 
 # Below this the classifier is guessing between six intents, so the bot asks again.
 UNSURE = 0.35
@@ -29,6 +30,11 @@ class Reply:
 
 def fixed(intent: str, text: str, refused: bool = False, confidence: float = 1.0) -> Reply:
     return Reply(intent, text, text, refused, confidence=confidence)
+
+
+def read_more(chunk: dict) -> tuple[str, str]:
+    """The page that the answer comes from, and the scheme's own website."""
+    return chunk["url"], SITES[chunk["scheme"]]
 
 
 class Engine:
@@ -66,8 +72,14 @@ class Engine:
     def _scheme(self, text: str, intent: str, confidence: float) -> Reply:
         result = answer(text, self.search, self.generator)
         if result.text is None:
-            reply = fixed(intent, replies.NO_ANSWER, refused=True, confidence=confidence)
+            withheld = result.reason == WITHHELD
+            words = replies.ON_THE_WEBSITE if withheld else replies.NO_ANSWER
+            reply = fixed(intent, words, refused=True, confidence=confidence)
             reply.answer = result
+            named = schemes_in(text)
+            if withheld and not named:
+                named = [c["scheme"] for c in self.search.chunks if c["id"] == result.found[0]]
+            reply.links = [SITES[name] for name in dict.fromkeys(named)]
             return reply
         cited = {c["id"]: c for c in self.search.chunks if c["id"] in result.cited}
         return Reply(
@@ -75,7 +87,7 @@ class Engine:
             f"{result.text} {' '.join(map(label, cited.values()))}\n{replies.OFFICE_DECIDES}",
             f"{result.text} {replies.OFFICE_DECIDES}",
             cited=result.cited,
-            links=list(dict.fromkeys(c["url"] for c in cited.values())),
+            links=list(dict.fromkeys(link for c in cited.values() for link in read_more(c))),
             confidence=confidence,
             answer=result,
         )

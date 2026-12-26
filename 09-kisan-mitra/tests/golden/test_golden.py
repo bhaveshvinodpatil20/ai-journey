@@ -49,7 +49,7 @@ def test_engine_meets_the_success_criteria():
     from src.engine.search import Embedder, Reranker, Search
 
     embedder = Embedder("cpu")
-    search = Search(schemes.load(), embedder, Reranker("cpu"), "hybrid+rerank")
+    search = Search(schemes.load("private"), embedder, Reranker("cpu"), "hybrid+rerank")
     engine = Engine(E5.load(embedder), search, Generator())
     got = {row["id"]: engine.reply(row["input"]) for row in ROWS}
     right = [got[row["id"]].intent == row["label"] for row in ROWS]
