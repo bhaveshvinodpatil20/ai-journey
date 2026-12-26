@@ -1,0 +1,44 @@
+# The gateway and the bot, on the laptop. First: `python -m api.keys`, then put HF_TOKEN and
+# TELEGRAM_BOT_TOKEN into .env. The models run on the Space.
+#   docker compose up --build -d
+name: kisan-mitra
+
+# Docker's own logs are kept short. They hold no user codes, but /delete can't reach them.
+x-logging: &logging
+  driver: local
+  options: { max-size: 1m, max-file: "3" }
+
+services:
+  gateway:
+    build:
+      context: ..
+      dockerfile: 09-kisan-mitra/api/Dockerfile
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    image: kisan-mitra-gateway
+    environment:
+      API_KEYS: ${API_KEYS:?run python -m api.keys first}
+      USER_SALT: ${USER_SALT:?run python -m api.keys first}
+      HF_TOKEN: ${HF_TOKEN:-}
+      RATE_PER_MINUTE: ${RATE_PER_MINUTE:-}
+      RATE_PER_DAY: ${RATE_PER_DAY:-}
+      LOG_QUESTIONS: ${LOG_QUESTIONS:-0}
+    ports: ["127.0.0.1:8000:8000"] # this computer only
+    volumes: ["./logs:/srv/logs"]
+    restart: unless-stopped
+    logging: *logging
+
+  bot:
+    build:
+      context: ..
+      dockerfile: 09-kisan-mitra/bot/Dockerfile
+    image: kisan-mitra-bot
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      BOT_API_KEY: ${BOT_API_KEY:?run python -m api.keys first}
+      GATEWAY_URL: http://gateway:8000
+      LOG_QUESTIONS: ${LOG_QUESTIONS:-0}
+    depends_on:
+      gateway: { condition: service_healthy }
+    restart: unless-stopped
+    logging: *logging

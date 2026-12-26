@@ -1,0 +1,16 @@
+# The same two containers, with a stand-in for Telegram that plays one farmer. No bot token needed:
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml up --build -d
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml logs telegram
+# Put voice.ogg and leaf.jpg into outputs/compose-test/ to test those too. It uses real GPU time.
+services:
+  telegram:
+    image: kisan-mitra-bot
+    command: ["python", "/fake/fake_telegram.py"]
+    volumes: ["./tests:/fake:ro", "./outputs/compose-test:/files:ro"]
+    healthcheck: { test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8081), 2)"], interval: 5s }
+  bot:
+    environment:
+      TELEGRAM_BOT_TOKEN: "1:TEST"
+      TELEGRAM_API: http://telegram:8081
+    depends_on:
+      telegram: { condition: service_started }

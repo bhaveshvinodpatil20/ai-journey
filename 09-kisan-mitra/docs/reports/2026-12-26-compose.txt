@@ -1,0 +1,88 @@
+$ docker compose -f docker-compose.yml -f docker-compose.test.yml build
+#10 [gateway 6/8] COPY 09-kisan-mitra/src/__init__.py 09-kisan-mitra/src/contract.py 09-kisan-mitra/src/logs.py     09-kisan-mitra/src/privacy.py ./src/
+#10 CACHED
+#11 [gateway 5/8] COPY src/common ./common
+#11 CACHED
+#12 [gateway 7/8] COPY 09-kisan-mitra/api ./api
+#12 CACHED
+#13 [gateway 3/8] COPY 09-kisan-mitra/api/requirements.txt ./requirements.txt
+#13 CACHED
+#14 [gateway 8/8] RUN useradd --create-home appuser && mkdir logs && chown appuser logs
+#14 CACHED
+#15 DONE 0.0s
+#16 [bot 4/7] RUN pip install -r requirements.txt
+#16 CACHED
+#17 [bot 3/7] COPY 09-kisan-mitra/bot/requirements.txt ./requirements.txt
+#17 CACHED
+#18 CACHED
+#19 [bot 5/7] COPY src/common ./common
+#19 CACHED
+#20 [bot 6/7] COPY 09-kisan-mitra/bot ./bot
+#20 DONE 0.0s
+#21 naming to docker.io/library/kisan-mitra-gateway:latest done
+#21 DONE 0.1s
+#22 DONE 0.0s
+#23 [bot 7/7] RUN useradd --create-home appuser
+#23 DONE 0.3s
+#24 naming to docker.io/library/kisan-mitra-bot:latest done
+#24 DONE 0.1s
+#25 DONE 0.0s
+ Image kisan-mitra-gateway Built 
+ Image kisan-mitra-bot Built 
+
+$ ... up -d
+ Network kisan-mitra_default Creating 
+ Network kisan-mitra_default Created 
+ Container kisan-mitra-gateway-1 Creating 
+ Container kisan-mitra-telegram-1 Creating 
+ Container kisan-mitra-telegram-1 Created 
+ Container kisan-mitra-gateway-1 Created 
+ Container kisan-mitra-bot-1 Creating 
+ Container kisan-mitra-bot-1 Created 
+ Container kisan-mitra-gateway-1 Starting 
+ Container kisan-mitra-telegram-1 Starting 
+ Container kisan-mitra-telegram-1 Started 
+ Container kisan-mitra-gateway-1 Started 
+ Container kisan-mitra-gateway-1 Waiting 
+ Container kisan-mitra-gateway-1 Healthy 
+ Container kisan-mitra-bot-1 Starting 
+ Container kisan-mitra-bot-1 Started 
+
+$ ... ps
+SERVICE    IMAGE                 STATUS
+bot        kisan-mitra-bot       Up About a minute (healthy)
+gateway    kisan-mitra-gateway   Up About a minute (healthy)
+telegram   kisan-mitra-bot       Up About a minute (healthy)
+
+$ ... logs telegram     (the stand-in farmer)
+start -> नमस्ते! मैं किसान मित्र हूँ, एक कंप्यूटर प्रोग्राम। बोलकर, ल ...
+text -> 12.7 s: नया कर्ज़ लेते समय बैंक ज़मीन का रिकॉर्ड माँगता है, या किरायेदारी का प्रमाण पत्र या उसके बराबर का कागज़। और कौन से कागज़ लगेंगे, यह बैंक के नियम पर है। [KCC, 29]
+आखिरी फैसला दफ़्तर का होता है।
+
+और जानकारी: https://www.rbi.org.in/
+   voice notes so far: 1, the last has 60303 bytes
+voice -> 10.1 s: मैंने सुना: केसीसी पर कितना लोन मिल सकता है।
+
+किसान क्रेडिट कार्ड पर कितना लोन मिल सकता है, यह आपके किसान वर्ग और ज़मीन के क्षेत्रफल पर निर्भर करता है। छोटे किसानों (एक हेक्टेयर से कम ज़मीन वाले) को बैंक की जाँच के आधार पर 10,000 से 50,000 रुपये तक की लिमिट मिल सकती है, जबकि अन्य किसानों के लिए लिमिट फसल, ज़मीन और खर्चों के हिसाब से तय होती है। [KCC, 13(7)]
+आखिरी फैसला दफ़्तर का होता है।
+
+और जानकारी: https://www.rbi.org.in/
+   voice notes so far: 2, the last has 109418 bytes
+photo -> 4.3 s: इस फोटो से बीमारी का पता नहीं चल रहा है। सिर्फ़ इस जवाब के भरोसे दवा मत छिड़किए। पत्ता लेकर अपने नज़दीकी कृषि विज्ञान केंद्र से ज़रूर पूछें।
+   voice notes so far: 3, the last has 46628 bytes
+👍 -> धन्यवाद!
+/delete -> आपकी जानकारी हमारे रिकॉर्ड से मिटा दी गई है।
+DONE
+
+$ ... logs gateway bot
+bot-1      | 2026-12-26 10:07:59,911 INFO kisan-mitra.bot the bot is starting
+gateway-1  | INFO:     Started server process [1]
+gateway-1  | INFO:     Waiting for application startup.
+gateway-1  | {"time": "2026-12-26T10:07:57.528+00:00", "event": "start"}
+gateway-1  | INFO:     Application startup complete.
+gateway-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+gateway-1  | {"time": "2026-12-26T10:08:12.634+00:00", "event": "ask", "request_id": "01c1488a7b7b4ee7", "status": 200, "kind": "text", "intent": "how_to_apply", "seconds": {"router": 0.393, "rag": 4.156, "tts": 2.293, "wait": 5.827, "total": 12.669}}
+gateway-1  | {"time": "2026-12-26T10:08:24.716+00:00", "event": "ask", "request_id": "d68f7482ea3044d0", "status": 200, "kind": "voice", "intent": "scheme_info", "seconds": {"asr": 1.195, "router": 0.008, "rag": 5.673, "tts": 1.184, "wait": 2.005, "total": 10.065}}
+gateway-1  | {"time": "2026-12-26T10:08:30.985+00:00", "event": "ask", "request_id": "8208d50bfea946df", "status": 200, "kind": "photo", "intent": "leaf_check", "seconds": {"leaf": 2.123, "tts": 0.566, "wait": 1.558, "total": 4.247}}
+gateway-1  | {"time": "2026-12-26T10:08:32.996+00:00", "event": "feedback", "request_id": "403727415d664774"}
+gateway-1  | {"time": "2026-12-26T10:08:33.012+00:00", "event": "delete", "request_id": "497e63a227464a64"}
