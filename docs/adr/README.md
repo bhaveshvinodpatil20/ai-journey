@@ -13,3 +13,4 @@ A short record of each decision that would be hard to undo: what we chose, and w
 | [0003](0003-kisan-mitra-models-on-zerogpu.md) | Kisan Mitra's models run on a ZeroGPU Space, with the laptop as the spare | accepted |
 | [0004](0004-kisan-mitra-fixed-router.md) | Kisan Mitra uses a fixed router, not a language model that picks tools | accepted |
 | [0005](0005-kisan-mitra-safety.md) | Kisan Mitra says "possible", refuses doses, and always names the KVK | accepted |
+| [0006](0006-kisan-mitra-public-and-private-index.md) | Kisan Mitra publishes only the sections that it may | proposed |

@@ -120,13 +120,22 @@ def rrf(rankings: list[list[int]], k: int = 60) -> list[int]:
 
 
 class Search:
-    def __init__(self, chunks: list[dict], embedder, reranker=None, mode: str = "hybrid"):
+    """`vectors`: the embedded passages, if they were made before. On ZeroGPU nothing can be
+    computed while the app starts, so the Space brings them along (app/deploy.py)."""
+
+    def __init__(
+        self, chunks: list[dict], embedder, reranker=None, mode: str = "hybrid", vectors=None
+    ):
         if mode not in MODES:
             raise ValueError(f"unknown mode {mode!r}, expected one of {MODES}")
         self.chunks, self.embedder, self.reranker, self.mode = chunks, embedder, reranker, mode
         self.passages = [passage(chunk) for chunk in chunks]
         self.bm25 = BM25(self.passages)
-        self.vectors = embedder.encode(self.passages, "passage") if embedder else None
+        if vectors is None and embedder:
+            vectors = embedder.encode(self.passages, "passage")
+        if vectors is not None and len(vectors) != len(chunks):
+            raise ValueError(f"{len(vectors)} vectors for {len(chunks)} sections")
+        self.vectors = vectors
 
     def find(self, question: str, k: int = 5, mode: str | None = None) -> list[dict]:
         """The k best sections, best first."""

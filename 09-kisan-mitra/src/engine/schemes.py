@@ -9,6 +9,10 @@ websites ask for permission before it is published again. This module downloads 
 reads it next to the official text, because it made mistakes when it had to put the English of a
 law into Hindi by itself. People can check 65 short texts once; nobody can check every answer.
 
+**Two indexes.** `public` in sources.csv says whether the terms let us publish a document's text.
+The public index has only those sections, and it is the default everywhere. The private one has all
+of them and stays on our own computers: `KISAN_INDEX=private`, or `--local --private` for the API.
+
 python -m src.engine.schemes            # download what is missing, cut, check, write chunks.jsonl
 python -m src.engine.schemes --verify   # also read every PDF with a second program and compare
 """
@@ -16,6 +20,7 @@ python -m src.engine.schemes --verify   # also read every PDF with a second prog
 import csv
 import hashlib
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -25,12 +30,20 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 RAW = DATA / "raw" / "schemes"
-CHUNKS = RAW / "chunks.jsonl"
+CHUNKS = RAW / "chunks.jsonl"  # every section: never publish this file
+INDEXES = ("public", "private")
 SCHEMES = {
     "PM-KISAN": "पीएम किसान सम्मान निधि (किसान सम्मान निधि)",
     "PMFBY": "प्रधानमंत्री फसल बीमा योजना",
     "KCC": "किसान क्रेडिट कार्ड",
     "Soil Health Card": "मृदा स्वास्थ्य कार्ड (सॉइल हेल्थ कार्ड)",
+}
+# Where a farmer can read more, when we have no section that answers. Home pages only.
+SITES = {
+    "PM-KISAN": "https://pmkisan.gov.in/",
+    "PMFBY": "https://pmfby.gov.in/",
+    "KCC": "https://www.rbi.org.in/",
+    "Soil Health Card": "https://soilhealth.dac.gov.in/",
 }
 
 # Lines that stand on every page and are not part of the text.
@@ -195,7 +208,8 @@ def build() -> list[dict]:
                 "hindi": hindi[name],
                 "text": text,
                 "source": documents[key]["title"],
-                "url": documents[key]["url"],
+                "document": key,
+                "url": documents[key]["link"],
                 "date": documents[key]["date"],
             }
         )
@@ -207,10 +221,38 @@ def save(chunks: list[dict], path: Path = CHUNKS) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def load(path: Path = CHUNKS) -> list[dict]:
+def load(index: str | None = None, path: Path = CHUNKS) -> list[dict]:
+    """The sections of one index. Without a name, KISAN_INDEX decides, and otherwise "public"."""
+    index = index or os.getenv("KISAN_INDEX") or "public"
+    if index not in INDEXES:
+        raise ValueError(f"unknown index {index!r}, expected one of {INDEXES}")
     if not path.exists():
         save(build(), path)
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    chunks = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    return chunks if index == "private" else publishable(chunks) + pointers(chunks)
+
+
+def publishable(chunks: list[dict]) -> list[dict]:
+    """Only what we may publish. A section that doesn't say where it is from is left out."""
+    allowed = {key for key, row in sources().items() if row["public"] == "yes"}
+    return [chunk for chunk in chunks if chunk.get("document") in allowed]
+
+
+def pointers(chunks: list[dict]) -> list[dict]:
+    """For each section that we may not publish: our own title for it and the website, no text.
+
+    Without them the search finds the next best section, and the language model answers a question
+    about the instalments from a section about the payment status. With them it finds the pointer,
+    and the farmer gets the address of the website.
+    """
+    allowed = {chunk["id"] for chunk in publishable(chunks)}
+    kept = ("id", "scheme", "section", "title", "title_hi")
+    return [
+        {key: chunk[key] for key in kept}
+        | {"note": "", "hindi": "", "text": "", "url": SITES[chunk["scheme"]], "withheld": True}
+        for chunk in chunks
+        if chunk["id"] not in allowed and chunk.get("document")
+    ]
 
 
 def passage(chunk: dict) -> str:
@@ -271,7 +313,9 @@ def main() -> None:
     chunks = build()
     save(chunks)
     for scheme in SCHEMES:
-        print(f"{scheme}: {sum(c['scheme'] == scheme for c in chunks)} sections")
+        total = sum(c["scheme"] == scheme for c in chunks)
+        public = sum(c["scheme"] == scheme for c in publishable(chunks))
+        print(f"{scheme}: {total} sections, {public} of them public")
     if "--verify" in sys.argv:
         for name, share in verify(chunks):
             print(f"{share:5.0%}  {name}")
