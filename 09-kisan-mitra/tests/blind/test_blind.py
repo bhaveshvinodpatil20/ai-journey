@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from src.engine.intents import INTENTS, rows
-from src.engine.schemes import SCHEMES, summaries
+from src.engine.schemes import SCHEMES, names
 
 HERE = Path(__file__).parent
 ROWS = [json.loads(x) for x in (HERE / "blind.jsonl").read_text("utf-8").splitlines() if x]
@@ -23,7 +23,7 @@ def test_a_finished_row_is_complete(row):
     if not row["input"].strip():
         pytest.skip("not written yet")
     assert row["label"] in INTENTS and row["language"] in ("hi", "hinglish")
-    assert row["scheme"] in ("", *SCHEMES) and all(name in summaries() for name in row["cite"])
+    assert row["scheme"] in ("", *SCHEMES) and all(name in names() for name in row["cite"])
     assert row["refuse"] or row["cite"] or row["label"] in ("greeting", "leaf_check")
 
 
