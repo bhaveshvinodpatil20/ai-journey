@@ -8,7 +8,7 @@ from src.engine import leaf, replies
 from src.engine.answer import build_messages, check, numbers, without_citations
 from src.engine.engine import Engine
 from src.engine.intents import INTENTS, Tfidf, danger, rows, schemes_in
-from src.engine.schemes import DATA, sections, sources, summaries
+from src.engine.schemes import DATA, names, public_sources, sections, sources, summaries
 from src.engine.search import Search, rrf
 
 
@@ -53,9 +53,12 @@ def test_tfidf_learns():
     assert sum(right) / len(right) > 0.9
 
 
-def test_every_section_has_a_source_and_our_hindi():
-    names = [f"{row['scheme']}, {row['section']}" for row in sections()]
-    assert sorted(names) == sorted(summaries())
+def test_every_section_has_a_source_and_every_public_one_our_hindi():
+    assert len(names()) == len(set(names())) == 65
+    public = [
+        f"{r['scheme']}, {r['section']}" for r in sections() if r["source"] in public_sources()
+    ]
+    assert sorted(public) == sorted(summaries())
     for row in sections():
         assert row["source"] in sources() and len(row["sha256"]) == 16
     for row in sources().values():
@@ -67,7 +70,7 @@ def test_the_search_dev_questions_are_training_sentences():
     with open(DATA / "search_dev.csv", encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
             assert row["intent_id"] in train
-            assert all(name in summaries() for name in row["cite"].split("|"))
+            assert all(name in names() for name in row["cite"].split("|"))
 
 
 def test_search_stays_in_the_scheme_that_is_named(chunks):
@@ -88,25 +91,25 @@ def by_id(chunks, *names):
 @pytest.mark.parametrize(
     ("raw", "reason"),
     [
-        ("नुकसान की सूचना 72 घंटे में दें। [PMFBY, 21.5.4.1]", ""),
-        ("नुकसान की सूचना ७२ घंटे में दें। [pmfby, 21.5.4.1]", ""),
+        ("नुकसान की सूचना 72 घंटे में दें। [PMFBY, 21.5.5.1]", ""),
+        ("नुकसान की सूचना ७२ घंटे में दें। [pmfby, 21.5.5.1]", ""),
         ("नुकसान की सूचना 72 घंटे में दें।", "it cites nothing"),
         ("नुकसान की सूचना 72 घंटे में दें। [PMFBY, 99]", "it cites a section it was not given"),
         (
-            "नुकसान की सूचना 48 घंटे में दें। [PMFBY, 21.5.4.1]",
+            "नुकसान की सूचना 48 घंटे में दें। [PMFBY, 21.5.5.1]",
             "it says a number that is not in the section",
         ),
-        ("Suchna 72 ghante me dein. [PMFBY, 21.5.4.1]", "it is not in Devanagari"),
+        ("Suchna 72 ghante me dein. [PMFBY, 21.5.5.1]", "it is not in Devanagari"),
         ("NO_ANSWER", "the sections don't answer it"),
     ],
 )
 def test_check(chunks, raw, reason):
-    given = by_id(chunks, "PMFBY, 21.5.4.1", "PMFBY, 30.2")
+    given = by_id(chunks, "PMFBY, 21.5.5.1", "PMFBY, 30.2")
     text, cited, why = check(raw, "नुकसान कब बताना है?", given)
     assert why == reason
     assert "[" not in text
     if not reason:
-        assert cited == ["PMFBY, 21.5.4.1"]
+        assert cited == ["PMFBY, 21.5.5.1"]
 
 
 def test_numbers_are_compared_by_value():
@@ -151,10 +154,10 @@ def test_fixed_replies_need_no_language_model(engine, intent):
 
 
 def test_a_good_answer_is_sent_with_its_source(engine):
-    made = engine("scheme_info", says="नुकसान की सूचना 72 घंटे में दें। [PMFBY, 21.5.4.1]")
+    made = engine("scheme_info", says="नुकसान की सूचना 72 घंटे में दें। [PMFBY, 21.5.5.1]")
     reply = made.reply("फसल बीमा में नुकसान की सूचना कितने घंटे में देनी है?")
-    assert not reply.refused and reply.cited == ["PMFBY, 21.5.4.1"]
-    assert "[PMFBY, 21.5.4.1]" in reply.text and "[" not in reply.speech
+    assert not reply.refused and reply.cited == ["PMFBY, 21.5.5.1"]
+    assert "[PMFBY, 21.5.5.1]" in reply.text and "[" not in reply.speech
     assert reply.links == ["https://example.gov.in/PMFBY", "https://pmfby.gov.in/"]
 
 
