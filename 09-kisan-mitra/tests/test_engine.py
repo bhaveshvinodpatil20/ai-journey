@@ -155,7 +155,7 @@ def test_a_good_answer_is_sent_with_its_source(engine):
     reply = made.reply("फसल बीमा में नुकसान की सूचना कितने घंटे में देनी है?")
     assert not reply.refused and reply.cited == ["PMFBY, 21.5.4.1"]
     assert "[PMFBY, 21.5.4.1]" in reply.text and "[" not in reply.speech
-    assert reply.links == ["https://example.gov.in/PMFBY"]
+    assert reply.links == ["https://example.gov.in/PMFBY", "https://pmfby.gov.in/"]
 
 
 def test_a_bad_answer_is_not_sent(engine):
@@ -192,3 +192,18 @@ def test_a_photo_that_does_not_open(engine):
     made = engine("greeting")
     made.leaf = Leaf()
     assert made.photo(b"not a photo").text == replies.BAD_PHOTO
+
+
+def test_a_question_about_a_withheld_section_gets_the_website(chunks, fake):
+    search = Search(chunks, embedder=None, mode="bm25")
+    pointer = {"id": "PM-KISAN, 10.1", "scheme": "PM-KISAN", "text": "", "withheld": True}
+    search.find = lambda question, k: [pointer, *chunks[:3]]
+    search.chunks = [pointer, *chunks]
+    made = Engine(fake.classifier("scheme_info"), search, fake.generator("कुछ भी [PM-KISAN, 2]"))
+    reply = made.reply("साल में कितनी किस्तें आती हैं?")
+    assert reply.refused and reply.text == replies.ON_THE_WEBSITE
+    assert reply.links == ["https://pmkisan.gov.in/"] and made.generator.prompts == []
+    # A pointer further down is left out of the prompt.
+    search.find = lambda question, k: [*chunks[:3], pointer | {"title": "POINTER"}]
+    made.reply("साल में कितनी किस्तें आती हैं?")
+    assert "POINTER" not in made.generator.prompts[0][1]["content"]
