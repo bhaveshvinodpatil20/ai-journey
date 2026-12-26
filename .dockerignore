@@ -7,3 +7,5 @@
 **/outputs
 **/notebooks
 **/.env*
+**/logs
+**/build
