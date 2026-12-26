@@ -22,10 +22,9 @@ shared notebook decides which model ships. Then we swap roles.
 | [06 Samvidhan Saathi](06-samvidhan-saathi/README.md) | Answers questions about the Constitution of India and cites the Article. | 14 Embeddings · 18 Transformers · 20 Language models | retrieval, sentence embeddings, grounded generation, citations | Bhavesh | Raj | [Demo](https://huggingface.co/spaces/rajpatil1390/samvidhan-saathi) | [Search index](https://huggingface.co/ai-journey-india/samvidhan-saathi-index) |
 | [07 Awaaz](07-awaaz/README.md) | Turns spoken Hindi into text. | 16 RNNs · 17 Generative networks · 18 Transformers | spectrograms, sequence-to-sequence models, LoRA, word error rate | Raj | Bhavesh | [Demo](https://huggingface.co/spaces/Bhavesh2039/awaaz) | [Whisper small, Hindi](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi) · [LoRA adapter](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi-lora) |
 | [08 Dabbawala DQN](08-dabbawala-dqn/README.md) | Learns a good lunchbox delivery round, inspired by Mumbai's dabbawalas. | 21 Genetic algorithms · 22 Deep reinforcement learning | search heuristics, genetic algorithms, Q-learning, replay buffers, target networks | Bhavesh | Raj | [Demo](https://huggingface.co/spaces/ai-journey-india/dabbawala-dqn) | [DQN](https://huggingface.co/ai-journey-india/dabbawala-dqn) |
-| [09 Kisan Mitra](09-kisan-mitra/README.md) | Ask a farming question aloud in Hindi and hear the answer in Hindi. | 24 AI ethics, plus the lessons behind projects 02, 05, 06 and 07 | combining models, serving, privacy, running a pilot with real users | Shared | Shared | TODO | TODO |
+| [09 Kisan Mitra](09-kisan-mitra/README.md) | Ask a farming question aloud in Hindi and hear the answer in Hindi. | 24 AI ethics, plus the lessons behind projects 02, 05, 06 and 07 | combining models, serving, privacy, running a pilot with real users | Shared | Shared | [Demo](https://huggingface.co/spaces/rajpatil1390/kisan-mitra) | uses the models of 02 and 07 |
 
-01 to 08 are published. The capstone, 09, is at the planning stage: its folder holds templates and no
-trained models yet.
+01 to 08 are published. The capstone, 09, has a public demo; its pilot with real users comes next.
 
 ## What's in a project folder
 
