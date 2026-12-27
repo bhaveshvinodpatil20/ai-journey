@@ -14,6 +14,40 @@ tags:
   - hindi
   - india
   - ai-journey
+metrics:
+  - accuracy
+  - f1
+model-index:
+  - name: bhasha-bodh-gru
+    results:
+      - task:
+          type: text-classification
+          name: Intent classification
+        dataset:
+          name: "MASSIVE, hi-IN, test split"
+          type: AmazonScience/massive
+          split: test
+        metrics:
+          - type: "accuracy"
+            value: 0.821
+            name: "Accuracy"
+          - type: "f1"
+            value: 0.784
+            name: "Macro-F1"
+      - task:
+          type: text-classification
+          name: Intent classification
+        dataset:
+          name: "120 Hinglish sentences written by the authors"
+          type: ai-journey-hinglish-120
+          split: test
+        metrics:
+          - type: "accuracy"
+            value: 0.267
+            name: "Accuracy"
+          - type: "f1"
+            value: 0.253
+            name: "Macro-F1"
 ---
 
 # Bhasha Bodh: bi-GRU
@@ -31,7 +65,7 @@ phone. This is the baseline of
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | 3,162 word vectors with 100 numbers each, started from our own word2vec → a GRU in both directions, 128 numbers each → the largest value of each number → 60 scores |
 | Size | 508,260 parameters. `model.safetensors` 2.0 MB, `model.onnx` 1.0 MB with 16-bit weights |
 | Input | The numbers of the words in one sentence, from `vocab.json`. 1 stands for every unknown word |

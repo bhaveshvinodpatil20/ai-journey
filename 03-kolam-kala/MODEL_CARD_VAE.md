@@ -8,6 +8,29 @@ tags:
   - generative-art
   - india
   - ai-journey
+model-index:
+  - name: kolam-kala-vae
+    results:
+      - task:
+          type: unconditional-image-generation
+          name: Image generation
+        dataset:
+          name: "1,000 random samples checked against the drawing rules"
+          type: generated-kolams
+          split: generated
+        metrics:
+          - type: "valid_share"
+            value: 0.607
+            name: "Drawings that follow every rule"
+          - type: "valid_and_different"
+            value: 607
+            name: "Valid and different, of 1,000"
+          - type: "valid_different_new"
+            value: 570
+            name: "Valid, different and new, of 1,000"
+          - type: "kid_x1000"
+            value: 4.6
+            name: "KID x 1000 (lower is better)"
 ---
 
 # Kolam Kala: a convolutional VAE
@@ -25,7 +48,7 @@ in the [demo](https://huggingface.co/spaces/ai-journey-india/kolam-kala).
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | Four convolutions down to 4 x 4, a latent space of 32 numbers, four transposed convolutions back up |
 | Size | 7.1 MB, 1,776,065 parameters. Drawing needs only the decoder: 824,257 parameters |
 | Input | 32 random numbers from a standard normal distribution |

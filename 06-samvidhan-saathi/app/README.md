@@ -1,5 +1,6 @@
 ---
 title: Samvidhan Saathi
+emoji: 📜
 colorFrom: yellow
 colorTo: green
 sdk: gradio
@@ -14,6 +15,7 @@ models:
   - Qwen/Qwen3.5-4B
   - intfloat/multilingual-e5-small
   - cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+thumbnail: https://huggingface.co/spaces/ai-journey-india/README/resolve/main/assets/samvidhan-saathi.png
 ---
 
 Ask a question about the Constitution of India, in English or Hindi. The answer cites the Article, as [Art. 21], and the
@@ -32,7 +34,7 @@ judgments or other laws.
   question, citing each sentence. If they don't answer the question, it says so.
 - **The text** is the official English text of the Legislative Department, *as on 10 September 2026*, up to the
   Constitution (One Hundred and Sixth Amendment) Act, 2023. Later amendments are missing. We checked it Article by Article
-  against the copy we started from: [how](https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/06-samvidhan-saathi#data).
+  against the copy we started from: [how](https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/06-samvidhan-saathi#data-and-licence).
 - **Models:** the search index [ai-journey-india/samvidhan-saathi-index](https://huggingface.co/ai-journey-india/samvidhan-saathi-index),
   version `v0.1.0`, with its model card;
   [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT) and

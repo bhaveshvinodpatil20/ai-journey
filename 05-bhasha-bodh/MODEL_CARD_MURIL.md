@@ -19,6 +19,40 @@ tags:
 widget:
   - text: कल सुबह छह बजे अलार्म लगा दो
   - text: kal mausam kaisa rahega
+metrics:
+  - accuracy
+  - f1
+model-index:
+  - name: bhasha-bodh-muril
+    results:
+      - task:
+          type: text-classification
+          name: Intent classification
+        dataset:
+          name: "MASSIVE, hi-IN, test split"
+          type: AmazonScience/massive
+          split: test
+        metrics:
+          - type: "accuracy"
+            value: 0.870
+            name: "Accuracy"
+          - type: "f1"
+            value: 0.839
+            name: "Macro-F1"
+      - task:
+          type: text-classification
+          name: Intent classification
+        dataset:
+          name: "120 Hinglish sentences written by the authors"
+          type: ai-journey-hinglish-120
+          split: test
+        metrics:
+          - type: "accuracy"
+            value: 0.850
+            name: "Accuracy"
+          - type: "f1"
+            value: 0.835
+            name: "Macro-F1"
 ---
 
 # Bhasha Bodh: MuRIL
@@ -35,7 +69,7 @@ the [demo](https://huggingface.co/spaces/ai-journey-india/bhasha-bodh).
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | [google/muril-base-cased](https://huggingface.co/google/muril-base-cased) (Apache-2.0), a BERT for 16 Indian languages and English, with one new layer for 60 intents |
 | Size | 238 million parameters, 950 MB |
 | Input | One sentence of at most 64 word pieces, in Devanagari or Latin letters. Lower case, without punctuation: see below |
