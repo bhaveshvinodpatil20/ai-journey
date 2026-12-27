@@ -1,6 +1,6 @@
 ---
 title: AI Journey India
-emoji: 🇮🇳
+emoji: 🧠
 colorFrom: yellow
 colorTo: green
 sdk: static
