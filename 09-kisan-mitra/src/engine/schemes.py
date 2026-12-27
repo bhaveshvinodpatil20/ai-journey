@@ -82,16 +82,16 @@ FAQ_FIXES = {
     "P[\\/-Kisan": "PM-Kisan",
     "time{o-time": "time-to-time",
     "farmers'family": "farmers' family",
-    # Question 18 and two list numbers stand in the wrong place in the hidden text of question 20.
-    " 18. Is any person / farmer who is cultivating a land but is not having the land holding in"
-    " his / her own name, for example tenant farmers, is eligible to get benefit under the Scheme?"
-    " (iii) (iv) Number and": " Number and",
     "etc.) Bank Account Number": "etc.) (iii) Bank Account Number",
     " Mobile number - though": " (iv) Mobile number - though",
     "(ii) (iii) Beneficiary Status": "(iii) Beneficiary Status",
     "options / links:- New Farmer's": "options / links:- (i) New Farmer's",
     "for payment. Edit Aadhaar": "for payment. (ii) Edit Aadhaar",
 }
+
+# Question 18 and two list numbers stand in the wrong place in the hidden text of question 20. The
+# place is given as in sections.csv, because we may not quote the FAQ.
+FAQ_MISPLACED = ("205:ea23130f3001", "Number and")
 
 
 def read_csv(path: Path) -> list[dict]:
@@ -178,6 +178,8 @@ def document_text(key: str, path: Path) -> str:
     if key == "pmkisan_faq":
         for wrong, right in FAQ_FIXES.items():
             text = text.replace(wrong, right)
+        a, b = locate(text, FAQ_MISPLACED[0])
+        text = text[:a] + FAQ_MISPLACED[1] + text[b:]
     return text
 
 
@@ -195,15 +197,27 @@ def fetch(row: dict) -> Path:
 # From text to sections
 
 
+def mark(words: str) -> str:
+    """How sections.csv names a place in a document without quoting it: the length of the words
+    there, and a short hash of them."""
+    return f"{len(words)}:{fingerprint(words)[:12]}"
+
+
+def locate(text: str, marker: str, begin: int = 0) -> tuple[int, int]:
+    """Where the words behind a marker stand first. Every place is tried, because some PDFs leave
+    out the space before a word."""
+    size = int(marker.partition(":")[0])
+    for a in range(begin, len(text) - size + 1):
+        if mark(text[a : a + size]) == marker:
+            return a, a + size
+    raise ValueError(f"not found: {marker}")
+
+
 def cut(text: str, start: str, end: str) -> str:
     """The text from the first words of a section to its last words, both included."""
-    a = text.find(start)
-    if a < 0:
-        raise ValueError(f"start not found: {start!r}")
-    b = text.find(end, a)
-    if b < 0:
-        raise ValueError(f"end not found: {end!r}")
-    return text[a : b + len(end)]
+    a, _ = locate(text, start)
+    _, b = locate(text, end, a)
+    return text[a:b]
 
 
 def fingerprint(text: str) -> str:
@@ -329,7 +343,7 @@ def verify(chunks: list[dict]) -> list[tuple[str, float]]:
                 letters(page.get_textpage().get_text_range())
                 for page in pypdfium2.PdfDocument(str(path))
             ]
-        start = letters(row["start"])
+        start = letters(chunk["text"][: int(row["start"].partition(":")[0])])
         # An index at the front repeats some headings, so take the page that fits best.
         found = [i for i, page in enumerate(pages[path]) if start in page] or [0]
         page = max(found, key=lambda i: agreement(chunk["text"], "".join(pages[path][i : i + 2])))

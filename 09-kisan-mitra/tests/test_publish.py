@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -94,3 +95,16 @@ def test_the_public_index_needs_no_private_file(monkeypatch, tmp_path):
     assert all(bool(chunk["hindi"]) == bool(chunk["text"]) for chunk in chunks)
     with pytest.raises(FileNotFoundError, match="not in git"):
         schemes.build("private")
+
+
+def test_the_markers_quote_nothing():
+    places = [row[side] for row in schemes.sections() for side in ("start", "end")]
+    assert all(re.fullmatch(r"\d+:[0-9a-f]{12}", place) for place in places)
+
+
+def test_a_section_is_cut_out_by_its_markers():
+    text = "1. One apple. 2. Two pears here. 3. Three plums here."
+    start, end = schemes.mark("2. Two"), schemes.mark("here.")
+    assert schemes.cut(text, start, end) == "2. Two pears here."
+    with pytest.raises(ValueError, match="not found"):
+        schemes.cut(text, schemes.mark("4. Four"), end)
