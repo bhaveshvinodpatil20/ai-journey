@@ -1,16 +1,59 @@
 # 03 · Kolam Kala: generating kolam patterns
 
-Draws new kolams: lines that wind around a grid of dots, close into loops, and look the same after a quarter turn.
+> Draws new kolams: lines that wind around a grid of dots, close into loops, and look the same after a quarter turn.
 
-**Status:** published, `v0.1.0` · **Demo:** [try it](https://huggingface.co/spaces/ai-journey-india/kolam-kala) · **Models:** [DCGAN](https://huggingface.co/ai-journey-india/kolam-kala-dcgan), [VAE](https://huggingface.co/ai-journey-india/kolam-kala-vae)
+[![Live demo: Hugging Face Space](https://img.shields.io/badge/Live_demo-Hugging_Face_Space-2ea44f?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/ai-journey-india/kolam-kala)
+[![Model: VAE](https://img.shields.io/badge/Model-VAE-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/kolam-kala-vae)
+[![Model: DCGAN](https://img.shields.io/badge/Model-DCGAN-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/kolam-kala-dcgan)
+[![CI](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](../LICENSE)
+[![Weights: MIT](https://img.shields.io/badge/Weights-MIT-lightgrey)](#data-and-licence)
 
-**Baseline and demo app:** Raj · **Challenger, evaluation and README:** Bhavesh
+**▶ [Try the live demo](https://huggingface.co/spaces/ai-journey-india/kolam-kala)** · version `v0.1.0`, published · part of [ai-journey](../README.md)
 
-![Three rows of eight kolams](assets/samples.png)
+[![Kolam Kala: a new kolam drawn by the VAE in the browser](screenshot.png)](https://huggingface.co/spaces/ai-journey-india/kolam-kala)
 
-*Top: real kolams from our generator. Middle: the VAE. Bottom: the GAN. The first eight of each, nothing picked.*
+*The live demo: a kolam drawn by the VAE.*
 
-## About kolam
+## Highlights
+
+- **570 against 20:** of 1,000 drawings each, that many were valid, different *and* new from the VAE and from the GAN.
+- **Every drawing is checked against the rules,** so mode collapse can't hide. After four epochs nearly every GAN drawing was valid, and they were all the same kolam.
+- **We tested the metric too.** Cutting a line in every kolam breaks all of them, and KID hardly moved (0.2). A harmless blur gave 76.
+
+## How it works
+
+```mermaid
+flowchart LR
+    G["Our generator<br/>18,000 kolams by rule"] --> V["VAE<br/>32 numbers per kolam"]
+    G --> A["DCGAN<br/>generator against discriminator"]
+    V --> S["1,000 drawings each"]
+    A --> S
+    S --> C["Check every rule:<br/>dots, closed loops, symmetry"]
+    C --> D["Count: valid, different, new"]
+    D --> W["The VAE is the first choice<br/>in the browser demo"]
+```
+
+<details>
+<summary><b>Two models, one evaluation: baseline against challenger</b></summary>
+
+| | Baseline | Challenger |
+|---|---|---|
+| **Owner** | Raj | Bhavesh |
+| **Idea** | a convolutional VAE: squeeze a kolam into 32 numbers and draw it again | a DCGAN: a generator and a discriminator play against each other |
+| **Notebook** | [01_vae.ipynb](notebooks/01_vae.ipynb) | [02_dcgan.ipynb](notebooks/02_dcgan.ipynb) |
+
+Both models meet in one shared notebook, [03_evaluation.ipynb](notebooks/03_evaluation.ipynb): 1,000 random samples each,
+same checks, same machine.
+
+
+
+**Not done:** the stretch goal, a small diffusion model on Colab.
+
+</details>
+
+<details>
+<summary><b>About kolam</b></summary>
 
 Kolam (கோலம்) is a floor art of Tamil Nadu. Every morning, mostly women sweep the doorstep and draw a fresh pattern on it
 by hand, with rice flour running between thumb and finger. In the month of Margazhi, from mid-December to mid-January, and
@@ -26,7 +69,13 @@ They learned from simple patterns that our own program draws by rule, and they k
 the meaning. Please don't pass their pictures off as hand-made work. If you want to see the real thing, look for the kolams
 in Mylapore, Chennai, during Margazhi.
 
+</details>
+
 ## Results
+
+![Three rows of eight kolams: real ones, the VAE, the GAN](assets/samples.png)
+
+*Top: real kolams from our generator. Middle: the VAE. Bottom: the GAN. The first eight of each, nothing picked.*
 
 Each model drew 1,000 kolams from random numbers, measured in [03_evaluation.ipynb](notebooks/03_evaluation.ipynb) on one
 laptop. We wrote the rules of the training data ourselves, so we can check every single drawing against them.
@@ -47,6 +96,9 @@ laptop. We wrote the rules of the training data ourselves, so we can check every
 | Browser file |  | **1.7 MB** | 2.2 MB |
 | CPU latency, p95 |  | 1 ms | 1 ms |
 
+<details>
+<summary><b>How to read this, which one ships and why, and where it goes wrong</b></summary>
+
 **Valid** means that a drawing follows all three rules without a single mistake. We fixed this definition before we trained a
 model. "Chance" and "fresh" are 1,000 new random kolams from our generator: that is what a perfect model would reach.
 
@@ -56,7 +108,19 @@ page offers both, so that you can compare them, and it starts with the VAE.
 **How the two fail:** the VAE can't always decide, and then draws half a crossing or half a corner. The GAN always decides, so
 its lines are cleaner, but the four sides of its kolam often don't match. It also draws the same few kolams again and again.
 
-## What we learned
+</details>
+
+## Limitations
+
+- **The models have never seen a kolam that a person drew.** They learned from simple patterns that our own program draws by rule. Please don't pass their pictures off as hand-made work.
+- **Not every drawing is correct:** 60.7% of the VAE's and 14.0% of the GAN's follow every rule.
+- **Each model was trained once.** One run says little about a GAN.
+- **The rules check geometry, not beauty.** Nobody who draws kolams has judged them yet.
+
+## Lessons learned
+
+<details>
+<summary><b>What we learned, and what we would do next</b></summary>
 
 - **"Valid" is not enough.** After four epochs nearly every drawing of our GAN followed every rule. They were all the same
   kolam. Only counting the different ones showed the mode collapse.
@@ -74,27 +138,16 @@ its lines are cleaner, but the four sides of its kolam often don't match. It als
 **What we would do next:** train several GANs with different seeds, because one run says little, and try a small diffusion
 model. And we would like to ask someone who draws kolams what they think of these.
 
-## Baseline vs Challenger
+</details>
 
-| | Baseline | Challenger |
-|---|---|---|
-| **Owner** | Raj | Bhavesh |
-| **Idea** | a convolutional VAE: squeeze a kolam into 32 numbers and draw it again | a DCGAN: a generator and a discriminator play against each other |
-| **Also does** | data generator and demo page | rule checks, evaluation and this README |
-| **Notebook** | [01_vae.ipynb](notebooks/01_vae.ipynb) | [02_dcgan.ipynb](notebooks/02_dcgan.ipynb) |
-
-Both models meet in one shared notebook, [03_evaluation.ipynb](notebooks/03_evaluation.ipynb): 1,000 random samples each,
-same checks, same machine.
-
-Lessons behind it: 09 Autoencoders and VAEs · 10 GANs.
-
-**Not done:** the stretch goal, a small diffusion model on Colab.
-
-## Data
+## Data and licence
 
 | Dataset | Licence | Used for | Kolams used |
 |---|---|---|---|
 | Our own generated kolams, [`src/kolam_gen.py`](src/kolam_gen.py) | Ours (MIT) | Training, validation and test | 18,000 + 1,000 + 1,000 |
+
+<details>
+<summary><b>How we prepared and checked the data</b></summary>
 
 **The rule.** Put a square cell around every dot. Where two cells touch, the lines either **cross** and go on, or **turn
 back** and stay around their own dot. At the border they always turn back. So no line can ever end, and every choice gives
@@ -108,7 +161,11 @@ closed loops. We make the choices at random, but so that a quarter turn changes 
 The pictures go to `data/generated/`, which git ignores. Anyone can draw the same ones again: the seed and all settings are in
 [`data/generator_settings.json`](data/generator_settings.json), with a fingerprint to compare.
 
-## Run it
+</details>
+
+The code is under the [MIT License](../LICENSE). The published weights are under MIT.
+
+## Run locally
 
 From this folder, with the virtual environment active:
 
@@ -118,6 +175,9 @@ python -m src.kolam_gen            # draw the 20,000 kolams, about 10 seconds
 pytest                             # fast tests, no weights needed
 python -m http.server -d app 8000  # the demo at http://localhost:8000
 ```
+
+<details>
+<summary><b>More on running it and publishing a new version</b></summary>
 
 In this project the demo is only the static page in [`app/`](app). There is no Gradio app: both models are small enough to
 draw in the visitor's browser. To publish a new version, follow [CONTRIBUTING.md](../CONTRIBUTING.md#publishing) for the
@@ -133,25 +193,35 @@ hf upload ai-journey-india/kolam-kala app . --repo-type space
 Set the version tag *after* all uploads, and then in `VERSION` at the top of `app/app.js`. To roll back, set it to the last
 good tag.
 
-## Teach-back
+</details>
 
-Each of us explains the part the **other** person built, in our own words and without notes. If it
-doesn't make sense yet, we go through the code together and write it again.
+## Project structure
 
-### Raj explains the GAN
+```text
+03-kolam-kala/
+├── app/                      # the public demo, a static page
+├── assets/                   # pictures for this page
+├── data/                     # splits, labels and small tables
+├── notebooks/                # baseline, challenger and shared evaluation
+├── src/                      # model code shared by the notebooks and the app
+├── tests/                    # fast tests
+├── MODEL_CARD_DCGAN.md       # model card on the Hub
+├── MODEL_CARD_VAE.md         # model card on the Hub
+├── README.md                 # this page
+├── requirements.txt          # pinned dependencies
+└── screenshot.png            # the picture above
+```
 
-1. **Problem:** We wanted to create new kolam patterns with closed loops and symmetry.
-2. **How it works:** Bhavesh's GAN has two parts. One draws patterns and the other tries to tell them apart
-   from real examples. The first part learns from that feedback.
-3. **What I learned:** The GAN often repeated itself. Out of 1,000 attempts, it made only 25 different valid
-   designs.
-4. **Next time:** I'd count how many designs are both correct and different in each training run.
+## Team
 
-### Bhavesh explains the VAE
+| Part | Built by |
+|---|---|
+| Baseline and demo | [Raj Patil](https://github.com/rajpatil1390) |
+| Challenger, evaluation and write-up | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 
-1. **Problem:** We wanted to create new kolam patterns with closed loops and symmetry.
-2. **How it works:** Raj's VAE learns a short code for a drawing. It learns to rebuild the drawing from that
-   code. It can also use new codes to create new patterns.
-3. **What I learned:** In 1,000 attempts, the VAE created 570 different valid designs that were missing from
-   the training set.
-4. **Next time:** I'd ask a kolam artist to judge how good the designs look.
+Built as a pair: one shared notebook compares both models, and every change is reviewed by the other person in a pull request. [How we work](../CONTRIBUTING.md).
+
+## Credits
+
+- **Data:** generated by our own program. The art of kolam belongs to the people of Tamil Nadu who draw it every morning.
+- **Curriculum:** Microsoft's [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) (MIT). Lessons behind this project: 09 Autoencoders and VAEs · 10 GANs.
