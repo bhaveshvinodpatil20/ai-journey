@@ -18,7 +18,7 @@ For whoever is on call, including someone who didn't build it. Keep it short eno
 ## Start, stop, restart
 
 ```powershell
-# TODO: the exact commands
+# the exact commands to start, stop and restart the service
 ```
 
 ## What normal looks like
