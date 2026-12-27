@@ -121,23 +121,11 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ### Bhavesh explains backpropagation
 
-> **Draft.** Bhavesh still has to rewrite this without notes.
-
-The network makes a guess, and the loss says how bad the guess was. To get better, we need to know for
-each of the 548,398 weights: if I make you a tiny bit bigger, does the loss go up or down?
-
-Trying them one by one would take forever. Backpropagation gets all the answers in one walk from the end
-to the start. At the end the blame is simple: the probability we gave minus the one we should have given.
-A weight in the last layer gets blame in proportion to two things: how active its input was, and how
-wrong its output was. Then we send the blame back through the same weights to the hidden layer. A hidden
-unit that ReLU had switched off gets none, because it had no part in the guess. The first layer then
-uses the same rule.
-
-Each weight then takes a small step against its blame. Momentum keeps some of the last step's speed, so
-that one odd batch doesn't throw us off course.
-
-To be sure the formulas are right, we nudge a few weights by hand and compare. The largest gap was
-0.000006.
+1. **Problem:** We wanted a computer to read a handwritten Devanagari letter or digit.
+2. **How it works:** Raj's model turns each image into a list of numbers. It guesses the character and
+   measures the error. It uses that error to adjust what it has learned.
+3. **What I learned:** The model scored 95.2% overall but only 89.3% on its hardest class.
+4. **Next time:** I'd add more examples of letters the model mixes up.
 
 ### What we did not expect
 

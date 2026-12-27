@@ -149,24 +149,9 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ### Bhavesh explains the VAE
 
-> **Draft: rewrite in your own words.** Bhavesh still has to do this without notes.
-
-Imagine describing a kolam to a friend on the phone, and the friend has to draw it. You can only say 32 numbers.
-The encoder is the one who speaks, the decoder is the friend who draws. Nobody tells them what the numbers should
-mean. They practise on 18,000 kolams until the drawings come out right, and on the way they agree on a language.
-
-Our encoder doesn't say exact numbers. It says "about 1.3, give or take a little". The friend gets a number from
-somewhere in that range and must still draw the right kolam. So numbers that are close have to mean kolams that are
-alike. That is the trick that lets us invent new ones later.
-
-The loss has two parts. The first one, reconstruction, asks: is the drawing the same as the original? The second
-one, KL, asks: do you keep your numbers close to an ordinary bell curve around zero? Without the second part every
-kolam would get its own far-away corner, with nothing in between. With it, the corners move together, and when we
-roll 32 random numbers we nearly always land somewhere that the friend understands.
-
-Rolling a random number has no gradient, so the network couldn't learn from it. The way out: roll first, then
-multiply by the width and add the middle. Now the dice are only an input, and the width and the middle can learn.
-That is the reparameterisation trick.
-
-What I find beautiful: a square kolam has exactly 21 free choices between "cross" and "turn back". We never said that
-to the network. It was allowed 32 numbers, and it uses exactly 21 of them.
+1. **Problem:** We wanted to create new kolam patterns with closed loops and symmetry.
+2. **How it works:** Raj's VAE learns a short code for a drawing. It learns to rebuild the drawing from that
+   code. It can also use new codes to create new patterns.
+3. **What I learned:** In 1,000 attempts, the VAE created 570 different valid designs that were missing from
+   the training set.
+4. **Next time:** I'd ask a kolam artist to judge how good the designs look.
