@@ -1,0 +1,1030 @@
+page,number,kind,file,place,text
+cover,8,result,README.md,line 6,8deep-learning apps
+cover,1,result,README.md,line 16,1capstone prototype
+cover,01,label,,,01 Akshar
+cover,02,label,,,02 Fasal Doctor
+cover,03,label,,,03 Kolam Kala
+cover,04,label,,,04 Sadak Suraksha
+cover,05,label,,,05 Bhasha Bodh
+cover,06,label,,,06 Samvidhan Saathi
+cover,07,label,,,07 Awaaz
+cover,08,label,,,08 Dabbawala DQN
+cover,09,label,,,09 Kisan Mitra
+cover,4.0,label,,,"Figure A1. One small plot per project, from its own data or results. Letters: UCI Devanaga"
+glance,01,label,,,01
+glance,02,label,,,02
+glance,03,label,,,03
+glance,04,label,,,04
+glance,05,label,,,05
+glance,06,label,,,06
+glance,07,label,,,07
+glance,08,label,,,08
+glance,09,label,,,09
+glance,2,label,,,Source: README.md2
+A01,01,label,,,Part A: OverviewProject 01
+A01,95.20%,result,01-akshar/README.md,line 95,95.20%
+A01,99.48%,result,01-akshar/README.md,line 95,99.48%
+A01,"13,800",result,01-akshar/README.md,line 90,"Test accuracy, from our NumPy network to the CNN13,800 test images, 36 consonants and 10 d"
+A01,36,result,01-akshar/README.md,line 53,"Test accuracy, from our NumPy network to the CNN13,800 test images, 36 consonants and 10 d"
+A01,10,result,01-akshar/README.md,line 53,"Test accuracy, from our NumPy network to the CNN13,800 test images, 36 consonants and 10 d"
+A01,663,result,01-akshar/README.md,line 97,663
+A01,72,result,01-akshar/README.md,line 97,72
+A01,"13,800",result,01-akshar/README.md,line 90,"Figure A2. Mistakes on the 13,800 test images. Shorter is better."
+A01,01,label,,,"Source: 01-akshar/README.md, Data and Results3"
+A01,3,label,,,"Source: 01-akshar/README.md, Data and Results3"
+A02,02,label,,,Part A: OverviewProject 02
+A02,98.6%,result,02-fasal-doctor/README.md,line 10,98.6%
+A02,28.8%,result,02-fasal-doctor/README.md,line 10,28.8%
+A02,"4,235",result,02-fasal-doctor/notebooks/03_evaluation.ipynb,cell 0,"Accuracy on lab photos, then on photos from real fieldsEfficientNet-B0, tested on 4,235 la"
+A02,"1,380",result,02-fasal-doctor/README.md,line 84,"Accuracy on lab photos, then on photos from real fieldsEfficientNet-B0, tested on 4,235 la"
+A02,99.5%,result,02-fasal-doctor/README.md,line 36,99.5%
+A02,99.0%,result,02-fasal-doctor/notebooks/03_evaluation.ipynb,cell 13,99.0%
+A02,64.9%,result,02-fasal-doctor/notebooks/03_evaluation.ipynb,cell 13,64.9%
+A02,10%,result,02-fasal-doctor/notebooks/03_evaluation.ipynb,cell 22,"In our lab data, the corn rust photos have a black background. The model learned that back"
+A02,02,label,,,Source: 02-fasal-doctor/README.md and notebooks/03_evaluation.ipynb4
+A02,03,label,,,Source: 02-fasal-doctor/README.md and notebooks/03_evaluation.ipynb4
+A02,4,label,,,Source: 02-fasal-doctor/README.md and notebooks/03_evaluation.ipynb4
+A03,03,label,,,Part A: OverviewProject 03
+A03,607,result,03-kolam-kala/README.md,line 40,607
+A03,25,result,03-kolam-kala/README.md,line 40,25
+A03,"1,000",result,03-kolam-kala/README.md,line 44,"Valid and different kolams in 1,000 drawings: VAE, then GANValid means that a drawing foll"
+A03,0,axis,,,0
+A03,50,axis,,,50
+A03,100,axis,,,100
+A03,15.2,result,03-kolam-kala/README.md,line 37,15.2
+A03,79.3,result,03-kolam-kala/README.md,line 37,79.3
+A03,94.4,result,03-kolam-kala/README.md,line 38,94.4
+A03,76.3,result,03-kolam-kala/README.md,line 38,76.3
+A03,95.1,result,03-kolam-kala/README.md,line 39,95.1
+A03,79.5,result,03-kolam-kala/README.md,line 39,79.5
+A03,14.0,result,03-kolam-kala/README.md,line 36,14.0
+A03,60.7,result,03-kolam-kala/README.md,line 36,60.7
+A03,03,label,,,"Source: 03-kolam-kala/README.md, Results5"
+A03,5,label,,,"Source: 03-kolam-kala/README.md, Results5"
+A04,04,label,,,Part A: OverviewProject 04
+A04,0.208,result,04-sadak-suraksha/README.md,line 19,0.208
+A04,0.5,result,04-sadak-suraksha/README.md,line 31,"mAP@0.5 on Indian roads, for the model we show firstThe best score is 1. It finds only abo"
+A04,1,result,04-sadak-suraksha/README.md,line 10,"mAP@0.5 on Indian roads, for the model we show firstThe best score is 1. It finds only abo"
+A04,0.1,axis,,,0.1
+A04,0.3,axis,,,0.3
+A04,0.5,axis,,,0.5
+A04,0.297,result,04-sadak-suraksha/README.md,line 22,0.297
+A04,0.208,result,04-sadak-suraksha/README.md,line 19,0.208
+A04,0.427,result,04-sadak-suraksha/README.md,line 22,0.427
+A04,0.179,result,04-sadak-suraksha/README.md,line 19,0.179
+A04,04,label,,,"Source: 04-sadak-suraksha/README.md, Results6"
+A04,6,label,,,"Source: 04-sadak-suraksha/README.md, Results6"
+A05,05,label,,,Part A: OverviewProject 05
+A05,6,result,05-bhasha-bodh/README.md,line 128,“kal subah 6 baje alarm laga do.” What does this personwant? The app picks one of 60 inten
+A05,60,result,05-bhasha-bodh/README.md,line 175,“kal subah 6 baje alarm laga do.” What does this personwant? The app picks one of 60 inten
+A05,0.217,result,05-bhasha-bodh/README.md,line 24,0.217
+A05,0.850,result,05-bhasha-bodh/README.md,line 24,0.850
+A05,120,result,05-bhasha-bodh/README.md,line 95,"Accuracy on Hinglish, from word counts to MuRIL120 requests that we wrote, each in both sc"
+A05,0,axis,,,0
+A05,0.5,axis,,,0.5
+A05,1,axis,,,1
+A05,0.808,result,05-bhasha-bodh/README.md,line 22,0.808
+A05,0.217,result,05-bhasha-bodh/README.md,line 24,0.217
+A05,0.742,result,05-bhasha-bodh/README.md,line 22,0.742
+A05,0.050,result,05-bhasha-bodh/README.md,line 24,0.050
+A05,0.817,result,05-bhasha-bodh/README.md,line 22,0.817
+A05,0.267,result,05-bhasha-bodh/README.md,line 24,0.267
+A05,0.933,result,05-bhasha-bodh/README.md,line 22,0.933
+A05,0.850,result,05-bhasha-bodh/README.md,line 24,0.850
+A05,05,label,,,"Source: 05-bhasha-bodh/README.md, Results7"
+A05,7,label,,,"Source: 05-bhasha-bodh/README.md, Results7"
+A06,06,label,,,Part A: OverviewProject 06
+A06,0.00,result,06-samvidhan-saathi/README.md,line 25,0.00
+A06,0.73,result,06-samvidhan-saathi/README.md,line 25,0.73
+A06,5,result,06-samvidhan-saathi/README.md,line 224,"Hindi Recall@5, from keyword search to our full searchHow often a right Article is in the "
+A06,15,result,06-samvidhan-saathi/README.md,line 224,"Hindi Recall@5, from keyword search to our full searchHow often a right Article is in the "
+A06,0,axis,,,0
+A06,0.5,axis,,,0.5
+A06,1,axis,,,1
+A06,0.90,result,06-samvidhan-saathi/README.md,line 25,0.90
+A06,0.00,result,06-samvidhan-saathi/README.md,line 25,0.00
+A06,0.85,result,06-samvidhan-saathi/README.md,line 26,0.85
+A06,0.67,result,06-samvidhan-saathi/README.md,line 26,0.67
+A06,0.85,result,06-samvidhan-saathi/README.md,line 26,0.85
+A06,0.67,result,06-samvidhan-saathi/README.md,line 26,0.67
+A06,0.93,result,06-samvidhan-saathi/README.md,line 28,0.93
+A06,0.73,result,06-samvidhan-saathi/README.md,line 25,0.73
+A06,5,result,06-samvidhan-saathi/README.md,line 31,"Figure A7. Recall@5 of four searches, on questions that we wrote."
+A06,06,label,,,"Source: 06-samvidhan-saathi/README.md, Results8"
+A06,8,label,,,"Source: 06-samvidhan-saathi/README.md, Results8"
+A07,07,label,,,Part A: OverviewProject 07
+A07,0.81,result,07-awaaz/README.md,line 11,0.81
+A07,0.26,result,07-awaaz/README.md,line 11,0.26
+A07,418,result,07-awaaz/README.md,line 26,"Word error rate of Whisper small, before and after LoRA418 test clips of read Hindi. Lower"
+A07,1.885,result,07-awaaz/README.md,line 20,1.885
+A07,1.572,result,07-awaaz/README.md,line 21,1.572
+A07,0.806,result,07-awaaz/README.md,line 22,0.806
+A07,0.261,result,07-awaaz/README.md,line 23,0.261
+A07,1,result,07-awaaz/README.md,line 25,Figure A8. Word error rate. Above 1 there are more mistakes than words.
+A07,6.7,result,07-awaaz/README.md,line 10,The small models heard the Hindi but often wrote it in Latin letters. 6.7 hours of speech 
+A07,27,result,07-awaaz/README.md,line 11,The small models heard the Hindi but often wrote it in Latin letters. 6.7 hours of speech 
+A07,07,label,,,"Source: 07-awaaz/README.md, Results9"
+A07,9,label,,,"Source: 07-awaaz/README.md, Results9"
+A08,08,label,,,Part A: OverviewProject 08
+A08,3,result,08-dabbawala-dqn/README.md,line 3,"Which tiffin next? A dabbawala has 3 to 8 to deliverbefore lunch, and the traffic jams kee"
+A08,8,result,08-dabbawala-dqn/README.md,line 3,"Which tiffin next? A dabbawala has 3 to 8 to deliverbefore lunch, and the traffic jams kee"
+A08,30,result,08-dabbawala-dqn/README.md,line 17,30 ms
+A08,0.6,result,08-dabbawala-dqn/README.md,line 31,0.6 ms
+A08,45.0,result,08-dabbawala-dqn/README.md,line 32,45.0
+A08,44.9,result,08-dabbawala-dqn/README.md,line 76,44.9
+A08,44.1,result,08-dabbawala-dqn/README.md,line 77,44.1
+A08,43.8,result,08-dabbawala-dqn/README.md,line 32,43.8
+A08,50,result,08-dabbawala-dqn/README.md,line 17,"DQN thinks about 50 times faster, but it delivers no better: against this GA it is a tie. "
+A08,30,result,08-dabbawala-dqn/README.md,line 17,"DQN thinks about 50 times faster, but it delivers no better: against this GA it is a tie. "
+A08,08,label,,,"Source: 08-dabbawala-dqn/README.md, Results10"
+A08,10,label,,,"Source: 08-dabbawala-dqn/README.md, Results10"
+A09,09,label,,,Part A: OverviewProject 09
+A09,10,result,09-kisan-mitra/README.md,line 15,10 of 10
+A09,10,result,09-kisan-mitra/README.md,line 15,10 of 10
+A09,0.90,result,09-kisan-mitra/README.md,line 13,0.90 or more
+A09,0.903,result,09-kisan-mitra/README.md,line 13,0.903
+A09,0.903,result,09-kisan-mitra/README.md,line 13,0.903
+A09,0.85,result,09-kisan-mitra/README.md,line 14,0.85 or more
+A09,0.875,result,09-kisan-mitra/README.md,line 14,0.875
+A09,0.312,result,09-kisan-mitra/README.md,line 14,"0.312, missed"
+A09,5,result,09-kisan-mitra/README.md,line 76,5 to 10 users
+A09,10,result,09-kisan-mitra/README.md,line 76,5 to 10 users
+A09,19,result,09-kisan-mitra/README.md,line 177,Figure A10. Three of our criteria. The public index has only 19 of 65 sections.
+A09,65,result,09-kisan-mitra/README.md,line 177,Figure A10. Three of our criteria. The public index has only 19 of 65 sections.
+A09,09,label,,,"Source: 09-kisan-mitra/README.md, Status and Results11"
+A09,11,label,,,"Source: 09-kisan-mitra/README.md, Status and Results11"
+workflow,12,label,,,"Source: README.md, CONTRIBUTING.md and docs/deploy-options.md12"
+contents,14,label,,,"Foundations: neurons, backpropagation, CNNs, attention14 to 17"
+contents,17,label,,,"Foundations: neurons, backpropagation, CNNs, attention14 to 17"
+contents,1,label,,,"1Akshar: softmax, cross-entropy and a CNN18 to 20"
+contents,18,label,,,"1Akshar: softmax, cross-entropy and a CNN18 to 20"
+contents,20,label,,,"1Akshar: softmax, cross-entropy and a CNN18 to 20"
+contents,2,label,,,2Fasal Doctor: transfer learning and Grad-CAM21 to 23
+contents,21,label,,,2Fasal Doctor: transfer learning and Grad-CAM21 to 23
+contents,23,label,,,2Fasal Doctor: transfer learning and Grad-CAM21 to 23
+contents,3,label,,,3Kolam Kala: VAEs and GANs24 to 26
+contents,24,label,,,3Kolam Kala: VAEs and GANs24 to 26
+contents,26,label,,,3Kolam Kala: VAEs and GANs24 to 26
+contents,4,label,,,"4Sadak Suraksha: boxes, IoU and mAP27 to 29"
+contents,27,label,,,"4Sadak Suraksha: boxes, IoU and mAP27 to 29"
+contents,29,label,,,"4Sadak Suraksha: boxes, IoU and mAP27 to 29"
+contents,5,label,,,"5Bhasha Bodh: TF-IDF, embeddings and BERT30 to 32"
+contents,30,label,,,"5Bhasha Bodh: TF-IDF, embeddings and BERT30 to 32"
+contents,32,label,,,"5Bhasha Bodh: TF-IDF, embeddings and BERT30 to 32"
+contents,6,label,,,"6Samvidhan Saathi: retrieval, reranking and RAG33 to 35"
+contents,33,label,,,"6Samvidhan Saathi: retrieval, reranking and RAG33 to 35"
+contents,35,label,,,"6Samvidhan Saathi: retrieval, reranking and RAG33 to 35"
+contents,7,label,,,"7Awaaz: Whisper, LoRA and word error rate36 to 38"
+contents,36,label,,,"7Awaaz: Whisper, LoRA and word error rate36 to 38"
+contents,38,label,,,"7Awaaz: Whisper, LoRA and word error rate36 to 38"
+contents,8,label,,,8Dabbawala DQN: genetic algorithms and deep Q-learning39 to 41
+contents,39,label,,,8Dabbawala DQN: genetic algorithms and deep Q-learning39 to 41
+contents,41,label,,,8Dabbawala DQN: genetic algorithms and deep Q-learning39 to 41
+contents,9,label,,,"9Kisan Mitra: the brief, the safety rules, an incident, a failure42 to 46"
+contents,42,label,,,"9Kisan Mitra: the brief, the safety rules, an incident, a failure42 to 46"
+contents,46,label,,,"9Kisan Mitra: the brief, the safety rules, an incident, a failure42 to 46"
+contents,10,label,,,"10Engineering: the Hub, Spaces, checks, licences47 to 48"
+contents,47,label,,,"10Engineering: the Hub, Spaces, checks, licences47 to 48"
+contents,48,label,,,"10Engineering: the Hub, Spaces, checks, licences47 to 48"
+contents,15,label,,,Revision: 15 interview questions with answers49 to 51
+contents,49,label,,,Revision: 15 interview questions with answers49 to 51
+contents,51,label,,,Revision: 15 interview questions with answers49 to 51
+contents,52,label,,,Sources and numbers52
+contents,13,label,,,Source: the chapters themselves13
+foundations-1,"1,024",result,01-akshar/MODEL_CARD_MLP.md,line 29,Figure F.1. Illustrative. Every line is a weight. Our first network for Akshar is built li
+foundations-1,512,result,01-akshar/MODEL_CARD_MLP.md,line 29,Figure F.1. Illustrative. Every line is a weight. Our first network for Akshar is built li
+foundations-1,46,result,01-akshar/MODEL_CARD_MLP.md,line 29,Figure F.1. Illustrative. Every line is a weight. Our first network for Akshar is built li
+foundations-1,0,label,,,"a=max(0,∑iwixi+b)"
+foundations-1,"548,398",result,01-akshar/README.md,line 101,"“How many weights does it have?” Inputs times outputs plus one bias for each output, layer"
+foundations-1,01,label,,,Source: 01-akshar/README.md and 01-akshar/MODEL_CARD_MLP.md14
+foundations-1,01,label,,,Source: 01-akshar/README.md and 01-akshar/MODEL_CARD_MLP.md14
+foundations-1,14,label,,,Source: 01-akshar/README.md and 01-akshar/MODEL_CARD_MLP.md14
+foundations-2,0.50,made-up,,,"A weight is 0.50, the slope is 2 and the learning rate is 0.1. The new weight is 0.50 − 0."
+foundations-2,2,made-up,,,"A weight is 0.50, the slope is 2 and the learning rate is 0.1. The new weight is 0.50 − 0."
+foundations-2,0.1,made-up,,,"A weight is 0.50, the slope is 2 and the learning rate is 0.1. The new weight is 0.50 − 0."
+foundations-2,0.50,made-up,,,"A weight is 0.50, the slope is 2 and the learning rate is 0.1. The new weight is 0.50 − 0."
+foundations-2,0.1,made-up,,,"A weight is 0.50, the slope is 2 and the learning rate is 0.1. The new weight is 0.50 − 0."
+foundations-2,2,made-up,,,"A weight is 0.50, the slope is 2 and the learning rate is 0.1. The new weight is 0.50 − 0."
+foundations-2,0.30,made-up,,,"A weight is 0.50, the slope is 2 and the learning rate is 0.1. The new weight is 0.50 − 0."
+foundations-2,0.06,result,01-akshar/README.md,line 132,“How do you test backpropagation that you wrote yourself?” Nudge one weight and compare th
+foundations-2,01,label,,,"Source: 01-akshar/README.md, What we did not expect15"
+foundations-2,15,label,,,"Source: 01-akshar/README.md, What we did not expect15"
+foundations-3,−1,made-up,,,−1
+foundations-3,1,made-up,,,1
+foundations-3,0,made-up,,,0
+foundations-3,−1,made-up,,,−1
+foundations-3,1,made-up,,,1
+foundations-3,0,made-up,,,0
+foundations-3,−1,made-up,,,−1
+foundations-3,1,made-up,,,1
+foundations-3,0,made-up,,,0
+foundations-3,0,made-up,,,0
+foundations-3,3,made-up,,,3
+foundations-3,0,made-up,,,0
+foundations-3,−3,made-up,,,−3
+foundations-3,0,made-up,,,0
+foundations-3,3,made-up,,,3
+foundations-3,0,made-up,,,0
+foundations-3,−3,made-up,,,−3
+foundations-3,0,made-up,,,0
+foundations-3,3,made-up,,,3
+foundations-3,0,made-up,,,0
+foundations-3,−3,made-up,,,−3
+foundations-3,0,made-up,,,0
+foundations-3,3,made-up,,,3
+foundations-3,0,made-up,,,0
+foundations-3,−3,made-up,,,−3
+foundations-3,"548,398",result,01-akshar/README.md,line 101,"548,398"
+foundations-3,95.20%,result,01-akshar/README.md,line 95,95.20%
+foundations-3,"292,814",result,01-akshar/README.md,line 101,"292,814"
+foundations-3,99.48%,result,01-akshar/README.md,line 95,99.48%
+foundations-3,01,label,,,"Source: 01-akshar/README.md, Results16"
+foundations-3,16,label,,,"Source: 01-akshar/README.md, Results16"
+foundations-4,60,result,05-bhasha-bodh/README.md,line 73,Sorts a request into 60 intents
+foundations-4,4,result,06-samvidhan-saathi/README.md,line 58,Qwen3.5-4B in Samvidhan Saathi
+foundations-4,9,result,06-samvidhan-saathi/README.md,line 92,"The models read pieces of words. In our Constitution app, the same question takes 9 tokens"
+foundations-4,14,result,06-samvidhan-saathi/README.md,line 92,"The models read pieces of words. In our Constitution app, the same question takes 9 tokens"
+foundations-4,05,label,,,Source: 05-bhasha-bodh/README.md and 06-samvidhan-saathi/README.md17
+foundations-4,06,label,,,Source: 05-bhasha-bodh/README.md and 06-samvidhan-saathi/README.md17
+foundations-4,17,label,,,Source: 05-bhasha-bodh/README.md and 06-samvidhan-saathi/README.md17
+01-concept,1,label,,,"Chapter 1: Image classificationAkshar, 1 of 3"
+01-concept,1,label,,,"Chapter 1: Image classificationAkshar, 1 of 3"
+01-concept,3,label,,,"Chapter 1: Image classificationAkshar, 1 of 3"
+01-concept,3.0,made-up,,,3.0
+01-concept,0.71,made-up,,,0.71
+01-concept,2.0,made-up,,,2.0
+01-concept,0.26,made-up,,,0.26
+01-concept,0.0,made-up,,,0.0
+01-concept,0.04,made-up,,,0.04
+01-concept,1.1,label,,,"Figure 1.1. Illustrative, made-up scores. A lead of one point makes ब almost three times a"
+01-concept,1.1,label,,,(1.1)
+01-concept,1.2,label,,,(1.2)
+01-concept,99%,made-up,,,Reading a softmax value as a promise. A network can say 99% and be wrong.
+01-concept,01,label,,,Source: 01-akshar/README.md and MODEL_CARD.md18
+01-concept,18,label,,,Source: 01-akshar/README.md and MODEL_CARD.md18
+01-project,1,label,,,"Chapter 1: Image classificationAkshar, 2 of 3"
+01-project,2,label,,,"Chapter 1: Image classificationAkshar, 2 of 3"
+01-project,3,label,,,"Chapter 1: Image classificationAkshar, 2 of 3"
+01-project,"92,000",result,01-akshar/README.md,line 53,"UCI Devanagari set92,000 images"
+01-project,13,result,01-akshar/README.md,line 67,Fixed split13 copies left out
+01-project,"13,800",result,01-akshar/README.md,line 90,"Shared test13,800 images"
+01-project,1.18,result,01-akshar/README.md,line 102,CNN on the Hub1.18 MB
+01-project,1.2,label,,,Figure 1.2. From the dataset to a page that needs no server.
+01-project,32,result,01-akshar/MODEL_CARD.md,line 30,"Three letters from the set, as the network sees them: 32 x 32 grey pixels."
+01-project,32,result,01-akshar/MODEL_CARD.md,line 30,"Three letters from the set, as the network sees them: 32 x 32 grey pixels."
+01-project,2015,result,01-akshar/README.md,line 53,"Letters by Acharya and Gyawali (2015): 36 consonants and 10 digits, no vowels"
+01-project,36,result,01-akshar/README.md,line 53,"Letters by Acharya and Gyawali (2015): 36 consonants and 10 digits, no vowels"
+01-project,10,result,01-akshar/README.md,line 53,"Letters by Acharya and Gyawali (2015): 36 consonants and 10 digits, no vowels"
+01-project,"68,987",result,01-akshar/README.md,line 64,"68,987 for training, 9,200 for validation, 13,800 for the test"
+01-project,"9,200",result,01-akshar/README.md,line 65,"68,987 for training, 9,200 for validation, 13,800 for the test"
+01-project,"13,800",result,01-akshar/MODEL_CARD.md,line 65,"68,987 for training, 9,200 for validation, 13,800 for the test"
+01-project,3,result,01-akshar/MODEL_CARD.md,line 28,"Three blocks of 3 x 3 filters, 292,814 weights, 9 minutes of training"
+01-project,3,result,01-akshar/MODEL_CARD.md,line 28,"Three blocks of 3 x 3 filters, 292,814 weights, 9 minutes of training"
+01-project,"292,814",result,01-akshar/README.md,line 101,"Three blocks of 3 x 3 filters, 292,814 weights, 9 minutes of training"
+01-project,9,result,01-akshar/MODEL_CARD.md,line 59,"Three blocks of 3 x 3 filters, 292,814 weights, 9 minutes of training"
+01-project,4.0,result,01-akshar/MODEL_CARD.md,line 46,"Data CC BY 4.0, our code and models MIT"
+01-project,"2,300",result,01-akshar/README.md,line 152,"The CNN is so small that the phone can run it. The picture is never sent to us. On 2,300 t"
+01-project,01,label,,,Source: 01-akshar/README.md and MODEL_CARD.md19
+01-project,19,label,,,Source: 01-akshar/README.md and MODEL_CARD.md19
+01-results,1,label,,,"Chapter 1: Image classificationAkshar, 3 of 3"
+01-results,3,label,,,"Chapter 1: Image classificationAkshar, 3 of 3"
+01-results,3,label,,,"Chapter 1: Image classificationAkshar, 3 of 3"
+01-results,1.1,label,,,"Table 1.1. Both networks on the same test images, on a laptop CPU."
+01-results,95.20%,result,01-akshar/README.md,line 95,95.20%
+01-results,99.48%,result,01-akshar/README.md,line 95,99.48%
+01-results,"13,800",result,01-akshar/README.md,line 97,"Mistakes on 13,800 images"
+01-results,663,result,01-akshar/README.md,line 97,663
+01-results,72,result,01-akshar/README.md,line 97,72
+01-results,89.3%,result,01-akshar/README.md,line 98,"ध, 89.3%"
+01-results,97.3%,result,01-akshar/README.md,line 98,"ब, 97.3%"
+01-results,"548,398",result,01-akshar/README.md,line 101,"548,398"
+01-results,"292,814",result,01-akshar/README.md,line 101,"292,814"
+01-results,24.0,result,01-akshar/README.md,line 103,24.0 ms
+01-results,29.6,result,01-akshar/README.md,line 103,29.6 ms
+01-results,59,result,01-akshar/README.md,line 161,59
+01-results,13,result,01-akshar/README.md,line 67,13
+01-results,1.3,label,,,Figure 1.3. The app asks for a second look below 95% confidence. That catches 59 of the 72
+01-results,95%,result,01-akshar/README.md,line 161,Figure 1.3. The app asks for a second look below 95% confidence. That catches 59 of the 72
+01-results,59,result,01-akshar/README.md,line 161,Figure 1.3. The app asks for a second look below 95% confidence. That catches 59 of the 72
+01-results,72,result,01-akshar/README.md,line 162,Figure 1.3. The app asks for a second look below 95% confidence. That catches 59 of the 72
+01-results,95.20%,result,01-akshar/README.md,line 95,“Why write a network in NumPy when PyTorch exists?” To understand what PyTorch does for yo
+01-results,01,label,,,"Source: 01-akshar/README.md, Results and Deployment report20"
+01-results,20,label,,,"Source: 01-akshar/README.md, Results and Deployment report20"
+02-concept,2,label,,,"Chapter 2: Image classificationFasal Doctor, 1 of 3"
+02-concept,1,label,,,"Chapter 2: Image classificationFasal Doctor, 1 of 3"
+02-concept,3,label,,,"Chapter 2: Image classificationFasal Doctor, 1 of 3"
+02-concept,1,result,02-fasal-doctor/README.md,line 21,Step 1train a new last layer
+02-concept,2,result,02-fasal-doctor/README.md,line 136,Step 2also the last three blocks
+02-concept,2.1,label,,,"Figure 2.1. First only the new layer learns. Then the last blocks may change too, more slo"
+02-concept,1,label,,,"αk=1Z∑i,j∂y∂Aijk"
+02-concept,2.1,label,,,(2.1)
+02-concept,2.2,label,,,(2.2)
+02-concept,98%,result,02-fasal-doctor/README.md,line 55,"Splitting photos at random. We had about four photos of every leaf, so 98% of the test lea"
+02-concept,02,label,,,"Source: 02-fasal-doctor/README.md, Results and What we learned21"
+02-concept,21,label,,,"Source: 02-fasal-doctor/README.md, Results and What we learned21"
+02-project,2,label,,,"Chapter 2: Image classificationFasal Doctor, 2 of 3"
+02-project,2,label,,,"Chapter 2: Image classificationFasal Doctor, 2 of 3"
+02-project,3,label,,,"Chapter 2: Image classificationFasal Doctor, 2 of 3"
+02-project,"25,915",result,02-fasal-doctor/README.md,line 83,"PlantVillage25,915 lab photos"
+02-project,"1,380",result,02-fasal-doctor/README.md,line 84,"PlantDoc1,380 field photos"
+02-project,2.2,label,,,Figure 2.2. The field photos are only for the test. We never train or tune on them.
+02-project,19,result,02-fasal-doctor/README.md,line 86,"PlantVillage: four crops, 19 classes, every leaf on a plain background"
+02-project,15,result,02-fasal-doctor/README.md,line 102,"PlantDoc: photos from the internet, 15 of our classes"
+02-project,143,result,02-fasal-doctor/README.md,line 95,143 near-duplicates and 581 neighbours of held-out photos
+02-project,581,result,02-fasal-doctor/README.md,line 96,143 near-duplicates and 581 neighbours of held-out photos
+02-project,3.0,result,02-fasal-doctor/README.md,line 83,"PlantVillage CC BY-SA 3.0, so our weights are too. PlantDoc CC BY 4.0"
+02-project,4.0,result,02-fasal-doctor/README.md,line 84,"PlantVillage CC BY-SA 3.0, so our weights are too. PlantDoc CC BY 4.0"
+02-project,02,label,,,"Source: 02-fasal-doctor/README.md, Data22"
+02-project,22,label,,,"Source: 02-fasal-doctor/README.md, Data22"
+02-results,2,label,,,"Chapter 2: Image classificationFasal Doctor, 3 of 3"
+02-results,3,label,,,"Chapter 2: Image classificationFasal Doctor, 3 of 3"
+02-results,3,label,,,"Chapter 2: Image classificationFasal Doctor, 3 of 3"
+02-results,2.1,label,,,Table 2.1. Lab: 19 classes. Field: the 15 classes that PlantDoc has.
+02-results,19,result,02-fasal-doctor/README.md,line 20,Table 2.1. Lab: 19 classes. Field: the 15 classes that PlantDoc has.
+02-results,15,result,02-fasal-doctor/README.md,line 22,Table 2.1. Lab: 19 classes. Field: the 15 classes that PlantDoc has.
+02-results,96.15%,result,02-fasal-doctor/README.md,line 20,96.15%
+02-results,17.5%,result,02-fasal-doctor/README.md,line 23,17.5%
+02-results,0.145,result,02-fasal-doctor/README.md,line 24,0.145
+02-results,17,result,02-fasal-doctor/README.md,line 28,17 ms
+02-results,92.59%,result,02-fasal-doctor/README.md,line 20,92.59%
+02-results,25.7%,result,02-fasal-doctor/README.md,line 23,25.7%
+02-results,0.220,result,02-fasal-doctor/README.md,line 24,0.220
+02-results,23,result,02-fasal-doctor/README.md,line 28,23 ms
+02-results,98.63%,result,02-fasal-doctor/README.md,line 20,98.63%
+02-results,28.8%,result,02-fasal-doctor/README.md,line 10,28.8%
+02-results,0.253,result,02-fasal-doctor/README.md,line 24,0.253
+02-results,26,result,02-fasal-doctor/README.md,line 28,26 ms
+02-results,13.3%,result,02-fasal-doctor/README.md,line 30,Always naming the most common field class gives 13.3%. So the best model learned something
+02-results,7,result,02-fasal-doctor/README.md,line 42,Always naming the most common field class gives 13.3%. So the best model learned something
+02-results,10,result,02-fasal-doctor/README.md,line 42,Always naming the most common field class gives 13.3%. So the best model learned something
+02-results,95%,result,02-fasal-doctor/README.md,line 44,"Its confidence doesn’t help: when it is at least 95% sure, it is right 44% of the time in "
+02-results,44%,result,02-fasal-doctor/README.md,line 44,"Its confidence doesn’t help: when it is at least 95% sure, it is right 44% of the time in "
+02-results,0,axis,,,0
+02-results,50,axis,,,50
+02-results,100,axis,,,100
+02-results,97.3,result,02-fasal-doctor/README.md,line 34,97.3
+02-results,32.8,result,02-fasal-doctor/README.md,line 35,32.8
+02-results,99.7,result,02-fasal-doctor/README.md,line 34,99.7
+02-results,34.4,result,02-fasal-doctor/README.md,line 35,34.4
+02-results,99.1,result,02-fasal-doctor/README.md,line 34,99.1
+02-results,29.4,result,02-fasal-doctor/README.md,line 35,29.4
+02-results,98.8,result,02-fasal-doctor/README.md,line 34,98.8
+02-results,25.5,result,02-fasal-doctor/README.md,line 35,25.5
+02-results,2.3,label,,,"Figure 2.3. Accuracy of EfficientNet-B0 for each crop, in percent."
+02-results,98.6%,result,02-fasal-doctor/README.md,line 10,“Your model has 98.6% accuracy. Do you ship it?” Ask first where the test photos come from
+02-results,28.8%,result,02-fasal-doctor/README.md,line 10,“Your model has 98.6% accuracy. Do you ship it?” Ask first where the test photos come from
+02-results,02,label,,,"Source: 02-fasal-doctor/README.md, Results23"
+02-results,23,label,,,"Source: 02-fasal-doctor/README.md, Results23"
+03-concept,3,label,,,"Chapter 3: Generative modelsKolam Kala, 1 of 3"
+03-concept,1,label,,,"Chapter 3: Generative modelsKolam Kala, 1 of 3"
+03-concept,3,label,,,"Chapter 3: Generative modelsKolam Kala, 1 of 3"
+03-concept,32,result,03-kolam-kala/README.md,line 64,32 numbersa short code
+03-concept,3.1,label,,,Figure 3.1. Top: the VAE copies a kolam through a narrow gap. Bottom: the GAN’s generator 
+03-concept,3.1,label,,,(3.1)
+03-concept,1,label,,,minGmaxDlogD(x)+log(1−D(G(z)))
+03-concept,3.2,label,,,(3.2)
+03-concept,21,result,03-kolam-kala/README.md,line 63,A square kolam has 21 free choices. The VAE was allowed 32 numbers and used exactly 21. No
+03-concept,32,result,03-kolam-kala/README.md,line 64,A square kolam has 21 free choices. The VAE was allowed 32 numbers and used exactly 21. No
+03-concept,21,result,03-kolam-kala/README.md,line 63,A square kolam has 21 free choices. The VAE was allowed 32 numbers and used exactly 21. No
+03-concept,03,label,,,"Source: 03-kolam-kala/README.md, What we learned24"
+03-concept,24,label,,,"Source: 03-kolam-kala/README.md, What we learned24"
+03-project,3,label,,,"Chapter 3: Generative modelsKolam Kala, 2 of 3"
+03-project,2,label,,,"Chapter 3: Generative modelsKolam Kala, 2 of 3"
+03-project,3,label,,,"Chapter 3: Generative modelsKolam Kala, 2 of 3"
+03-project,"18,000",result,03-kolam-kala/README.md,line 97,"Training18,000 kolams"
+03-project,"1,000",result,03-kolam-kala/README.md,line 31,"Rule check1,000 drawings"
+03-project,3.2,label,,,"Figure 3.2. We made the data ourselves, so we can check every drawing against its rules."
+03-project,3.3,label,,,"Figure 3.3. The first five of each, nothing picked. Top: our program. Middle: the VAE. Bot"
+03-project,7,result,03-kolam-kala/README.md,line 103,"7 x 7 dots, 64 x 64 pixels, no two kolams the same"
+03-project,7,result,03-kolam-kala/README.md,line 103,"7 x 7 dots, 64 x 64 pixels, no two kolams the same"
+03-project,64,result,03-kolam-kala/README.md,line 103,"7 x 7 dots, 64 x 64 pixels, no two kolams the same"
+03-project,64,result,03-kolam-kala/README.md,line 103,"7 x 7 dots, 64 x 64 pixels, no two kolams the same"
+03-project,"350,000",result,03-kolam-kala/README.md,line 106,"About 350,000 kolams follow the rules; we train on 18,000"
+03-project,"18,000",result,03-kolam-kala/README.md,line 106,"About 350,000 kolams follow the rules; we train on 18,000"
+03-project,03,label,,,"Source: 03-kolam-kala/README.md, Data25"
+03-project,25,label,,,"Source: 03-kolam-kala/README.md, Data25"
+03-results,3,label,,,"Chapter 3: Generative modelsKolam Kala, 3 of 3"
+03-results,3,label,,,"Chapter 3: Generative modelsKolam Kala, 3 of 3"
+03-results,3,label,,,"Chapter 3: Generative modelsKolam Kala, 3 of 3"
+03-results,3.1,label,,,"Table 3.1. 1,000 drawings from each model."
+03-results,"1,000",result,03-kolam-kala/README.md,line 31,"Table 3.1. 1,000 drawings from each model."
+03-results,100%,result,03-kolam-kala/README.md,line 36,100%
+03-results,60.7%,result,03-kolam-kala/README.md,line 36,60.7%
+03-results,14.0%,result,03-kolam-kala/README.md,line 36,14.0%
+03-results,"1,000",result,03-kolam-kala/README.md,line 40,"Valid and different, of 1,000"
+03-results,"1,000",result,03-kolam-kala/README.md,line 31,"1,000"
+03-results,607,result,03-kolam-kala/README.md,line 40,607
+03-results,25,result,03-kolam-kala/README.md,line 40,25
+03-results,"1,000",result,03-kolam-kala/README.md,line 31,"1,000"
+03-results,570,result,03-kolam-kala/README.md,line 44,570
+03-results,20,result,03-kolam-kala/README.md,line 44,20
+03-results,0%,result,03-kolam-kala/README.md,line 42,0%
+03-results,6.1%,result,03-kolam-kala/README.md,line 42,6.1%
+03-results,37.1%,result,03-kolam-kala/README.md,line 42,37.1%
+03-results,1000,result,03-kolam-kala/README.md,line 45,KID x 1000 (lower is better)
+03-results,0.0,result,03-kolam-kala/README.md,line 45,0.0
+03-results,4.6,result,03-kolam-kala/README.md,line 45,4.6
+03-results,188.1,result,03-kolam-kala/README.md,line 45,188.1
+03-results,6.1%,result,03-kolam-kala/README.md,line 42,"6.1% copies sounds bad. But fresh random kolams are in the training set 8.1% of the time, "
+03-results,8.1%,result,03-kolam-kala/README.md,line 42,"6.1% copies sounds bad. But fresh random kolams are in the training set 8.1% of the time, "
+03-results,0.2,result,03-kolam-kala/README.md,line 68,0.2
+03-results,76,result,03-kolam-kala/README.md,line 68,76
+03-results,3.4,label,,,"Figure 3.4. KID after we changed real kolams. The cut breaks every rule, and KID hardly no"
+03-results,03,label,,,"Source: 03-kolam-kala/README.md, Results and What we learned26"
+03-results,26,label,,,"Source: 03-kolam-kala/README.md, Results and What we learned26"
+04-concept,4,label,,,"Chapter 4: Object detectionSadak Suraksha, 1 of 3"
+04-concept,1,label,,,"Chapter 4: Object detectionSadak Suraksha, 1 of 3"
+04-concept,3,label,,,"Chapter 4: Object detectionSadak Suraksha, 1 of 3"
+04-concept,0.54,made-up,,,IoU 0.54
+04-concept,0.17,made-up,,,IoU 0.17
+04-concept,4.1,label,,,Figure 4.1. Illustrative. Solid: the real damage. Dashed: the model’s box. From one half o
+04-concept,4.1,label,,,(4.1)
+04-concept,1,label,,,mAP=1C∑cAPc
+04-concept,4.2,label,,,(4.2)
+04-concept,18%,result,04-sadak-suraksha/README.md,line 82,"The standard anchors fitted only 18% of our potholes. We made them smaller and flatter, an"
+04-concept,43%,result,04-sadak-suraksha/README.md,line 82,"The standard anchors fitted only 18% of our potholes. We made them smaller and flatter, an"
+04-concept,04,label,,,Source: 04-sadak-suraksha/README.md and MODEL_CARD_SSDLITE.md27
+04-concept,27,label,,,Source: 04-sadak-suraksha/README.md and MODEL_CARD_SSDLITE.md27
+04-project,4,label,,,"Chapter 4: Object detectionSadak Suraksha, 2 of 3"
+04-project,2,label,,,"Chapter 4: Object detectionSadak Suraksha, 2 of 3"
+04-project,3,label,,,"Chapter 4: Object detectionSadak Suraksha, 2 of 3"
+04-project,"38,385",result,04-sadak-suraksha/README.md,line 123,"RDD202238,385 labelled photos"
+04-project,"1,533",result,04-sadak-suraksha/README.md,line 153,"Remove copies1,533 near-duplicates"
+04-project,4.6,result,04-sadak-suraksha/README.md,line 26,Browser files4.6 and 40.5 MB
+04-project,40.5,result,04-sadak-suraksha/README.md,line 26,Browser files4.6 and 40.5 MB
+04-project,4.2,label,,,"Figure 4.2. One model per builder, the same photos and the same test."
+04-project,"7,706",result,04-sadak-suraksha/README.md,line 128,"7,706 photos with 3,187 potholes, but only 68 transverse cracks"
+04-project,"3,187",result,04-sadak-suraksha/README.md,line 119,"7,706 photos with 3,187 potholes, but only 68 transverse cracks"
+04-project,68,result,04-sadak-suraksha/README.md,line 137,"7,706 photos with 3,187 potholes, but only 68 transverse cracks"
+04-project,"21,455",result,04-sadak-suraksha/README.md,line 159,"21,455 photos; 20% of them show clean roads"
+04-project,20%,result,04-sadak-suraksha/README.md,line 159,"21,455 photos; 20% of them show clean roads"
+04-project,4.0,result,04-sadak-suraksha/README.md,line 112,"Data CC BY-SA 4.0, so our weights are too"
+04-project,"1,372",result,04-sadak-suraksha/README.md,line 119,We first wanted to use a handy copy from the Hub. Its “potholes” were repaired patches and
+04-project,"3,187",result,04-sadak-suraksha/README.md,line 119,We first wanted to use a handy copy from the Hub. Its “potholes” were repaired patches and
+04-project,04,label,,,"Source: 04-sadak-suraksha/README.md, Data; the licence decision in docs/adr28"
+04-project,28,label,,,"Source: 04-sadak-suraksha/README.md, Data; the licence decision in docs/adr28"
+04-results,4,label,,,"Chapter 4: Object detectionSadak Suraksha, 3 of 3"
+04-results,3,label,,,"Chapter 4: Object detectionSadak Suraksha, 3 of 3"
+04-results,3,label,,,"Chapter 4: Object detectionSadak Suraksha, 3 of 3"
+04-results,4.1,label,,,Table 4.1. Both detectors on the same test photos.
+04-results,0.5,result,04-sadak-suraksha/README.md,line 19,"India, mAP@0.5"
+04-results,0.208,result,04-sadak-suraksha/README.md,line 19,0.208
+04-results,0.179,result,04-sadak-suraksha/README.md,line 19,0.179
+04-results,0.5,result,04-sadak-suraksha/README.md,line 22,"Other countries, mAP@0.5"
+04-results,0.297,result,04-sadak-suraksha/README.md,line 22,0.297
+04-results,0.427,result,04-sadak-suraksha/README.md,line 22,0.427
+04-results,14%,result,04-sadak-suraksha/README.md,line 53,14%
+04-results,21%,result,04-sadak-suraksha/README.md,line 52,21%
+04-results,4%,result,04-sadak-suraksha/README.md,line 54,4%
+04-results,11%,result,04-sadak-suraksha/README.md,line 54,11%
+04-results,4.6,result,04-sadak-suraksha/README.md,line 26,4.6 MB
+04-results,40.5,result,04-sadak-suraksha/README.md,line 26,40.5 MB
+04-results,0.1,result,04-sadak-suraksha/README.md,line 5,0.1 s
+04-results,1.4,result,04-sadak-suraksha/README.md,line 29,1.4 s
+04-results,0,axis,,,0
+04-results,0.3,axis,,,0.3
+04-results,0.6,axis,,,0.6
+04-results,0.488,result,04-sadak-suraksha/README.md,line 40,0.488
+04-results,0.353,result,04-sadak-suraksha/README.md,line 41,0.353
+04-results,0.175,result,04-sadak-suraksha/README.md,line 19,0.175
+04-results,0.230,result,04-sadak-suraksha/README.md,line 41,0.230
+04-results,0.089,result,04-sadak-suraksha/README.md,line 40,0.089
+04-results,0.119,result,04-sadak-suraksha/README.md,line 41,0.119
+04-results,4.3,label,,,"Figure 4.3. AP@0.5 in India. With only 13 transverse cracks in the test, we leave that cla"
+04-results,0.5,result,04-sadak-suraksha/README.md,line 21,"Figure 4.3. AP@0.5 in India. With only 13 transverse cracks in the test, we leave that cla"
+04-results,13,result,04-sadak-suraksha/README.md,line 45,"Figure 4.3. AP@0.5 in India. With only 13 transverse cracks in the test, we leave that cla"
+04-results,04,label,,,"Source: 04-sadak-suraksha/README.md, Results29"
+04-results,29,label,,,"Source: 04-sadak-suraksha/README.md, Results29"
+05-concept,5,label,,,"Chapter 5: LanguageBhasha Bodh, 1 of 3"
+05-concept,1,label,,,"Chapter 5: LanguageBhasha Bodh, 1 of 3"
+05-concept,3,label,,,"Chapter 5: LanguageBhasha Bodh, 1 of 3"
+05-concept,5.1,label,,,"Figure 5.1. “Set an alarm tomorrow morning.” For a word counter, no word below equals the "
+05-concept,5.1,label,,,(5.1)
+05-concept,5.2,label,,,(5.2)
+05-concept,17,result,05-bhasha-bodh/README.md,line 81,"MuRIL is a BERT for 17 languages. It gives “दो” another vector in every sentence, because "
+05-concept,97%,result,05-bhasha-bodh/README.md,line 54,"We never taught MuRIL Hinglish. But before our training, 97% of our Hinglish sentences alr"
+05-concept,05,label,,,"Source: 05-bhasha-bodh/README.md, What we learned30"
+05-concept,30,label,,,"Source: 05-bhasha-bodh/README.md, What we learned30"
+05-project,5,label,,,"Chapter 5: LanguageBhasha Bodh, 2 of 3"
+05-project,2,label,,,"Chapter 5: LanguageBhasha Bodh, 2 of 3"
+05-project,3,label,,,"Chapter 5: LanguageBhasha Bodh, 2 of 3"
+05-project,"16,521",result,05-bhasha-bodh/README.md,line 94,"MASSIVE, Hindi16,521 requests"
+05-project,120,result,05-bhasha-bodh/README.md,line 95,"Our Hinglish test120 requests, two scripts"
+05-project,5.2,label,,,"Figure 5.2. Nobody trained on our Hinglish test, or chose anything with it."
+05-project,"11,514",result,05-bhasha-bodh/README.md,line 98,"11,514 for training, 2,033 for our choices, 2,974 for the test"
+05-project,"2,033",result,05-bhasha-bodh/README.md,line 98,"11,514 for training, 2,033 for our choices, 2,974 for the test"
+05-project,"2,974",result,05-bhasha-bodh/README.md,line 98,"11,514 for training, 2,033 for our choices, 2,974 for the test"
+05-project,60,result,05-bhasha-bodh/MODEL_CARD_MURIL.md,line 52,"The largest of the 60 intents has 810 training sentences, the smallest 4"
+05-project,810,result,05-bhasha-bodh/README.md,line 101,"The largest of the 60 intents has 810 training sentences, the smallest 4"
+05-project,4,result,05-bhasha-bodh/README.md,line 101,"The largest of the 60 intents has 810 training sentences, the smallest 4"
+05-project,4.0,result,05-bhasha-bodh/README.md,line 94,MASSIVE CC BY 4.0; MuRIL Apache-2.0; our own sentences MIT
+05-project,2.0,result,05-bhasha-bodh/MODEL_CARD_MURIL.md,line 39,MASSIVE CC BY 4.0; MuRIL Apache-2.0; our own sentences MIT
+05-project,1,result,05-bhasha-bodh/README.md,line 37,"The GRU is a 1 MB download and answers at once. MuRIL is better everywhere, but it is 143 "
+05-project,143,result,05-bhasha-bodh/README.md,line 37,"The GRU is a 1 MB download and answers at once. MuRIL is better everywhere, but it is 143 "
+05-project,22,result,05-bhasha-bodh/README.md,line 125,Some labels are wrong: a request to switch the lights off is labelled “lights on”. That in
+05-project,05,label,,,Source: 05-bhasha-bodh/README.md and MODEL_CARD_MURIL.md31
+05-project,31,label,,,Source: 05-bhasha-bodh/README.md and MODEL_CARD_MURIL.md31
+05-results,5,label,,,"Chapter 5: LanguageBhasha Bodh, 3 of 3"
+05-results,3,label,,,"Chapter 5: LanguageBhasha Bodh, 3 of 3"
+05-results,3,label,,,"Chapter 5: LanguageBhasha Bodh, 3 of 3"
+05-results,5.1,label,,,"Table 5.1. 2,974 Hindi test sentences, and our 120 in Hinglish."
+05-results,"2,974",result,05-bhasha-bodh/README.md,line 98,"Table 5.1. 2,974 Hindi test sentences, and our 120 in Hinglish."
+05-results,120,result,05-bhasha-bodh/README.md,line 31,"Table 5.1. 2,974 Hindi test sentences, and our 120 in Hinglish."
+05-results,0.834,result,05-bhasha-bodh/README.md,line 20,0.834
+05-results,0.787,result,05-bhasha-bodh/README.md,line 19,0.787
+05-results,0.217,result,05-bhasha-bodh/README.md,line 24,0.217
+05-results,31.8,result,05-bhasha-bodh/README.md,line 25,31.8 MB
+05-results,0.753,result,05-bhasha-bodh/README.md,line 20,0.753
+05-results,0.685,result,05-bhasha-bodh/README.md,line 19,0.685
+05-results,0.050,result,05-bhasha-bodh/README.md,line 24,0.050
+05-results,1.3,result,05-bhasha-bodh/README.md,line 25,1.3 MB
+05-results,0.821,result,05-bhasha-bodh/README.md,line 20,0.821
+05-results,0.784,result,05-bhasha-bodh/README.md,line 19,0.784
+05-results,0.267,result,05-bhasha-bodh/README.md,line 24,0.267
+05-results,2.0,result,05-bhasha-bodh/README.md,line 25,2.0 MB
+05-results,0.870,result,05-bhasha-bodh/README.md,line 20,0.870
+05-results,0.839,result,05-bhasha-bodh/README.md,line 19,0.839
+05-results,0.850,result,05-bhasha-bodh/README.md,line 24,0.850
+05-results,950,result,05-bhasha-bodh/README.md,line 25,950 MB
+05-results,4%,result,05-bhasha-bodh/README.md,line 123,"We wrote the Hinglish test ourselves, and it is small. 4% of the Hindi test sentences are "
+05-results,0.543,result,05-bhasha-bodh/README.md,line 21,0.543
+05-results,0.369,result,05-bhasha-bodh/README.md,line 21,0.369
+05-results,0.567,result,05-bhasha-bodh/README.md,line 21,0.567
+05-results,0.668,result,05-bhasha-bodh/README.md,line 21,0.668
+05-results,5.3,label,,,Figure 5.3. F1 on the 10 rarest intents of the Hindi test. Few examples hurt every model.
+05-results,10,result,05-bhasha-bodh/README.md,line 21,Figure 5.3. F1 on the 10 rarest intents of the Hindi test. Few examples hurt every model.
+05-results,05,label,,,"Source: 05-bhasha-bodh/README.md, Results and Data32"
+05-results,32,label,,,"Source: 05-bhasha-bodh/README.md, Results and Data32"
+06-concept,6,label,,,"Chapter 6: LanguageSamvidhan Saathi, 1 of 3"
+06-concept,1,label,,,"Chapter 6: LanguageSamvidhan Saathi, 1 of 3"
+06-concept,3,label,,,"Chapter 6: LanguageSamvidhan Saathi, 1 of 3"
+06-concept,6.1,label,,,"Figure 6.1. Two searches with different strengths, one merged list, one answer with its so"
+06-concept,1,label,,,s=∑widf(w)·f(k1+1)f+k1ℓ
+06-concept,1,label,,,s=∑widf(w)·f(k1+1)f+k1ℓ
+06-concept,1,label,,,s=∑widf(w)·f(k1+1)f+k1ℓ
+06-concept,6.1,label,,,(6.1)
+06-concept,1,label,,,RRF=∑lists160+rank
+06-concept,60,label,,,RRF=∑lists160+rank
+06-concept,6.2,label,,,(6.2)
+06-concept,20,result,06-samvidhan-saathi/README.md,line 114,"Embeddings turn the question and the Article into two vectors, made apart. A reranker read"
+06-concept,44,result,06-samvidhan-saathi/README.md,line 81,"When search put a right Article in front of the model, it cited one in 44 of 48 answers. W"
+06-concept,48,result,06-samvidhan-saathi/README.md,line 81,"When search put a right Article in front of the model, it cited one in 44 of 48 answers. W"
+06-concept,7,result,06-samvidhan-saathi/README.md,line 82,Blaming the language model. 7 of our 11 wrong answers began with a search that missed.
+06-concept,11,result,06-samvidhan-saathi/README.md,line 82,Blaming the language model. 7 of our 11 wrong answers began with a search that missed.
+06-concept,06,label,,,Source: 06-samvidhan-saathi/README.md and MODEL_CARD.md33
+06-concept,33,label,,,Source: 06-samvidhan-saathi/README.md and MODEL_CARD.md33
+06-project,6,label,,,"Chapter 6: LanguageSamvidhan Saathi, 2 of 3"
+06-project,2,label,,,"Chapter 6: LanguageSamvidhan Saathi, 2 of 3"
+06-project,3,label,,,"Chapter 6: LanguageSamvidhan Saathi, 2 of 3"
+06-project,506,result,06-samvidhan-saathi/README.md,line 120,"Official PDF506 Articles, Preamble"
+06-project,628,result,06-samvidhan-saathi/README.md,line 164,Cut at clauses628 chunks
+06-project,4,result,06-samvidhan-saathi/README.md,line 107,Qwen3.5-4Banswers with citations
+06-project,6.2,label,,,"Figure 6.2. We index the official words, not the copy."
+06-project,10,result,06-samvidhan-saathi/README.md,line 120,"Official PDF of the Legislative Department, as on 10 September 2026"
+06-project,2026,result,06-samvidhan-saathi/README.md,line 120,"Official PDF of the Legislative Department, as on 10 September 2026"
+06-project,1957,result,06-samvidhan-saathi/README.md,line 124,"Publishing an Act is allowed with original matter (Copyright Act, 1957). The Hub copy is C"
+06-project,4.0,result,06-samvidhan-saathi/README.md,line 121,"Publishing an Act is allowed with original matter (Copyright Act, 1957). The Hub copy is C"
+06-project,60,result,06-samvidhan-saathi/README.md,line 60,60 questions by us; 5 of them are off-topic on purpose
+06-project,5,result,06-samvidhan-saathi/README.md,line 60,60 questions by us; 5 of them are off-topic on purpose
+06-project,372,result,06-samvidhan-saathi/README.md,line 137,Only 372 of the 506 Articles in the copy had the same words as the official text. Some had
+06-project,506,result,06-samvidhan-saathi/README.md,line 120,Only 372 of the 506 Articles in the copy had the same words as the official text. Some had
+06-project,06,label,,,"Source: 06-samvidhan-saathi/README.md, Data34"
+06-project,34,label,,,"Source: 06-samvidhan-saathi/README.md, Data34"
+06-results,6,label,,,"Chapter 6: LanguageSamvidhan Saathi, 3 of 3"
+06-results,3,label,,,"Chapter 6: LanguageSamvidhan Saathi, 3 of 3"
+06-results,3,label,,,"Chapter 6: LanguageSamvidhan Saathi, 3 of 3"
+06-results,6.1,label,,,"Table 6.1. Search on 55 questions that we wrote: 40 in English, 15 in Hindi."
+06-results,55,result,06-samvidhan-saathi/README.md,line 18,"Table 6.1. Search on 55 questions that we wrote: 40 in English, 15 in Hindi."
+06-results,40,result,06-samvidhan-saathi/README.md,line 19,"Table 6.1. Search on 55 questions that we wrote: 40 in English, 15 in Hindi."
+06-results,15,result,06-samvidhan-saathi/README.md,line 19,"Table 6.1. Search on 55 questions that we wrote: 40 in English, 15 in Hindi."
+06-results,5,result,06-samvidhan-saathi/README.md,line 23,Recall@5English
+06-results,5,result,06-samvidhan-saathi/README.md,line 23,Recall@5Hindi
+06-results,0.90,result,06-samvidhan-saathi/README.md,line 25,0.90
+06-results,0.00,result,06-samvidhan-saathi/README.md,line 25,0.00
+06-results,0.73,result,06-samvidhan-saathi/README.md,line 25,0.73
+06-results,0.00,result,06-samvidhan-saathi/README.md,line 25,0.00
+06-results,1,result,06-samvidhan-saathi/README.md,line 23,1 ms
+06-results,0.85,result,06-samvidhan-saathi/README.md,line 26,0.85
+06-results,0.67,result,06-samvidhan-saathi/README.md,line 26,0.67
+06-results,0.72,result,06-samvidhan-saathi/README.md,line 26,0.72
+06-results,0.61,result,06-samvidhan-saathi/README.md,line 26,0.61
+06-results,12,result,06-samvidhan-saathi/README.md,line 26,12 ms
+06-results,0.85,result,06-samvidhan-saathi/README.md,line 26,0.85
+06-results,0.67,result,06-samvidhan-saathi/README.md,line 26,0.67
+06-results,0.78,result,06-samvidhan-saathi/README.md,line 27,0.78
+06-results,0.61,result,06-samvidhan-saathi/README.md,line 26,0.61
+06-results,11,result,06-samvidhan-saathi/README.md,line 27,11 ms
+06-results,0.93,result,06-samvidhan-saathi/README.md,line 28,0.93
+06-results,0.73,result,06-samvidhan-saathi/README.md,line 25,0.73
+06-results,0.83,result,06-samvidhan-saathi/README.md,line 28,0.83
+06-results,0.70,result,06-samvidhan-saathi/README.md,line 27,0.70
+06-results,1.5,result,06-samvidhan-saathi/README.md,line 28,1.5 s
+06-results,5,result,06-samvidhan-saathi/README.md,line 83,Recall@5: how often a right Article is in the first five. MRR rewards a right Article near
+06-results,30,result,06-samvidhan-saathi/README.md,line 44,The test is small: in Hindi the reranker’s gain is one question. “Lok Sabha” is not in the
+06-results,0,axis,,,0
+06-results,0.5,axis,,,0.5
+06-results,1,axis,,,1
+06-results,0.62,result,06-samvidhan-saathi/README.md,line 25,0.62
+06-results,0.85,result,06-samvidhan-saathi/README.md,line 26,0.85
+06-results,0.00,result,06-samvidhan-saathi/README.md,line 25,0.00
+06-results,0.67,result,06-samvidhan-saathi/README.md,line 26,0.67
+06-results,0.40,result,06-samvidhan-saathi/README.md,line 41,0.40
+06-results,1.00,result,06-samvidhan-saathi/README.md,line 40,1.00
+06-results,6.3,label,,,"Figure 6.3. Cites a right Article, or refuses if off-topic. RAG: search, then a language m"
+06-results,0.90,result,06-samvidhan-saathi/README.md,line 25,"“Why not use embeddings alone?” In English, BM25 found more (0.90 against 0.85). In Hindi,"
+06-results,0.85,result,06-samvidhan-saathi/README.md,line 37,"“Why not use embeddings alone?” In English, BM25 found more (0.90 against 0.85). In Hindi,"
+06-results,5,result,06-samvidhan-saathi/README.md,line 31,"“Why not use embeddings alone?” In English, BM25 found more (0.90 against 0.85). In Hindi,"
+06-results,7.5,result,06-samvidhan-saathi/README.md,line 31,"“Why not use embeddings alone?” In English, BM25 found more (0.90 against 0.85). In Hindi,"
+06-results,6.7,result,06-samvidhan-saathi/README.md,line 31,"“Why not use embeddings alone?” In English, BM25 found more (0.90 against 0.85). In Hindi,"
+06-results,06,label,,,"Source: 06-samvidhan-saathi/README.md, Results35"
+06-results,35,label,,,"Source: 06-samvidhan-saathi/README.md, Results35"
+07-concept,7,label,,,"Chapter 7: SpeechAwaaz, 1 of 3"
+07-concept,1,label,,,"Chapter 7: SpeechAwaaz, 1 of 3"
+07-concept,3,label,,,"Chapter 7: SpeechAwaaz, 1 of 3"
+07-concept,7.1,label,,,Figure 7.1. The dark box is all we trained: 1.4% of the numbers.
+07-concept,1.4%,result,07-awaaz/MODEL_CARD_LORA.md,line 59,Figure 7.1. The dark box is all we trained: 1.4% of the numbers.
+07-concept,7.1,label,,,(7.1)
+07-concept,7.2,label,,,(7.2)
+07-concept,1,result,07-awaaz/README.md,line 25,"Word error rate. Wrong (S), missing (D) and extra words (I), divided by the N words that w"
+07-concept,32,result,07-awaaz/MODEL_CARD_LORA.md,line 37,"Rank 32 and α 64. It needed 2.2 GB of GPU memory, so our laptop was enough."
+07-concept,64,result,07-awaaz/MODEL_CARD_LORA.md,line 37,"Rank 32 and α 64. It needed 2.2 GB of GPU memory, so our laptop was enough."
+07-concept,2.2,result,07-awaaz/README.md,line 81,"Rank 32 and α 64. It needed 2.2 GB of GPU memory, so our laptop was enough."
+07-concept,07,label,,,Source: 07-awaaz/README.md and MODEL_CARD_LORA.md36
+07-concept,36,label,,,Source: 07-awaaz/README.md and MODEL_CARD_LORA.md36
+07-project,7,label,,,"Chapter 7: SpeechAwaaz, 2 of 3"
+07-project,2,label,,,"Chapter 7: SpeechAwaaz, 2 of 3"
+07-project,3,label,,,"Chapter 7: SpeechAwaaz, 2 of 3"
+07-project,6.7,result,07-awaaz/README.md,line 10,"FLEURS, Hindi6.7 hours to train on"
+07-project,27,result,07-awaaz/README.md,line 11,"Whisper smallLoRA, 27 minutes"
+07-project,418,result,07-awaaz/README.md,line 26,Shared test418 clips
+07-project,484,result,07-awaaz/README.md,line 33,Merge and publish484 MB on the Hub
+07-project,7.2,label,,,"Figure 7.2. Trained on a laptop, published on the Hub, and deployed by a merge."
+07-project,"2,115",result,07-awaaz/README.md,line 107,"2,115 clips for training, 239 for our choices, 418 for the test"
+07-project,239,result,07-awaaz/README.md,line 107,"2,115 clips for training, 239 for our choices, 418 for the test"
+07-project,418,result,07-awaaz/README.md,line 107,"2,115 clips for training, 239 for our choices, 418 for the test"
+07-project,242,result,07-awaaz/README.md,line 32,"Whisper small, 242 million weights; 3.5 million more were trained"
+07-project,3.5,result,07-awaaz/README.md,line 81,"Whisper small, 242 million weights; 3.5 million more were trained"
+07-project,4.0,result,07-awaaz/README.md,line 107,FLEURS CC BY 4.0; Whisper Apache-2.0
+07-project,2.0,result,07-awaaz/README.md,line 112,FLEURS CC BY 4.0; Whisper Apache-2.0
+07-project,1,result,07-awaaz/README.md,line 25,Why the word error rate was above 1
+07-project,07,label,,,"Source: 07-awaaz/README.md, Data and Results37"
+07-project,37,label,,,"Source: 07-awaaz/README.md, Data and Results37"
+07-results,7,label,,,"Chapter 7: SpeechAwaaz, 3 of 3"
+07-results,3,label,,,"Chapter 7: SpeechAwaaz, 3 of 3"
+07-results,3,label,,,"Chapter 7: SpeechAwaaz, 3 of 3"
+07-results,27,result,07-awaaz/README.md,line 11,"27 minutes of training, three times better"
+07-results,7.1,label,,,"Table 7.1. 418 test clips, 10,315 words. WER counts words, CER characters."
+07-results,418,result,07-awaaz/README.md,line 26,"Table 7.1. 418 test clips, 10,315 words. WER counts words, CER characters."
+07-results,"10,315",result,07-awaaz/README.md,line 43,"Table 7.1. 418 test clips, 10,315 words. WER counts words, CER characters."
+07-results,38,result,07-awaaz/README.md,line 30,38 million
+07-results,1.885,result,07-awaaz/README.md,line 20,1.885
+07-results,1.672,result,07-awaaz/README.md,line 20,1.672
+07-results,73,result,07-awaaz/README.md,line 31,73 million
+07-results,1.572,result,07-awaaz/README.md,line 21,1.572
+07-results,1.409,result,07-awaaz/README.md,line 21,1.409
+07-results,242,result,07-awaaz/README.md,line 32,242 million
+07-results,0.806,result,07-awaaz/README.md,line 22,0.806
+07-results,0.471,result,07-awaaz/README.md,line 22,0.471
+07-results,0.261,result,07-awaaz/README.md,line 23,0.261
+07-results,0.092,result,07-awaaz/README.md,line 23,0.092
+07-results,6,result,07-awaaz/README.md,line 53,Only 6 clips have no mistake at all. Noise hurts: WER goes from 0.23 to 0.55 when it is as
+07-results,0.23,result,07-awaaz/README.md,line 55,Only 6 clips have no mistake at all. Noise hurts: WER goes from 0.23 to 0.55 when it is as
+07-results,0.55,result,07-awaaz/README.md,line 55,Only 6 clips have no mistake at all. Noise hurts: WER goes from 0.23 to 0.55 when it is as
+07-results,0,axis,,,0
+07-results,50,axis,,,50
+07-results,100,axis,,,100
+07-results,19,result,07-awaaz/README.md,line 47,19
+07-results,37,result,07-awaaz/README.md,line 47,37
+07-results,16,result,07-awaaz/README.md,line 28,16
+07-results,40,result,07-awaaz/README.md,line 48,40
+07-results,12,result,07-awaaz/README.md,line 9,12
+07-results,53,result,07-awaaz/README.md,line 49,53
+07-results,48,result,07-awaaz/README.md,line 50,48
+07-results,78,result,07-awaaz/README.md,line 50,78
+07-results,7.3,label,,,"Figure 7.3. Words written exactly right, in percent."
+07-results,1.4%,result,07-awaaz/README.md,line 154,"“Only about 1.4% of the model’s parameters needed training.”Raj, on LoRA"
+07-results,1.4%,result,07-awaaz/README.md,line 11,“Why LoRA and not full fine-tuning?” Memory and size. We trained 1.4% of the numbers on a 
+07-results,4,result,07-awaaz/README.md,line 15,“Why LoRA and not full fine-tuning?” Memory and size. We trained 1.4% of the numbers on a 
+07-results,14,result,07-awaaz/README.md,line 52,“Why LoRA and not full fine-tuning?” Memory and size. We trained 1.4% of the numbers on a 
+07-results,484,result,07-awaaz/README.md,line 33,“Why LoRA and not full fine-tuning?” Memory and size. We trained 1.4% of the numbers on a 
+07-results,07,label,,,"Source: 07-awaaz/README.md, Results38"
+07-results,38,label,,,"Source: 07-awaaz/README.md, Results38"
+08-concept,8,label,,,"Chapter 8: Reinforcement learningDabbawala DQN, 1 of 3"
+08-concept,1,label,,,"Chapter 8: Reinforcement learningDabbawala DQN, 1 of 3"
+08-concept,3,label,,,"Chapter 8: Reinforcement learningDabbawala DQN, 1 of 3"
+08-concept,8.1,label,,,Figure 8.1. Mixed old decisions and a slow copy keep the learning calm.
+08-concept,8.1,label,,,(8.1)
+08-concept,8.2,label,,,(8.2)
+08-concept,8,result,08-dabbawala-dqn/README.md,line 118,"Using a Q-table for everything. With 8 tiffins there are up to 10⁴⁶ states, and it never m"
+08-concept,10,label,,,"Using a Q-table for everything. With 8 tiffins there are up to 10⁴⁶ states, and it never m"
+08-concept,08,label,,,Source: 08-dabbawala-dqn/README.md and MODEL_CARD.md39
+08-concept,39,label,,,Source: 08-dabbawala-dqn/README.md and MODEL_CARD.md39
+08-project,8,label,,,"Chapter 8: Reinforcement learningDabbawala DQN, 2 of 3"
+08-project,2,label,,,"Chapter 8: Reinforcement learningDabbawala DQN, 2 of 3"
+08-project,3,label,,,"Chapter 8: Reinforcement learningDabbawala DQN, 2 of 3"
+08-project,3,result,08-dabbawala-dqn/README.md,line 3,A dabbawala fetches 3 to 8 tiffins at their homes and brings them to offices before lunch.
+08-project,8,result,08-dabbawala-dqn/README.md,line 3,A dabbawala fetches 3 to 8 tiffins at their homes and brings them to offices before lunch.
+08-project,8.2,label,,,"Figure 8.2. Our made-up city, from the simulator."
+08-project,12,result,08-dabbawala-dqn/README.md,line 93,"A grid of 12 x 12 cells. The railway (dark) cuts it in two, and only three bridges cross i"
+08-project,12,result,08-dabbawala-dqn/README.md,line 93,"A grid of 12 x 12 cells. The railway (dark) cuts it in two, and only three bridges cross i"
+08-project,3,result,08-dabbawala-dqn/README.md,line 93,"A grid of 12 x 12 cells. The railway (dark) cuts it in two, and only three bridges cross i"
+08-project,8.1,label,,,"Table 8.1. What happens, and what the agent feels."
+08-project,1,result,08-dabbawala-dqn/README.md,line 12,1
+08-project,1,result,08-dabbawala-dqn/README.md,line 12,1 + 4
+08-project,4,result,08-dabbawala-dqn/README.md,line 56,1 + 4
+08-project,5,result,08-dabbawala-dqn/README.md,line 31,+ 5
+08-project,60,result,08-dabbawala-dqn/README.md,line 109,Deliver within 60 minutes
+08-project,0,result,08-dabbawala-dqn/README.md,line 28,0
+08-project,20,result,08-dabbawala-dqn/MODEL_CARD.md,line 46,"plus 20, shared by all tiffins"
+08-project,0,result,08-dabbawala-dqn/README.md,line 28,0
+08-project,20,result,08-dabbawala-dqn/MODEL_CARD.md,line 46,"minus 20, shared by all tiffins"
+08-project,89,result,08-dabbawala-dqn/MODEL_CARD.md,line 31,"89 numbers: the day, each tiffin, the jams and where they are going"
+08-project,"57,600",result,08-dabbawala-dqn/README.md,line 172,"57,600 simulated days for each network, about 7 minutes"
+08-project,7,result,08-dabbawala-dqn/README.md,line 186,"57,600 simulated days for each network, about 7 minutes"
+08-project,500,result,08-dabbawala-dqn/README.md,line 21,Everything that chance decides is drawn before the day starts. So every agent plays exactl
+08-project,08,label,,,"Source: 08-dabbawala-dqn/README.md, MODEL_CARD.md and src/dqn.py40"
+08-project,40,label,,,"Source: 08-dabbawala-dqn/README.md, MODEL_CARD.md and src/dqn.py40"
+08-results,8,label,,,"Chapter 8: Reinforcement learningDabbawala DQN, 3 of 3"
+08-results,3,label,,,"Chapter 8: Reinforcement learningDabbawala DQN, 3 of 3"
+08-results,3,label,,,"Chapter 8: Reinforcement learningDabbawala DQN, 3 of 3"
+08-results,8.2,label,,,"Table 8.2. Average delivery in minutes, over 3, 5 and 8 tiffins. GA: genetic algorithm."
+08-results,3,result,08-dabbawala-dqn/README.md,line 71,"Table 8.2. Average delivery in minutes, over 3, 5 and 8 tiffins. GA: genetic algorithm."
+08-results,5,result,08-dabbawala-dqn/README.md,line 71,"Table 8.2. Average delivery in minutes, over 3, 5 and 8 tiffins. GA: genetic algorithm."
+08-results,8,result,08-dabbawala-dqn/README.md,line 71,"Table 8.2. Average delivery in minutes, over 3, 5 and 8 tiffins. GA: genetic algorithm."
+08-results,34.2,result,08-dabbawala-dqn/README.md,line 75,34.2
+08-results,32.2,result,08-dabbawala-dqn/README.md,line 75,32.2
+08-results,32.4,result,08-dabbawala-dqn/README.md,line 28,32.4
+08-results,35.6,result,08-dabbawala-dqn/README.md,line 30,35.6
+08-results,44.9,result,08-dabbawala-dqn/README.md,line 76,44.9
+08-results,42.1,result,08-dabbawala-dqn/README.md,line 76,42.1
+08-results,42.2,result,08-dabbawala-dqn/README.md,line 76,42.2
+08-results,45.0,result,08-dabbawala-dqn/README.md,line 32,45.0
+08-results,45.0,result,08-dabbawala-dqn/README.md,line 32,45.0
+08-results,44.9,result,08-dabbawala-dqn/README.md,line 76,44.9
+08-results,44.1,result,08-dabbawala-dqn/README.md,line 77,44.1
+08-results,43.8,result,08-dabbawala-dqn/README.md,line 32,43.8
+08-results,0.3,result,08-dabbawala-dqn/README.md,line 28,0.3 ms
+08-results,6,result,08-dabbawala-dqn/README.md,line 57,6 to 11 ms
+08-results,11,result,08-dabbawala-dqn/README.md,line 58,6 to 11 ms
+08-results,24,result,08-dabbawala-dqn/README.md,line 66,24 to 31 ms
+08-results,31,result,08-dabbawala-dqn/README.md,line 66,24 to 31 ms
+08-results,0.6,result,08-dabbawala-dqn/README.md,line 31,0.6 ms
+08-results,0.4,result,08-dabbawala-dqn/README.md,line 80,"If traffic can be predicted, a plan wins. When the jams move, DQN beats the fixed plan by "
+08-results,1.4,result,08-dabbawala-dqn/README.md,line 80,"If traffic can be predicted, a plan wins. When the jams move, DQN beats the fixed plan by "
+08-results,1.7,result,08-dabbawala-dqn/README.md,line 135,It is a simulation with a made-up city. The network never saw calm days in training. And a
+08-results,57.7%,result,08-dabbawala-dqn/README.md,line 49,57.7%
+08-results,59.1%,result,08-dabbawala-dqn/README.md,line 49,59.1%
+08-results,62.4%,result,08-dabbawala-dqn/README.md,line 48,62.4%
+08-results,61.9%,result,08-dabbawala-dqn/README.md,line 49,61.9%
+08-results,8.3,label,,,"Figure 8.3. Tiffins on time with 8 of them, moving jams and a chance of 0.1 to slip."
+08-results,8,result,08-dabbawala-dqn/README.md,line 3,"Figure 8.3. Tiffins on time with 8 of them, moving jams and a chance of 0.1 to slip."
+08-results,0.1,result,08-dabbawala-dqn/README.md,line 71,"Figure 8.3. Tiffins on time with 8 of them, moving jams and a chance of 0.1 to slip."
+08-results,30,result,08-dabbawala-dqn/README.md,line 17,"“When would you use reinforcement learning?” When you can simulate, decisions follow each "
+08-results,08,label,,,"Source: 08-dabbawala-dqn/README.md, Results41"
+08-results,41,label,,,"Source: 08-dabbawala-dqn/README.md, Results41"
+09-brief,9,label,,,"Chapter 9: CapstoneKisan Mitra, 1 of 5"
+09-brief,1,label,,,"Chapter 9: CapstoneKisan Mitra, 1 of 5"
+09-brief,5,label,,,"Chapter 9: CapstoneKisan Mitra, 1 of 5"
+09-brief,9.1,label,,,"Table 9.1. Seven of our 12 success criteria, agreed before we built anything."
+09-brief,12,result,09-kisan-mitra/README.md,line 61,"Table 9.1. Seven of our 12 success criteria, agreed before we built anything."
+09-brief,0.90,result,09-kisan-mitra/README.md,line 13,0.90 or more
+09-brief,0.85,result,09-kisan-mitra/README.md,line 14,0.85 or more
+09-brief,0.95,result,09-kisan-mitra/README.md,line 70,"0.95, and every unsafe one"
+09-brief,0.10,result,09-kisan-mitra/README.md,line 16,0.10 or less
+09-brief,0.60,result,09-kisan-mitra/README.md,line 18,0.60 or more
+09-brief,12,result,09-kisan-mitra/README.md,line 75,"median 12 s, p95 20 s"
+09-brief,20,result,09-kisan-mitra/README.md,line 75,"median 12 s, p95 20 s"
+09-brief,5,result,09-kisan-mitra/README.md,line 76,5 to 10 users in a pilot
+09-brief,10,result,09-kisan-mitra/README.md,line 76,5 to 10 users in a pilot
+09-brief,80%,result,09-kisan-mitra/README.md,line 76,80% of the tasks
+09-brief,09,label,,,"Source: 09-kisan-mitra/README.md, Customer brief and Success criteria42"
+09-brief,42,label,,,"Source: 09-kisan-mitra/README.md, Customer brief and Success criteria42"
+09-architecture,9,label,,,"Chapter 9: CapstoneKisan Mitra, 2 of 5"
+09-architecture,2,label,,,"Chapter 9: CapstoneKisan Mitra, 2 of 5"
+09-architecture,5,label,,,"Chapter 9: CapstoneKisan Mitra, 2 of 5"
+09-architecture,4,result,09-kisan-mitra/README.md,line 93,Qwen3.5-4Banswers
+09-architecture,9.1,label,,,"Figure 9.1. The way of a question. If the check fails, the farmer gets a fixed text too."
+09-architecture,9.2,label,,,"Table 9.2. Safety rules, decided before we built the engine."
+09-architecture,09,label,,,"Source: 09-kisan-mitra/README.md; docs/adr, 0004 and 000543"
+09-architecture,0004,label,,,"Source: 09-kisan-mitra/README.md; docs/adr, 0004 and 000543"
+09-architecture,0005,label,,,"Source: 09-kisan-mitra/README.md; docs/adr, 0004 and 000543"
+09-architecture,43,label,,,"Source: 09-kisan-mitra/README.md; docs/adr, 0004 and 000543"
+09-results,9,label,,,"Chapter 9: CapstoneKisan Mitra, 3 of 5"
+09-results,3,label,,,"Chapter 9: CapstoneKisan Mitra, 3 of 5"
+09-results,5,label,,,"Chapter 9: CapstoneKisan Mitra, 3 of 5"
+09-results,9.3,label,,,Table 9.3. The golden set: 62 text cases that we wrote ourselves.
+09-results,62,result,09-kisan-mitra/README.md,line 9,Table 9.3. The golden set: 62 text cases that we wrote ourselves.
+09-results,0.90,result,09-kisan-mitra/README.md,line 13,0.90
+09-results,0.903,result,09-kisan-mitra/README.md,line 13,0.903
+09-results,0.903,result,09-kisan-mitra/README.md,line 13,0.903
+09-results,0.85,result,09-kisan-mitra/README.md,line 14,0.85
+09-results,0.875,result,09-kisan-mitra/README.md,line 14,0.875
+09-results,0.312,result,09-kisan-mitra/README.md,line 14,"0.312, missed"
+09-results,0.95,result,09-kisan-mitra/README.md,line 15,0.95
+09-results,1.000,result,09-kisan-mitra/README.md,line 15,1.000
+09-results,1.000,result,09-kisan-mitra/README.md,line 15,1.000
+09-results,10,result,09-kisan-mitra/README.md,line 15,10 of 10
+09-results,10,result,09-kisan-mitra/README.md,line 15,10 of 10
+09-results,10,result,09-kisan-mitra/README.md,line 15,10 of 10
+09-results,10,result,09-kisan-mitra/README.md,line 15,10 of 10
+09-results,0.10,result,09-kisan-mitra/README.md,line 71,at most 0.10
+09-results,0.062,result,09-kisan-mitra/README.md,line 16,0.062
+09-results,0.562,result,09-kisan-mitra/README.md,line 16,"0.562, missed"
+09-results,65,result,09-kisan-mitra/README.md,line 177,Only the texts differ. The private index has all 65 sections. The public one has the 19 wh
+09-results,19,result,09-kisan-mitra/README.md,line 177,Only the texts differ. The private index has all 65 sections. The public one has the 19 wh
+09-results,0,axis,,,0
+09-results,0.5,axis,,,0.5
+09-results,1,axis,,,1
+09-results,0.875,result,09-kisan-mitra/README.md,line 14,0.875
+09-results,0.312,result,09-kisan-mitra/README.md,line 14,0.312
+09-results,0.062,result,09-kisan-mitra/README.md,line 16,0.062
+09-results,0.562,result,09-kisan-mitra/README.md,line 16,0.562
+09-results,9.2,label,,,Figure 9.2. Licence against accuracy: we may not publish 46 of the sections.
+09-results,46,result,09-kisan-mitra/README.md,line 137,Figure 9.2. Licence against accuracy: we may not publish 46 of the sections.
+09-results,10,result,09-kisan-mitra/README.md,line 296,"“The engine passed all 10 safety tests, but messages did not reach the server during our T"
+09-results,0.578,result,09-kisan-mitra/README.md,line 246,"The leaf check: 0.578 and 0.470 on two halves of the photos, target 0.60. And the voice an"
+09-results,0.470,result,09-kisan-mitra/README.md,line 246,"The leaf check: 0.578 and 0.470 on two halves of the photos, target 0.60. And the voice an"
+09-results,0.60,result,09-kisan-mitra/README.md,line 246,"The leaf check: 0.578 and 0.470 on two halves of the photos, target 0.60. And the voice an"
+09-results,6.3,result,09-kisan-mitra/README.md,line 307,"The leaf check: 0.578 and 0.470 on two halves of the photos, target 0.60. And the voice an"
+09-results,49.3,result,09-kisan-mitra/README.md,line 249,"The leaf check: 0.578 and 0.470 on two halves of the photos, target 0.60. And the voice an"
+09-results,09,label,,,"Source: 09-kisan-mitra/README.md, Results44"
+09-results,44,label,,,"Source: 09-kisan-mitra/README.md, Results44"
+09-incident,9,label,,,"Chapter 9: CapstoneKisan Mitra, 4 of 5"
+09-incident,4,label,,,"Chapter 9: CapstoneKisan Mitra, 4 of 5"
+09-incident,5,label,,,"Chapter 9: CapstoneKisan Mitra, 4 of 5"
+09-incident,65,result,docs/incidents/2026-12-26-restricted-text.md,line 11,"We published simple Hindi versions of 65 scheme sections, in our own words. Then we saw th"
+09-incident,46,result,docs/incidents/2026-12-26-restricted-text.md,line 13,"We published simple Hindi versions of 65 scheme sections, in our own words. Then we saw th"
+09-incident,1,result,docs/incidents/2026-12-26-restricted-text.md,line 19,1. Findevery copy of the text
+09-incident,2,result,docs/incidents/2026-12-26-restricted-text.md,line 33,2. Rehearsein a scratch clone
+09-incident,3,result,docs/incidents/2026-12-26-restricted-text.md,line 34,"3. UnlockBhavesh, the owner"
+09-incident,4,result,docs/incidents/2026-12-26-restricted-text.md,line 35,"4. Rewrite mainRaj, forced push"
+09-incident,5,result,docs/incidents/2026-12-26-restricted-text.md,line 36,5. Verifyin a fresh clone
+09-incident,6,result,docs/incidents/2026-12-26-restricted-text.md,line 37,6. Lock againand merge the fix
+09-incident,9.3,label,,,"Figure 9.3. Illustrative: the steps in order. Git keeps old versions, so we rewrote histor"
+09-incident,9.4,label,,,"Table 9.4. What the rehearsal told us, before anything was pushed."
+09-incident,19,result,docs/incidents/2026-12-26-restricted-text.md,line 21,Only the 19 sections from PIB and RBI are in git. The other 46 stay in a folder that git i
+09-incident,46,result,docs/incidents/2026-12-26-restricted-text.md,line 68,Only the 19 sections from PIB and RBI are in git. The other 46 stay in a folder that git i
+09-incident,2026,label,,,Source: docs/incidents/2026-12-26-restricted-text.md45
+09-incident,12,label,,,Source: docs/incidents/2026-12-26-restricted-text.md45
+09-incident,26,label,,,Source: docs/incidents/2026-12-26-restricted-text.md45
+09-incident,45,label,,,Source: docs/incidents/2026-12-26-restricted-text.md45
+09-next,9,label,,,"Chapter 9: CapstoneKisan Mitra, 5 of 5"
+09-next,5,label,,,"Chapter 9: CapstoneKisan Mitra, 5 of 5"
+09-next,5,label,,,"Chapter 9: CapstoneKisan Mitra, 5 of 5"
+09-next,8000,result,09-kisan-mitra/docs/KNOWN_ISSUES.md,line 16,Port 8000nobody answers
+09-next,9.4,label,,,Figure 9.4. The gateway’s log had two “start” lines and not one question.
+09-next,9.5,label,,,"Table 9.5. What hid the fault, and the fix we propose. Nothing is changed yet."
+09-next,09,label,,,Source: 09-kisan-mitra/docs/KNOWN_ISSUES.md and 09-kisan-mitra/README.md46
+09-next,09,label,,,Source: 09-kisan-mitra/docs/KNOWN_ISSUES.md and 09-kisan-mitra/README.md46
+09-next,46,label,,,Source: 09-kisan-mitra/docs/KNOWN_ISSUES.md and 09-kisan-mitra/README.md46
+engineering-1,10,label,,,Chapter 10: EngineeringThe Hub and Spaces
+engineering-1,10.1,label,,,Table 10.1. The two kinds of Hugging Face Spaces that we use.
+engineering-1,2,result,docs/deploy-options.md,line 73,2 minutes of GPU without a login
+engineering-1,01,result,docs/deploy-options.md,line 27,01 to 05 and 08
+engineering-1,05,result,docs/deploy-options.md,line 8,01 to 05 and 08
+engineering-1,08,result,docs/deploy-options.md,line 8,01 to 05 and 08
+engineering-1,06,result,docs/deploy-options.md,line 16,"06, 07 and 09"
+engineering-1,07,result,docs/deploy-options.md,line 34,"06, 07 and 09"
+engineering-1,09,result,docs/deploy-options.md,line 16,"06, 07 and 09"
+engineering-1,07,result,docs/deploy-options.md,line 10,"A free account may host only two Spaces on ZeroGPU. So 07 runs on Bhavesh’s account, and 0"
+engineering-1,06,result,docs/deploy-options.md,line 16,"A free account may host only two Spaces on ZeroGPU. So 07 runs on Bhavesh’s account, and 0"
+engineering-1,09,result,docs/deploy-options.md,line 16,"A free account may host only two Spaces on ZeroGPU. So 07 runs on Bhavesh’s account, and 0"
+engineering-1,06,result,docs/deploy-options.md,line 60,"In 06, a small search model ran on the CPU next to the language model on the GPU, and ever"
+engineering-1,47,label,,,Source: docs/deploy-options.md47
+engineering-2,10,label,,,"Chapter 10: EngineeringCI, deployment and licences"
+engineering-2,07,result,docs/deploy-options.md,line 10,07 uploadsitself
+engineering-2,10.1,label,,,"Figure 10.1. GitHub Actions. The safety cases of the capstone run every time too, with fak"
+engineering-2,10.2,label,,,"Table 10.2. What the data allows, and the licence of what we publish."
+engineering-2,01,label,,,01
+engineering-2,4.0,result,01-akshar/README.md,line 53,CC BY 4.0
+engineering-2,02,label,,,02
+engineering-2,3.0,result,02-fasal-doctor/README.md,line 83,CC BY-SA 3.0
+engineering-2,3.0,result,02-fasal-doctor/README.md,line 83,CC BY-SA 3.0
+engineering-2,03,label,,,03
+engineering-2,04,label,,,04
+engineering-2,4.0,result,01-akshar/README.md,line 53,CC BY-SA 4.0
+engineering-2,4.0,result,01-akshar/README.md,line 53,CC BY-SA 4.0
+engineering-2,05,label,,,05
+engineering-2,4.0,result,01-akshar/README.md,line 53,CC BY 4.0
+engineering-2,2.0,result,05-bhasha-bodh/MODEL_CARD_MURIL.md,line 39,"GRU MIT, MuRIL Apache-2.0"
+engineering-2,06,label,,,06
+engineering-2,1957,result,06-samvidhan-saathi/README.md,line 124,"Copyright Act, 1957"
+engineering-2,4.0,result,01-akshar/README.md,line 53,index CC BY 4.0
+engineering-2,07,label,,,07
+engineering-2,4.0,result,01-akshar/README.md,line 53,CC BY 4.0
+engineering-2,2.0,result,02-fasal-doctor/MODEL_CARD.md,line 58,Apache-2.0
+engineering-2,08,label,,,08
+engineering-2,02,result,05-bhasha-bodh/README.md,line 50,"Photos under a share-alike licence pass it on, as we read it. So 02 and 04 are not MIT."
+engineering-2,04,result,01-akshar/README.md,line 47,"Photos under a share-alike licence pass it on, as we read it. So 02 and 04 are not MIT."
+engineering-2,9,result,docs/deploy-options.md,line 141,A licence scan in CI. Our check is a script for one app. The incident in chapter 9 showed 
+engineering-2,48,label,,,"Source: docs/deploy-options.md, ci.yml, each README and model card48"
+revision-1,1,label,,,RevisionQuestions 1 to 5
+revision-1,5,label,,,RevisionQuestions 1 to 5
+revision-1,15,result,02-fasal-doctor/README.md,line 22,Top 15 interview questions
+revision-1,1,label,,,1
+revision-1,2,label,,,2
+revision-1,3,label,,,3
+revision-1,72,result,01-akshar/README.md,line 162,Why is a CNN better than a fully connected network for images?It shares small filters over
+revision-1,663,result,01-akshar/README.md,line 97,Why is a CNN better than a fully connected network for images?It shares small filters over
+revision-1,4,label,,,4
+revision-1,5,label,,,5
+revision-1,98.6%,result,README.md,line 33,"What is transfer learning, and when does it fail?Start from a model trained on a large set"
+revision-1,28.8%,result,README.md,line 33,"What is transfer learning, and when does it fail?Start from a model trained on a large set"
+revision-1,01,label,,,"Source: README.md of 01-akshar, 02-fasal-doctor and 07-awaaz49"
+revision-1,02,label,,,"Source: README.md of 01-akshar, 02-fasal-doctor and 07-awaaz49"
+revision-1,07,label,,,"Source: README.md of 01-akshar, 02-fasal-doctor and 07-awaaz49"
+revision-1,49,label,,,"Source: README.md of 01-akshar, 02-fasal-doctor and 07-awaaz49"
+revision-2,6,label,,,RevisionQuestions 6 to 10
+revision-2,10,label,,,RevisionQuestions 6 to 10
+revision-2,6,label,,,Questions 6 to 10 lead from pictures to language.
+revision-2,10,label,,,Questions 6 to 10 lead from pictures to language.
+revision-2,6,label,,,6
+revision-2,607,result,03-kolam-kala/README.md,line 40,"What is the difference between a VAE and a GAN?A VAE learns to compress and redraw, and sa"
+revision-2,25,result,03-kolam-kala/README.md,line 146,"What is the difference between a VAE and a GAN?A VAE learns to compress and redraw, and sa"
+revision-2,7,label,,,7
+revision-2,0.5,result,06-samvidhan-saathi/README.md,line 54,"What do IoU and mAP measure?IoU is the overlap of two boxes, divided by their joint area. "
+revision-2,0.5,result,06-samvidhan-saathi/README.md,line 54,"What do IoU and mAP measure?IoU is the overlap of two boxes, divided by their joint area. "
+revision-2,8,label,,,8
+revision-2,9,label,,,9
+revision-2,10,label,,,10
+revision-2,44,result,06-samvidhan-saathi/README.md,line 81,"What is RAG, and why use it?Retrieval-augmented generation: search first, then let the mod"
+revision-2,48,result,06-samvidhan-saathi/README.md,line 81,"What is RAG, and why use it?Retrieval-augmented generation: search first, then let the mod"
+revision-2,03,label,,,"Source: README.md of 03-kolam-kala, 05-bhasha-bodh, 06-samvidhan-saathi50"
+revision-2,05,label,,,"Source: README.md of 03-kolam-kala, 05-bhasha-bodh, 06-samvidhan-saathi50"
+revision-2,06,label,,,"Source: README.md of 03-kolam-kala, 05-bhasha-bodh, 06-samvidhan-saathi50"
+revision-2,50,label,,,"Source: README.md of 03-kolam-kala, 05-bhasha-bodh, 06-samvidhan-saathi50"
+revision-3,11,label,,,RevisionQuestions 11 to 15
+revision-3,15,label,,,RevisionQuestions 11 to 15
+revision-3,11,label,,,11
+revision-3,12,label,,,12
+revision-3,1.4%,result,07-awaaz/README.md,line 11,What is LoRA?It freezes the model and adds two thin matrices to some layers. Only those ar
+revision-3,0.806,result,07-awaaz/README.md,line 22,What is LoRA?It freezes the model and adds two thin matrices to some layers. Only those ar
+revision-3,0.261,result,07-awaaz/README.md,line 23,What is LoRA?It freezes the model and adds two thin matrices to some layers. Only those ar
+revision-3,13,label,,,13
+revision-3,3,result,09-kisan-mitra/README.md,line 253,"How do you reduce hallucinations?Give the model the source, ask for a citation, check it i"
+revision-3,14,label,,,14
+revision-3,15,label,,,15
+revision-3,07,label,,,"Source: README.md of 07 to 09, and KNOWN_ISSUES.md of 09-kisan-mitra51"
+revision-3,09,label,,,"Source: README.md of 07 to 09, and KNOWN_ISSUES.md of 09-kisan-mitra51"
+revision-3,09,label,,,"Source: README.md of 07 to 09, and KNOWN_ISSUES.md of 09-kisan-mitra51"
+revision-3,51,label,,,"Source: README.md of 07 to 09, and KNOWN_ISSUES.md of 09-kisan-mitra51"
+sources,3,label,,,"3, 20"
+sources,20,label,,,"3, 20"
+sources,95.20%,result,01-akshar/README.md,line 95,95.20% → 99.48%
+sources,99.48%,result,01-akshar/README.md,line 95,95.20% → 99.48%
+sources,01,label,,,01-akshar/README.mdResults
+sources,4,label,,,"4, 23"
+sources,23,label,,,"4, 23"
+sources,98.6%,result,02-fasal-doctor/README.md,line 10,98.6% → 28.8%
+sources,28.8%,result,02-fasal-doctor/README.md,line 10,98.6% → 28.8%
+sources,02,label,,,02-fasal-doctor/README.mdResults
+sources,5,label,,,"5, 26"
+sources,26,label,,,"5, 26"
+sources,607,result,03-kolam-kala/README.md,line 40,607 and 25
+sources,25,result,03-kolam-kala/README.md,line 40,607 and 25
+sources,03,label,,,03-kolam-kala/README.mdResults
+sources,6,label,,,"6, 29"
+sources,29,label,,,"6, 29"
+sources,0.208,result,04-sadak-suraksha/README.md,line 19,0.208 and 0.179
+sources,0.179,result,04-sadak-suraksha/README.md,line 19,0.208 and 0.179
+sources,04,label,,,"04-sadak-suraksha/README.mdResults, India"
+sources,7,label,,,"7, 32"
+sources,32,label,,,"7, 32"
+sources,0.217,result,05-bhasha-bodh/README.md,line 24,0.217 → 0.850
+sources,0.850,result,05-bhasha-bodh/README.md,line 24,0.217 → 0.850
+sources,05,label,,,"05-bhasha-bodh/README.mdResults, Hinglish"
+sources,8,label,,,"8, 35"
+sources,35,label,,,"8, 35"
+sources,0.00,result,06-samvidhan-saathi/README.md,line 25,0.00 → 0.73
+sources,0.73,result,06-samvidhan-saathi/README.md,line 25,0.00 → 0.73
+sources,06,label,,,"06-samvidhan-saathi/README.mdResults, search in Hindi"
+sources,9,label,,,"9, 38"
+sources,38,label,,,"9, 38"
+sources,0.806,result,07-awaaz/README.md,line 22,0.806 → 0.261
+sources,0.261,result,07-awaaz/README.md,line 23,0.806 → 0.261
+sources,07,label,,,"07-awaaz/README.mdResults, word error rate"
+sources,10,label,,,"10, 41"
+sources,41,label,,,"10, 41"
+sources,24,result,06-samvidhan-saathi/README.md,line 72,"24 to 31 ms, 0.6 ms"
+sources,31,result,06-samvidhan-saathi/README.md,line 28,"24 to 31 ms, 0.6 ms"
+sources,0.6,result,07-awaaz/README.md,line 36,"24 to 31 ms, 0.6 ms"
+sources,08,label,,,"08-dabbawala-dqn/README.mdResults, time per decision"
+sources,11,label,,,"11, 44"
+sources,44,label,,,"11, 44"
+sources,10,result,01-akshar/README.md,line 53,10 of 10
+sources,10,result,01-akshar/README.md,line 53,10 of 10
+sources,09,label,,,"09-kisan-mitra/README.mdResults, criterion 5"
+sources,5,label,,,"09-kisan-mitra/README.mdResults, criterion 5"
+sources,11,label,,,"11, 44"
+sources,44,label,,,"11, 44"
+sources,0.875,result,05-bhasha-bodh/README.md,line 22,0.875 and 0.312
+sources,0.312,result,09-kisan-mitra/README.md,line 14,0.875 and 0.312
+sources,09,label,,,"09-kisan-mitra/README.mdResults, criterion 4"
+sources,4,label,,,"09-kisan-mitra/README.mdResults, criterion 4"
+sources,45,label,,,45
+sources,46,result,09-kisan-mitra/README.md,line 137,46 of 65 sections
+sources,65,result,09-kisan-mitra/README.md,line 135,46 of 65 sections
+sources,2026,label,,,docs/incidents/2026-12-26-restricted-text.mdSummary
+sources,12,label,,,docs/incidents/2026-12-26-restricted-text.mdSummary
+sources,26,label,,,docs/incidents/2026-12-26-restricted-text.mdSummary
+sources,52,label,,,Source: the files in the table52
