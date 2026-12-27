@@ -1,8 +1,33 @@
 # 09 · Kisan Mitra: a voice assistant for farmers (capstone)
 
+> ## STATUS: prototype v0.1 (frozen)
+>
+> **Built:** discovery docs, success criteria, ADRs, the engine (intents, scheme RAG, leaf check with safety rules), speech
+> in and out, a gateway with authentication, rate limits and masking of personal data, Docker, a Telegram bot, a ZeroGPU
+> Space, and a pilot kit.
+>
+> **Measured,** on the golden set of 62 text cases. It helped us build, so new questions will do worse:
+>
+> | Criterion | Target | Private index (laptop) | Public index (the Space) |
+> |---|---|---|---|
+> | Intent accuracy | ≥ 0.90 | 0.903 | 0.903 |
+> | Citation accuracy | ≥ 0.85 | 0.875 | **0.312, not met** |
+> | Right refusals | ≥ 0.95 | 1.000; unsafe 10 of 10 | 1.000; unsafe 10 of 10 |
+> | Scheme questions refused | ≤ 0.10 | 0.062 | **0.562, not met** |
+>
+> The leaf check also missed its target (0.578 and 0.470, target 0.60), so it names no disease. [All results](#results).
+>
+> **NOT done:**
+>
+> - the blind test: the set isn't written yet
+> - the pilot with real users: paused, because the bot failed end to end ([known issues](docs/KNOWN_ISSUES.md))
+> - the permissions to publish the texts of PM-KISAN, PMFBY and the Soil Health Card
+>
+> This folder is a snapshot. **Development continues at [kisan-mitra-ai/kisan-mitra](https://github.com/kisan-mitra-ai/kisan-mitra).**
+
 Ask a farming question aloud in Hindi and hear the answer in Hindi.
 
-**Status:** the Space, the gateway and the Telegram bot work; the pilot comes next · **Demo:** [rajpatil1390/kisan-mitra](https://huggingface.co/spaces/rajpatil1390/kisan-mitra) · **Model:** none of our own yet, see [Models](#models)
+**Status:** prototype v0.1, frozen; no pilot yet · **Demo:** [rajpatil1390/kisan-mitra](https://huggingface.co/spaces/rajpatil1390/kisan-mitra) · **Model:** none of our own yet, see [Models](#models)
 
 **Built by:** Raj and Bhavesh, split by component (see below)
 
@@ -155,8 +180,8 @@ Space has.
 - **For the other 46 the public index has a pointer:** our own title and the address of the website, no text. If the search
   finds a pointer first, the farmer gets the address instead of an answer from the wrong section.
 - [`app/deploy.py`](app/deploy.py) stops the upload if it finds any text of the other sources in any file.
-- Our Hindi versions of all sections stay in this repository. They are our own words, but they follow these documents
-  closely, so **both of us should decide whether that is all right**, or ask the ministry about them too.
+- Only our Hindi versions of the 19 public sections are in this repository. The other 46 are our own words too, but they
+  follow restricted documents closely, so they stay in `data/private/`, outside git.
 
 **Still to do by people:** both of us read the intents, the golden labels and all Hindi texts, and somebody who farms or
 works at a KVK reads the Hindi.
@@ -222,7 +247,7 @@ on a laptop (RTX 3050 Ti, 4 GB), with `python -m src.evaluate golden --index bot
 | 8 | Voice questions understood | ≥ 8 of 10 | no voice notes recorded yet | open |
 | 9 | Hindi voice is clear | ≥ 4.0 | samples are made, nobody has scored them | open |
 | 10 | Voice in to voice out, on the Space | median ≤ 12 s, p95 ≤ 20 s | median **6.3 s**, p95 **49.3 s**. 16 questions by a synthetic voice, through the gateway | median met, **p95 not met** |
-| 11, 12 | Pilot | ≥ 80%, ≥ 4.0 | the [kit](docs/pilot/README.md) is ready | open |
+| 11, 12 | Pilot | ≥ 80%, ≥ 4.0 | the [kit](docs/pilot/README.md) is ready; **no farmer has tested it** | paused |
 
 **Speed on the Space** (2026-12-26, seconds): speech to text 0.4, search and language model 3.2, voice 0.9, queue and network
 2.0, each the median. The models are not the problem, the queue is: three of the 16 questions waited 11, 29 and 44 s for a GPU.
@@ -267,16 +292,17 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ## Deployment report
 
-A first version, before the pilot (2026-12-26).
+A first version, without a pilot (2026-12-26, updated on 2026-12-27).
 
 - **What runs:** the Space with all models in one GPU call; the gateway with keys, limits, masked logs and times; the Telegram
   bot; a dashboard. `docker build` and `docker compose up` pass, and a stand-in for Telegram got its answers in text, by voice
   and for a photo from the real Space: [the log](docs/reports/2026-12-26-compose.txt).
-- **What was never tried:** the bot with the real Telegram. There is no bot token yet.
+- **What failed:** the bot with the real Telegram, on 2026-12-27. Every message got the general error text, because the bot
+  didn't reach the gateway: [known issues](docs/KNOWN_ISSUES.md). Only the stand-in for Telegram has had right answers.
 - **Gaps:** the blind set isn't written; no recorded voice notes; nobody has listened to the voice; the leaf check can't name
   a disease; most sections may not be published yet; long waits on the Space; the Hindi hasn't been read by anybody from farming.
-- **Next steps:** write the blind set **before** reading more of the engine; ask the ministry for permission; decide between the
-  Space and `--local --private` for the pilot; make the bot at @BotFather; then the pilot.
+- **Next steps,** in the [new repository](https://github.com/kisan-mitra-ai/kisan-mitra): fix the bot; write the blind set **before** reading more of the engine; ask
+  the ministry for permission; decide between the Space and `--local --private` for the pilot; then the pilot.
 
 ## Customer conversation
 
