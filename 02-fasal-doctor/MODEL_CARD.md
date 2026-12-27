@@ -13,6 +13,40 @@ tags:
   - plant-disease
   - india
   - ai-journey
+metrics:
+  - accuracy
+  - f1
+model-index:
+  - name: fasal-doctor-efficientnet-b0
+    results:
+      - task:
+          type: image-classification
+          name: Image classification
+        dataset:
+          name: "PlantVillage, 19 classes, held-out leaves (lab)"
+          type: mohanty/PlantVillage
+          split: test
+        metrics:
+          - type: "accuracy"
+            value: 0.9863
+            name: "Accuracy"
+          - type: "f1"
+            value: 0.984
+            name: "Macro-F1"
+      - task:
+          type: image-classification
+          name: Image classification
+        dataset:
+          name: "PlantDoc, 15 shared classes (photos from real fields)"
+          type: plantdoc
+          split: test
+        metrics:
+          - type: "accuracy"
+            value: 0.288
+            name: "Accuracy"
+          - type: "f1"
+            value: 0.253
+            name: "Macro-F1"
 ---
 
 # Fasal Doctor: EfficientNet-B0
@@ -28,7 +62,7 @@ the [Fasal Doctor demo](https://huggingface.co/spaces/ai-journey-india/fasal-doc
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | EfficientNet-B0 from torchvision, with one new linear layer |
 | Size | 16.3 MB, 4,031,887 parameters |
 | Input | One RGB photo, 224 x 224, values from 0 to 1 (the model normalises them itself) |

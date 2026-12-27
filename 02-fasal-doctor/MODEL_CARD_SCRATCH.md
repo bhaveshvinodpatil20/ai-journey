@@ -12,6 +12,40 @@ tags:
   - plant-disease
   - india
   - ai-journey
+metrics:
+  - accuracy
+  - f1
+model-index:
+  - name: fasal-doctor-scratch-cnn
+    results:
+      - task:
+          type: image-classification
+          name: Image classification
+        dataset:
+          name: "PlantVillage, 19 classes, held-out leaves (lab)"
+          type: mohanty/PlantVillage
+          split: test
+        metrics:
+          - type: "accuracy"
+            value: 0.9615
+            name: "Accuracy"
+          - type: "f1"
+            value: 0.951
+            name: "Macro-F1"
+      - task:
+          type: image-classification
+          name: Image classification
+        dataset:
+          name: "PlantDoc, 15 shared classes (photos from real fields)"
+          type: plantdoc
+          split: test
+        metrics:
+          - type: "accuracy"
+            value: 0.175
+            name: "Accuracy"
+          - type: "f1"
+            value: 0.145
+            name: "Macro-F1"
 ---
 
 # Fasal Doctor: CNN from scratch
@@ -31,7 +65,7 @@ It is the baseline of our project. The model that ships in the
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | Four blocks of two 3x3 convolutions (32, 64, 128, 256 filters) with batch norm and ReLU, then average pooling, dropout and one linear layer |
 | Size | 4.7 MB, 1,178,099 parameters |
 | Input | One RGB photo, 128 x 128, values from 0 to 1 |

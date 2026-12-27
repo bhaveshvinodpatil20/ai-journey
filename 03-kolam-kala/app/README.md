@@ -1,5 +1,6 @@
 ---
 title: Kolam Kala
+emoji: 🪔
 colorFrom: red
 colorTo: yellow
 sdk: static
@@ -10,6 +11,7 @@ short_description: Two neural networks draw new kolam patterns
 models:
   - ai-journey-india/kolam-kala-vae
   - ai-journey-india/kolam-kala-dcgan
+thumbnail: https://huggingface.co/spaces/ai-journey-india/README/resolve/main/assets/kolam-kala.png
 ---
 
 Press a button and a neural network draws a new kolam: lines that wind around a grid of dots. Choose between
@@ -24,5 +26,5 @@ two models, a VAE and a GAN, slide from one kolam to the next, pick your colours
 - **Models:** [kolam-kala-dcgan](https://huggingface.co/ai-journey-india/kolam-kala-dcgan) and
   [kolam-kala-vae](https://huggingface.co/ai-journey-india/kolam-kala-vae), version `v0.1.0`. Code and weights are MIT.
 
-Built by Raj and Bhavesh Patil as part of
+Built by [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) as part of
 [ai-journey](https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/03-kolam-kala).

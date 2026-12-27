@@ -1,5 +1,6 @@
 ---
 title: Kisan Mitra
+emoji: 🌾
 colorFrom: yellow
 colorTo: green
 sdk: gradio
@@ -16,6 +17,7 @@ models:
   - hexgrad/Kokoro-82M
   - intfloat/multilingual-e5-small
   - cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+thumbnail: https://huggingface.co/spaces/ai-journey-india/README/resolve/main/assets/kisan-mitra.png
 ---
 
 > **Prototype v0.1.** No farmer has tested it yet, and it has only been measured on questions that we wrote ourselves.
@@ -24,7 +26,7 @@ models:
 Ask a question about a government scheme for farmers aloud in Hindi, and hear the answer in Hindi. The answer names the
 section of the official page that it comes from.
 
-Built by [Raj](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) as part of
+Built by [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) as part of
 [ai-journey](https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/09-kisan-mitra). Our models are in the
 [ai-journey-india](https://huggingface.co/ai-journey-india) organisation.
 

@@ -13,6 +13,37 @@ tags:
   - onnx
   - india
   - ai-journey
+model-index:
+  - name: sadak-suraksha-ssdlite
+    results:
+      - task:
+          type: object-detection
+          name: Object detection
+        dataset:
+          name: "RDD2022, India, test split"
+          type: rdd2022-india
+          split: test
+        metrics:
+          - type: "mAP@0.5"
+            value: 0.208
+            name: "mAP@0.5"
+          - type: "mAP@0.5:0.95"
+            value: 0.076
+            name: "mAP@0.5:0.95"
+      - task:
+          type: object-detection
+          name: Object detection
+        dataset:
+          name: "RDD2022, five other countries, test split"
+          type: rdd2022-other
+          split: test
+        metrics:
+          - type: "mAP@0.5"
+            value: 0.297
+            name: "mAP@0.5"
+          - type: "mAP@0.5:0.95"
+            value: 0.120
+            name: "mAP@0.5:0.95"
 ---
 
 # Sadak Suraksha: SSDLite
@@ -29,7 +60,7 @@ Finds potholes and three kinds of crack in a road photo. Small enough for a phon
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | SSDLite with a MobileNetV3-Large backbone, from torchvision (BSD-3-Clause). Our anchors are smaller and flatter, and it also learns from roads without damage |
 | Size | 9.2 MB, 2,248,100 parameters |
 | Input | One RGB photo, stretched to 320 x 320, values from 0 to 1 |
