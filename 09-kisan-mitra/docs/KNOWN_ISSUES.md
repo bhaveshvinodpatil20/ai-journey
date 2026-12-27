@@ -73,7 +73,7 @@ gives a clear line in the bot's console within a minute.
 
 ## 2. The "practice 20" questions are not the blind set
 
-The 20 practice questions were **written by an AI**, not by us and not by farmers. They are fine for trying things out, but
+The 20 practice questions were **not written by us and not by farmers**. They are fine for trying things out, but
 **they are not the blind set, and no result on them may be reported as a blind result.** The blind set
 ([`tests/blind/`](../tests/blind/README.md)) is still empty: Raj and Bhavesh have to write it themselves, by its rules, before
 anybody runs it. Until then there is no number for how good the engine is on new questions.

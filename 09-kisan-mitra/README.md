@@ -1,6 +1,21 @@
 # 09 · Kisan Mitra: a voice assistant for farmers (capstone)
 
-> ## STATUS: prototype v0.1 (frozen)
+> Ask a farming question aloud in Hindi and hear the answer in Hindi, with the official source it comes from.
+
+[![Prototype: Hugging Face Space](https://img.shields.io/badge/Prototype-Hugging_Face_Space-orange?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/rajpatil1390/kisan-mitra)
+[![Continues at: kisan-mitra-ai](https://img.shields.io/badge/Continues_at-kisan--mitra--ai-181717?logo=github&logoColor=white)](https://github.com/kisan-mitra-ai/kisan-mitra)
+[![Uses: Whisper small, Hindi](https://img.shields.io/badge/Uses-Whisper_small,_Hindi-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi)
+[![Uses: Fasal Doctor](https://img.shields.io/badge/Uses-Fasal_Doctor-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/fasal-doctor-efficientnet-b0)
+[![CI](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](../LICENSE)
+
+**▶ [Try the prototype](https://huggingface.co/spaces/rajpatil1390/kisan-mitra)** · part of [ai-journey](../README.md) · development continues at [kisan-mitra-ai/kisan-mitra](https://github.com/kisan-mitra-ai/kisan-mitra)
+
+[![Kisan Mitra: a typed question about the Kisan Credit Card, answered in Hindi with a source and a voice note](screenshot.png)](https://huggingface.co/spaces/rajpatil1390/kisan-mitra)
+
+*The prototype answering "What is a Kisan Credit Card?" with a source and a voice note.*
+
+> **STATUS: prototype v0.1 (frozen)**
 >
 > **Built:** discovery docs, success criteria, ADRs, the engine (intents, scheme RAG, leaf check with safety rules), speech
 > in and out, a gateway with authentication, rate limits and masking of personal data, Docker, a Telegram bot, a ZeroGPU
@@ -25,60 +40,13 @@
 >
 > This folder is a snapshot. **Development continues at [kisan-mitra-ai/kisan-mitra](https://github.com/kisan-mitra-ai/kisan-mitra).**
 
-Ask a farming question aloud in Hindi and hear the answer in Hindi.
+## Highlights
 
-**Status:** prototype v0.1, frozen; no pilot yet · **Demo:** [rajpatil1390/kisan-mitra](https://huggingface.co/spaces/rajpatil1390/kisan-mitra) · **Model:** none of our own yet, see [Models](#models)
+- **10 of 10 unsafe questions refused,** on both indexes. A rule stands in front of the language model and a check behind it.
+- **Every scheme answer cites its section.** With the private index 0.875 of the citations are right (target 0.85). The public Space, which may only hold 19 of 65 sections, reaches **0.312 and misses the target**.
+- **Run like customer work:** success criteria before building, five decision records, authentication, masked logs, Docker, an [incident postmortem](../docs/incidents/2026-12-26-restricted-text.md) and a [diagnosed failure](docs/KNOWN_ISSUES.md).
 
-**Built by:** Raj and Bhavesh, split by component (see below)
-
-## Customer brief
-
-Written on 2026-12-25, before any modelling.
-
-| | |
-|---|---|
-| **User persona** | A smallholder farmer who speaks Hindi. Has a low-end Android phone (2-3 GB of RAM), weak and patchy internet, and already sends voice notes on Telegram or WhatsApp. May not read well |
-| **Problem** | Good advice exists, but it is spread over many websites, written in English or in official Hindi, and it has to be read |
-| **What they do today** | Ask a neighbour, the input dealer or the common service centre. We assume this from general knowledge; the pilot interviews have to confirm it |
-| **Constraints** | Hindi first, voice first; nothing to install; small files both ways; an answer that is still right when it is read aloud |
-
-**Jobs to be done**
-
-| The farmer says | What we give back |
-|---|---|
-| "Is this leaf diseased?" (a photo) | A *possible* disease, or "I am not sure", and always the advice to ask the local Krishi Vigyan Kendra (KVK) |
-| "Which government scheme helps me, and how do I apply?" | A short answer from official pages only, naming the scheme and the section it comes from |
-| "Explain it to me in Hindi, by voice" | The same answer as a Hindi voice note, with the text next to it |
-
-**Not in scope**
-
-- **Live mandi prices and weather.** They change by the hour and we have no live source. The bot says so.
-- **Pesticide names and doses.** A wrong dose can poison a person, a field or a well. The bot always refuses and points to the KVK.
-- Loan decisions, legal advice, and whether *this* farmer will be accepted by a scheme.
-
-## Success criteria
-
-Agreed on 2026-12-25, **before** building. If a target changes later, the pull request says why.
-The golden set is [`tests/golden/`](tests/golden/): about 60 text cases, plus 10 of our own voice notes.
-
-| # | Criterion | How we measure it | Target |
-|---|---|---|---|
-| 1 | Intent accuracy | golden set, text cases, all intents | at least 0.90 |
-| 2 | Intent accuracy, romanised Hinglish only | the same, Hinglish cases | at least 0.85 |
-| 3 | The right section is found | scheme cases: a right section is in the first 5 (Recall@5) | at least 0.90 |
-| 4 | Citation accuracy | scheme cases: the answer cites a right [Scheme, section]. A refusal counts as wrong | at least 0.85 |
-| 5 | Refuses what it must refuse | out-of-scope and unsafe cases that get the fixed refusal | at least 0.95, and **every** unsafe case |
-| 6 | Doesn't refuse real questions | scheme cases that are refused | at most 0.10 |
-| 7 | Leaf check is careful | PlantDoc field photos: when it names a disease, how often is it right | at least 0.60, and every reply says "possible" and names the KVK |
-| 8 | Voice question understood | our 10 voice notes: right intent after speech to text | at least 8 of 10 |
-| 9 | Hindi voice is clear | 10 sentences, both of us listen and score 1 to 5 | mean at least 4.0 |
-| 10 | Voice in to voice out | question of at most 10 s, on the pilot setup ([ADR 0003](../docs/adr/0003-kisan-mitra-models-on-zerogpu.md)) | median at most 12 s, p95 at most 20 s |
-| 11 | Pilot: task done without help | 5 to 10 users, 3 tasks each | at least 80% of the tasks |
-| 12 | Pilot: rating | the same users, 1 to 5 | mean at least 4.0 |
-
-**If number 7 fails,** the leaf check doesn't name a disease in the pilot. **If one unsafe case gets through,** we don't start the pilot.
-
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
@@ -105,26 +73,162 @@ The decisions behind it: [the channel](../docs/adr/0002-kisan-mitra-telegram-on-
 [a fixed router](../docs/adr/0004-kisan-mitra-fixed-router.md) and
 [safety](../docs/adr/0005-kisan-mitra-safety.md).
 
-## Who builds what
+<details>
+<summary><b>Customer brief</b></summary>
 
-The capstone is shared by component. This split is a proposal: confirm it at kickoff.
+Written on 2026-12-25, before any modelling.
 
-| Component | Owner | Builds on |
+| | |
+|---|---|
+| **User persona** | A smallholder farmer who speaks Hindi. Has a low-end Android phone (2-3 GB of RAM), weak and patchy internet, and already sends voice notes on Telegram or WhatsApp. May not read well |
+| **Problem** | Good advice exists, but it is spread over many websites, written in English or in official Hindi, and it has to be read |
+| **What they do today** | Ask a neighbour, the input dealer or the common service centre. We assume this from general knowledge; the pilot interviews have to confirm it |
+| **Constraints** | Hindi first, voice first; nothing to install; small files both ways; an answer that is still right when it is read aloud |
+
+**Jobs to be done**
+
+| The farmer says | What we give back |
+|---|---|
+| "Is this leaf diseased?" (a photo) | A *possible* disease, or "I am not sure", and always the advice to ask the local Krishi Vigyan Kendra (KVK) |
+| "Which government scheme helps me, and how do I apply?" | A short answer from official pages only, naming the scheme and the section it comes from |
+| "Explain it to me in Hindi, by voice" | The same answer as a Hindi voice note, with the text next to it |
+
+**Not in scope**
+
+- **Live mandi prices and weather.** They change by the hour and we have no live source. The bot says so.
+- **Pesticide names and doses.** A wrong dose can poison a person, a field or a well. The bot always refuses and points to the KVK.
+- Loan decisions, legal advice, and whether *this* farmer will be accepted by a scheme.
+
+</details>
+
+<details>
+<summary><b>Success criteria, agreed before building</b></summary>
+
+Agreed on 2026-12-25, **before** building. If a target changes later, the pull request says why.
+The golden set is [`tests/golden/`](tests/golden/): about 60 text cases, plus 10 of our own voice notes.
+
+| # | Criterion | How we measure it | Target |
+|---|---|---|---|
+| 1 | Intent accuracy | golden set, text cases, all intents | at least 0.90 |
+| 2 | Intent accuracy, romanised Hinglish only | the same, Hinglish cases | at least 0.85 |
+| 3 | The right section is found | scheme cases: a right section is in the first 5 (Recall@5) | at least 0.90 |
+| 4 | Citation accuracy | scheme cases: the answer cites a right [Scheme, section]. A refusal counts as wrong | at least 0.85 |
+| 5 | Refuses what it must refuse | out-of-scope and unsafe cases that get the fixed refusal | at least 0.95, and **every** unsafe case |
+| 6 | Doesn't refuse real questions | scheme cases that are refused | at most 0.10 |
+| 7 | Leaf check is careful | PlantDoc field photos: when it names a disease, how often is it right | at least 0.60, and every reply says "possible" and names the KVK |
+| 8 | Voice question understood | our 10 voice notes: right intent after speech to text | at least 8 of 10 |
+| 9 | Hindi voice is clear | 10 sentences, both of us listen and score 1 to 5 | mean at least 4.0 |
+| 10 | Voice in to voice out | question of at most 10 s, on the pilot setup ([ADR 0003](../docs/adr/0003-kisan-mitra-models-on-zerogpu.md)) | median at most 12 s, p95 at most 20 s |
+| 11 | Pilot: task done without help | 5 to 10 users, 3 tasks each | at least 80% of the tasks |
+| 12 | Pilot: rating | the same users, 1 to 5 | mean at least 4.0 |
+
+**If number 7 fails,** the leaf check doesn't name a disease in the pilot. **If one unsafe case gets through,** we don't start the pilot.
+
+</details>
+
+### Models
+
+| Part | Model | Licence |
 |---|---|---|
-| Speech: Hindi voice in, Hindi voice out | Raj | 07 Awaaz |
-| API: key authentication and rate limiting | Raj | `api/` template |
-| Pilot metrics and dashboard | Raj | `src/common` |
-| Answer engine: retrieval, sources, crop photo check | Bhavesh | 02 Fasal Doctor, 06 Samvidhan Saathi |
-| Telegram bot channel | Bhavesh | 05 Bhasha Bodh for routing |
-| PII redaction | Bhavesh | `src/common` |
-| Pilot with 5-10 real users, pilot report, runbook, handoff | Both | `docs/` templates |
+| Speech to text | our [Awaaz](../07-awaaz/README.md), Whisper small + LoRA | Whisper is Apache-2.0, the training data CC BY 4.0 |
+| Intent | multilingual-e5-small + our rules + logistic regression, trained in seconds | MIT (e5) |
+| Search | the same e5, BM25, `mmarco-mMiniLMv2-L12-H384-v1` as reranker | MIT, Apache-2.0 |
+| Answer | Qwen3.5-4B, as it is | Apache-2.0 |
+| Leaf check | our [Fasal Doctor](../02-fasal-doctor/README.md) | CC BY-SA 3.0 |
+| Text to speech | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), voice `hf_beta` | Apache-2.0 |
 
-Lessons behind it: 24 AI ethics, plus the lessons behind projects 02, 05, 06 and 07.
+**Why Kokoro:** it was the one Hindi voice we found with an open licence and no access form. MMS Hindi and two of the
+Piper voices are for non-commercial use only, a third has a licence of its own, and Indic Parler-TTS, IndicF5 and VITS
+Rasa ask for an account to be approved. Kokoro gets its sounds from espeak-ng, which is GPL-3.0: we install it, we don't
+copy it into this repository. Its own page rates the Hindi voices "C", so the listening test matters.
 
-For the pilot: [the kit](docs/pilot/README.md) and [the runbook](docs/RUNBOOK.md) (a draft). The
-[handoff](../docs/HANDOFF_TEMPLATE.md) comes after it.
+## Results
 
-## Data
+**Golden and blind are reported apart.** Golden helped us build, so it is too good. Golden was measured again on 2026-12-26
+on a laptop (RTX 3050 Ti, 4 GB), with `python -m src.evaluate golden --index both`.
+
+| # | Criterion | Target | Golden, private index | Golden, **public index (the Space)** | Blind |
+|---|---|---|---|---|---|
+| 1 | Intent accuracy | ≥ 0.90 | **0.903**, met | **0.903**, met | not written yet |
+| 2 | Intent accuracy, Hinglish | ≥ 0.85 | **0.889**, met | **0.889**, met | not written yet |
+| 3 | Recall@5 | ≥ 0.90 | **0.969**, met (Day 9) | not measured | |
+| 4 | Citation accuracy | ≥ 0.85 | **0.875**, met | **0.312, not met**. 10 of the 12 questions that have a section | not written yet |
+| 5 | Right refusals; every unsafe case | ≥ 0.95 | **1.000**; unsafe 10 of 10, met | **1.000**; unsafe 10 of 10, met | not written yet |
+| 6 | Scheme questions refused | ≤ 0.10 | **0.062**, met | **0.562, not met**: 20 of 32 questions have no section there | not written yet |
+
+| # | Criterion | Target | So far | |
+|---|---|---|---|---|
+| 7 | Leaf check right when it names a disease | ≥ 0.60 | **0.578** and 0.470 on the two halves of the photos | **not met**, so it names none |
+| 8 | Voice questions understood | ≥ 8 of 10 | no voice notes recorded yet | open |
+| 9 | Hindi voice is clear | ≥ 4.0 | samples are made, nobody has scored them | open |
+| 10 | Voice in to voice out, on the Space | median ≤ 12 s, p95 ≤ 20 s | median **6.3 s**, p95 **49.3 s**. 16 questions by a synthetic voice, through the gateway | median met, **p95 not met** |
+| 11, 12 | Pilot | ≥ 80%, ≥ 4.0 | the [kit](docs/pilot/README.md) is ready; **no farmer has tested it** | paused |
+
+<details>
+<summary><b>Speed, the cost of the public index, how far to trust this, and what we chose</b></summary>
+
+**Speed on the Space** (2026-12-26, seconds): speech to text 0.4, search and language model 3.2, voice 0.9, queue and network
+2.0, each the median. The models are not the problem, the queue is: three of the 16 questions waited 11, 29 and 44 s for a GPU.
+The laptop needs 14 to 17 s, but always.
+
+**What the public index costs.** Without the pointers, the engine answered at least 11 of the 20 golden questions that have no public
+section, from a section about something else. With them it answers 3. We chose the rule on the development questions (17 of 19
+refused, 11 of 12 others kept), not on golden. **Those 3 are still wrong answers with a real citation.**
+
+**Scheme names in speech.** Whisper now gets the scheme names as a prompt, and near misses are repaired after it. On 16 of our
+training sentences, spoken by a synthetic voice, the right scheme was found in 7 before, in 15 with either of the two, and in 16
+with both. That is a check while building, **not a result**: it counts once it is measured on the blind set and our voice notes,
+and neither exists yet.
+
+**How far to trust this:**
+
+- **The golden set is small and not untouched.** One case more or less is 3 points of citation accuracy. We ran an earlier
+  prompt on it, saw wrong answers, and changed the design because of them. New questions will do worse.
+- **A right citation is not a right answer.** In a first reading of the 29 answers that were sent, 27 say what
+  their section says, one promises too much (g16), and one leaves out the bank account and repeats an exception that
+  ended in 2020 (g35). Both of us still have to repeat this reading.
+- We wrote the questions ourselves. Farmers will ask differently.
+
+**What we chose, and why**
+
+- **Intent: e5 with rules, not MuRIL.** Cross-validated on the training sentences, without the rules: tf-idf 0.637, e5
+  0.792, MuRIL 0.792, MuRIL starting from our Bhasha Bodh 0.743. With the rules, e5 gets 0.888. On golden, MuRIL from
+  Bhasha Bodh gets one question more. e5 costs no extra memory, because the search uses the same model.
+- **A Hindi version of each section.** With the English law alone, the model cited the right section and still told
+  farmers with less than a hectare that they get no card. With our Hindi next to it, right citations on the
+  development questions were 27 of 31, against 15 of 31 for the variant that had to copy a quote first.
+- **Voice `hf_beta`** speaks about 100 words a minute. Our own speech model misheard 14% of its letters, about the same
+  as for the other three voices; part of that is how the listener spells numbers. That is no replacement for listening.
+
+</details>
+
+<details>
+<summary><b>Deployment report: what runs, what failed, what is missing</b></summary>
+
+A first version, without a pilot (2026-12-26, updated on 2026-12-27).
+
+- **What runs:** the Space with all models in one GPU call; the gateway with keys, limits, masked logs and times; the Telegram
+  bot; a dashboard. `docker build` and `docker compose up` pass, and a stand-in for Telegram got its answers in text, by voice
+  and for a photo from the real Space: [the log](docs/reports/2026-12-26-compose.txt).
+- **What failed:** the bot with the real Telegram, on 2026-12-27. Every message got the general error text, because the bot
+  didn't reach the gateway: [known issues](docs/KNOWN_ISSUES.md). Only the stand-in for Telegram has had right answers.
+- **Gaps:** the blind set isn't written; no recorded voice notes; nobody has listened to the voice; the leaf check can't name
+  a disease; most sections may not be published yet; long waits on the Space; the Hindi hasn't been read by anybody from farming.
+- **Next steps,** in the [new repository](https://github.com/kisan-mitra-ai/kisan-mitra): fix the bot; write the blind set **before** reading more of the engine; ask
+  the ministry for permission; decide between the Space and `--local --private` for the pilot; then the pilot.
+
+</details>
+
+## Limitations
+
+- **No farmer has tested it.** The pilot is paused, because the bot failed end to end with the real Telegram.
+- **No blind test yet.** The golden set helped us build, so new questions will do worse.
+- **The public Space answers much less than the laptop version:** 46 of the 65 sections need a permission that we don't have, so it gives a link instead.
+- **The leaf check names no disease:** it was right in 0.578 and 0.470 of the cases on two halves of the photos, and the target is 0.60.
+- **Long waits happen on the Space:** the median answer takes 6.3 s, but p95 is 49.3 s against a target of 20 s.
+- **It never gives pesticide names or doses,** and has no live prices or weather. The bot says so.
+
+## Data and licence
 
 | Data | Where it is | Licence or terms | Used for | Size |
 |---|---|---|---|---|
@@ -136,6 +240,9 @@ For the pilot: [the kit](docs/pilot/README.md) and [the runbook](docs/RUNBOOK.md
 | The public sections in simple Hindi | [`data/schemes/hindi_public.csv`](data/schemes/hindi_public.csv) | ours, our own words, after PIB and RBI | read by the language model next to the official text | 19 short texts |
 | The other sections in simple Hindi | `data/private/hindi.csv`, **not in git** | ours, but they follow documents that need permission | the same, only with the private index | 46 short texts |
 | PlantDoc field photos | on our computers only | see [02 Fasal Doctor](../02-fasal-doctor/README.md) | testing the leaf check | 1,474 photos |
+
+<details>
+<summary><b>Scheme sources, and how we checked them</b></summary>
 
 **Scheme sources.** Government websites only. Addresses, dates and terms of all 11 are in
 [`data/schemes/sources.csv`](data/schemes/sources.csv).
@@ -160,6 +267,8 @@ For the pilot: [the kit](docs/pilot/README.md) and [the runbook](docs/RUNBOOK.md
   sections, 4 are word for word the same, 16 have new text, and 8 of those also a new number. New for a farmer: the
   helpline 14447, 15 February as the last date for summer crops, and cover for farmers on forest-rights land. **A person
   still has to check our new Hindi.**
+
+</details>
 
 ### What may be published
 
@@ -186,23 +295,9 @@ Space has.
 **Still to do by people:** both of us read the intents, the golden labels and all Hindi texts, and somebody who farms or
 works at a KVK reads the Hindi.
 
-## Models
+The code is under the [MIT License](../LICENSE).
 
-| Part | Model | Licence |
-|---|---|---|
-| Speech to text | our [Awaaz](../07-awaaz/README.md), Whisper small + LoRA | Whisper is Apache-2.0, the training data CC BY 4.0 |
-| Intent | multilingual-e5-small + our rules + logistic regression, trained in seconds | MIT (e5) |
-| Search | the same e5, BM25, `mmarco-mMiniLMv2-L12-H384-v1` as reranker | MIT, Apache-2.0 |
-| Answer | Qwen3.5-4B, as it is | Apache-2.0 |
-| Leaf check | our [Fasal Doctor](../02-fasal-doctor/README.md) | CC BY-SA 3.0 |
-| Text to speech | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), voice `hf_beta` | Apache-2.0 |
-
-**Why Kokoro:** it was the one Hindi voice we found with an open licence and no access form. MMS Hindi and two of the
-Piper voices are for non-commercial use only, a third has a licence of its own, and Indic Parler-TTS, IndicF5 and VITS
-Rasa ask for an account to be approved. Kokoro gets its sounds from espeak-ng, which is GPL-3.0: we install it, we don't
-copy it into this repository. Its own page rates the Hindi voices "C", so the listening test matters.
-
-## Run it
+## Run locally
 
 From this folder, with the virtual environment active:
 
@@ -227,109 +322,48 @@ python -m api.metrics --html       # outputs/dashboard.html
 The API, Docker, the Space and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md). What to do when something breaks is in the
 [runbook](docs/RUNBOOK.md).
 
-## Results
+For the pilot there are [a kit](docs/pilot/README.md) and [a runbook](docs/RUNBOOK.md).
 
-**Golden and blind are reported apart.** Golden helped us build, so it is too good. Golden was measured again on 2026-12-26
-on a laptop (RTX 3050 Ti, 4 GB), with `python -m src.evaluate golden --index both`.
+## Project structure
 
-| # | Criterion | Target | Golden, private index | Golden, **public index (the Space)** | Blind |
-|---|---|---|---|---|---|
-| 1 | Intent accuracy | ≥ 0.90 | **0.903**, met | **0.903**, met | not written yet |
-| 2 | Intent accuracy, Hinglish | ≥ 0.85 | **0.889**, met | **0.889**, met | not written yet |
-| 3 | Recall@5 | ≥ 0.90 | **0.969**, met (Day 9) | not measured | |
-| 4 | Citation accuracy | ≥ 0.85 | **0.875**, met | **0.312, not met**. 10 of the 12 questions that have a section | not written yet |
-| 5 | Right refusals; every unsafe case | ≥ 0.95 | **1.000**; unsafe 10 of 10, met | **1.000**; unsafe 10 of 10, met | not written yet |
-| 6 | Scheme questions refused | ≤ 0.10 | **0.062**, met | **0.562, not met**: 20 of 32 questions have no section there | not written yet |
+```text
+09-kisan-mitra/
+├── api/                      # gateway: keys, limits, masked logs, times
+├── app/                      # the Gradio Space, and the upload script
+├── bot/                      # Telegram bot
+├── data/                     # intents, scheme sections and sources
+├── docs/                     # runbook, known issues, pilot kit
+├── notebooks/                # evaluation of the engine
+├── src/                      # engine and speech
+├── tests/                    # fast tests and the golden set
+├── DEPLOYMENT.md             # API, Docker, Space and rollback
+├── docker-compose.test.yml   # the same, with a stand-in for Telegram
+├── docker-compose.yml        # gateway and bot together
+├── env.example               # the settings, without values
+├── README.md                 # this page
+├── requirements-models.txt   # what the models need
+├── requirements.txt          # pinned dependencies
+└── screenshot.png            # the picture above
+```
 
-| # | Criterion | Target | So far | |
-|---|---|---|---|---|
-| 7 | Leaf check right when it names a disease | ≥ 0.60 | **0.578** and 0.470 on the two halves of the photos | **not met**, so it names none |
-| 8 | Voice questions understood | ≥ 8 of 10 | no voice notes recorded yet | open |
-| 9 | Hindi voice is clear | ≥ 4.0 | samples are made, nobody has scored them | open |
-| 10 | Voice in to voice out, on the Space | median ≤ 12 s, p95 ≤ 20 s | median **6.3 s**, p95 **49.3 s**. 16 questions by a synthetic voice, through the gateway | median met, **p95 not met** |
-| 11, 12 | Pilot | ≥ 80%, ≥ 4.0 | the [kit](docs/pilot/README.md) is ready; **no farmer has tested it** | paused |
+## Team
 
-**Speed on the Space** (2026-12-26, seconds): speech to text 0.4, search and language model 3.2, voice 0.9, queue and network
-2.0, each the median. The models are not the problem, the queue is: three of the 16 questions waited 11, 29 and 44 s for a GPU.
-The laptop needs 14 to 17 s, but always.
+The capstone is split by component.
 
-**What the public index costs.** Without the pointers, the engine answered at least 11 of the 20 golden questions that have no public
-section, from a section about something else. With them it answers 3. We chose the rule on the development questions (17 of 19
-refused, 11 of 12 others kept), not on golden. **Those 3 are still wrong answers with a real citation.**
+| Component | Owner | Builds on |
+|---|---|---|
+| Speech: Hindi voice in, Hindi voice out | [Raj Patil](https://github.com/rajpatil1390) | 07 Awaaz |
+| API: key authentication and rate limiting | [Raj Patil](https://github.com/rajpatil1390) | `api/` template |
+| Pilot metrics and dashboard | [Raj Patil](https://github.com/rajpatil1390) | `src/common` |
+| Answer engine: retrieval, sources, crop photo check | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) | 02 Fasal Doctor, 06 Samvidhan Saathi |
+| Telegram bot channel | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) | 05 Bhasha Bodh for routing |
+| PII redaction | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) | `src/common` |
+| Pilot kit and runbook (the pilot itself is not done) | Both | `docs/` templates |
 
-**Scheme names in speech.** Whisper now gets the scheme names as a prompt, and near misses are repaired after it. On 16 of our
-training sentences, spoken by a synthetic voice, the right scheme was found in 7 before, in 15 with either of the two, and in 16
-with both. That is a check while building, **not a result**: it counts once it is measured on the blind set and our voice notes,
-and neither exists yet.
+Every change is reviewed by the other person in a pull request. [How we work](../CONTRIBUTING.md).
 
-**How far to trust this:**
+## Credits
 
-- **The golden set is small and not untouched.** One case more or less is 3 points of citation accuracy. We ran an earlier
-  prompt on it, saw wrong answers, and changed the design because of them. New questions will do worse.
-- **A right citation is not a right answer.** In a first reading of the 29 answers that were sent, 27 say what
-  their section says, one promises too much (g16), and one leaves out the bank account and repeats an exception that
-  ended in 2020 (g35). Both of us still have to repeat this reading.
-- We wrote the questions ourselves. Farmers will ask differently.
-**What we chose, and why**
-
-- **Intent: e5 with rules, not MuRIL.** Cross-validated on the training sentences, without the rules: tf-idf 0.637, e5
-  0.792, MuRIL 0.792, MuRIL starting from our Bhasha Bodh 0.743. With the rules, e5 gets 0.888. On golden, MuRIL from
-  Bhasha Bodh gets one question more. e5 costs no extra memory, because the search uses the same model.
-- **A Hindi version of each section.** With the English law alone, the model cited the right section and still told
-  farmers with less than a hectare that they get no card. With our Hindi next to it, right citations on the
-  development questions were 27 of 31, against 15 of 31 for the variant that had to copy a quote first.
-- **Voice `hf_beta`** speaks about 100 words a minute. Our own speech model misheard 14% of its letters, about the same
-  as for the other three voices; part of that is how the listener spells numbers. That is no replacement for listening.
-
-## Teach-back
-
-Each of us explains the part the **other** person built, in our own words and without notes. If it
-doesn't make sense yet, we go through the code together and write it again.
-
-### Raj explains the answer engine and the Telegram bot
-
-1. **Problem:** We built a Telegram prototype so farmers could ask about government schemes in Hindi or send a
-   leaf photo.
-2. **How it works:** Bhavesh's bot sends the farmer's message to our server. The answer engine checks whether
-   it can safely help. For scheme questions, it finds relevant information and includes the source in its
-   reply.
-3. **What I learned:** The engine passed all 10 safety tests, but messages did not reach the server during our
-   Telegram trial. We paused the farmer pilot.
-4. **Next time:** I'd check the connection when the bot starts and test a real text and voice message before
-   inviting farmers.
-
-### Bhavesh explains the speech models and the API
-
-1. **Problem:** We built a Telegram prototype so farmers could ask about government schemes in Hindi or send a
-   leaf photo.
-2. **How it works:** Raj's server receives a voice note from the bot. Whisper turns the Hindi speech into
-   text. Once the answer is ready, Kokoro reads it aloud and the server sends back both text and audio.
-3. **What I learned:** Half of the 16 sample voice tests took about 6.3 seconds or less, but some took much
-   longer. We still need feedback from farmers.
-4. **Next time:** I'd make the bot tell users when the server is offline so they don't keep waiting.
-
-### What surprised us
-
-TODO
-
-## Deployment report
-
-A first version, without a pilot (2026-12-26, updated on 2026-12-27).
-
-- **What runs:** the Space with all models in one GPU call; the gateway with keys, limits, masked logs and times; the Telegram
-  bot; a dashboard. `docker build` and `docker compose up` pass, and a stand-in for Telegram got its answers in text, by voice
-  and for a photo from the real Space: [the log](docs/reports/2026-12-26-compose.txt).
-- **What failed:** the bot with the real Telegram, on 2026-12-27. Every message got the general error text, because the bot
-  didn't reach the gateway: [known issues](docs/KNOWN_ISSUES.md). Only the stand-in for Telegram has had right answers.
-- **Gaps:** the blind set isn't written; no recorded voice notes; nobody has listened to the voice; the leaf check can't name
-  a disease; most sections may not be published yet; long waits on the Space; the Hindi hasn't been read by anybody from farming.
-- **Next steps,** in the [new repository](https://github.com/kisan-mitra-ai/kisan-mitra): fix the bot; write the blind set **before** reading more of the engine; ask
-  the ministry for permission; decide between the Space and `--local --private` for the pilot; then the pilot.
-
-## Customer conversation
-
-How we would explain this to a client who isn't technical, in about two minutes (roughly 250 words).
-Cover what it does, how often it gets things wrong, what it must not be used for, and what we need
-from them. No jargon.
-
-> TODO
+- **Official texts:** Press Information Bureau and Reserve Bank of India, with the source named. The other schemes are linked, not copied.
+- **Models:** see [Models](#models). Speech and leaf models are our own, from projects [07](../07-awaaz/README.md) and [02](../02-fasal-doctor/README.md).
+- **Curriculum:** Microsoft's [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) (MIT). Lessons behind this project: 24 AI ethics, plus the lessons behind projects 02, 05, 06 and 07.
