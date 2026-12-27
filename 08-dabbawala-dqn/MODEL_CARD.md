@@ -9,6 +9,20 @@ tags:
   - onnx
   - india
   - ai-journey
+model-index:
+  - name: dabbawala-dqn
+    results:
+      - task:
+          type: reinforcement-learning
+          name: Reinforcement learning
+        dataset:
+          name: "Simulated city, 500 test days, moving jams, monsoon 0.1, average over 3, 5 and 8 tiffins, mean of three training seeds"
+          type: dabbawala-env
+          split: test
+        metrics:
+          - type: "mean_delivery_minutes"
+            value: 43.8
+            name: "Average delivery time in minutes (lower is better)"
 ---
 
 # Dabbawala DQN
@@ -25,7 +39,7 @@ challenger of [Dabbawala DQN](https://github.com/bhaveshvinodpatil20/ai-journey/
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | Two small MLPs, shared by all tiffins. The first turns each tiffin into 96 numbers. The second sees them together with the mean and the maximum over all tiffins, and gives one value |
 | Size | 50,689 parameters. `model.safetensors` 204 kB, `model.onnx` 210 kB |
 | Input | `seen`: 89 numbers for each day. 17 about the day (his place, the clock, the rain, the tiffins left, the place and direction of three jams), then 9 for each of 8 tiffins |

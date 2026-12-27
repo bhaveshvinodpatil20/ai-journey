@@ -14,6 +14,37 @@ tags:
   - onnx
   - india
   - ai-journey
+model-index:
+  - name: sadak-suraksha-rtdetr
+    results:
+      - task:
+          type: object-detection
+          name: Object detection
+        dataset:
+          name: "RDD2022, India, test split"
+          type: rdd2022-india
+          split: test
+        metrics:
+          - type: "mAP@0.5"
+            value: 0.179
+            name: "mAP@0.5"
+          - type: "mAP@0.5:0.95"
+            value: 0.073
+            name: "mAP@0.5:0.95"
+      - task:
+          type: object-detection
+          name: Object detection
+        dataset:
+          name: "RDD2022, five other countries, test split"
+          type: rdd2022-other
+          split: test
+        metrics:
+          - type: "mAP@0.5"
+            value: 0.427
+            name: "mAP@0.5"
+          - type: "mAP@0.5:0.95"
+            value: 0.211
+            name: "mAP@0.5:0.95"
 ---
 
 # Sadak Suraksha: RT-DETRv2
@@ -30,7 +61,7 @@ the [demo](https://huggingface.co/spaces/ai-journey-india/sadak-suraksha).
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | [RT-DETRv2 with an R18 backbone](https://huggingface.co/PekingU/rtdetr_v2_r18vd) (Apache-2.0), with new class layers |
 | Size | 80.5 MB, 20,077,024 parameters |
 | Input | One RGB photo, stretched to 512 x 512, values from 0 to 1 |

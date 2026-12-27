@@ -1,5 +1,6 @@
 ---
 title: Awaaz
+emoji: 🎙️
 colorFrom: yellow
 colorTo: green
 sdk: gradio
@@ -12,6 +13,7 @@ short_description: Turns spoken Hindi into text
 models:
   - ai-journey-india/awaaz-whisper-small-hi
   - openai/whisper-base
+thumbnail: https://huggingface.co/spaces/ai-journey-india/README/resolve/main/assets/awaaz.png
 ---
 
 Speak Hindi, or upload a recording, and read it in Devanagari. An English translation is optional.

@@ -1,5 +1,6 @@
 ---
 title: Bhasha Bodh
+emoji: 💬
 colorFrom: yellow
 colorTo: green
 sdk: static
@@ -12,6 +13,7 @@ models:
   - ai-journey-india/bhasha-bodh-muril
 datasets:
   - AmazonScience/massive
+thumbnail: https://huggingface.co/spaces/ai-journey-india/README/resolve/main/assets/bhasha-bodh.png
 ---
 
 Type a request in Hindi, and the page names the three things you most likely want: an alarm, the weather, a song, or one of 57
@@ -27,5 +29,5 @@ others, in English and Hindi. With the larger model you can also write Hinglish:
 - **Training data:** the Hindi part of [MASSIVE](https://huggingface.co/datasets/AmazonScience/massive) by FitzGerald and
   others at Amazon (2022), CC BY 4.0. Our own code is MIT.
 
-Built by Raj and Bhavesh Patil as part of
+Built by [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) as part of
 [ai-journey](https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/05-bhasha-bodh).
