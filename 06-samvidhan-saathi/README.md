@@ -207,24 +207,13 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ### Raj explains BM25 and the inverted index
 
-> **Draft: rewrite in your own words.** Raj still has to do this without notes.
-
-Bhavesh's search works like the index at the back of a textbook. Before anyone asks anything, it reads all 628 pieces of
-the Constitution once and writes down, for every word, which pieces it is in and how often. That list is the inverted
-index. A question then doesn't read the Constitution again: it only looks up its own few words.
-
-Every word of the question gives a piece some points, and the piece with the most points wins. Three things decide how
-many. A rare word is worth a lot: "untouchability" is in one piece, so finding it means a great deal, while "State" is in
-388 and means almost nothing. That is the idf. A word that a piece repeats is worth more, but each time a little less,
-so that five times "Governor" doesn't beat everything else. And a long piece is held back a bit, because it contains more
-words just by being long.
-
-The winner is quoted exactly as it stands, so the answer can't contain anything the Constitution doesn't say. When even
-the winner has few points, below 7, the app says it found nothing. Bhavesh chose that 7 on sixteen questions he made up.
-
-Its weakness is that it counts and doesn't understand. "Who appoints the Governor?" brought the Advocate-General first,
-because that Article says "Governor" and "appoint" and is short. "Lok Sabha" never finds "House of the People", and a
-question in Hindi finds nothing at all.
+1. **Problem:** We wanted people to find the right Article of the Indian Constitution using Hindi or English
+   questions.
+2. **How it works:** Bhavesh's search tool lists where each word appears. It gives more weight to uncommon
+   words that match the question. It shows the original text of the best match.
+3. **What I learned:** Searching English text by keywords found the right Article in the top five for 36 of 40
+   English questions and none of 15 Hindi questions.
+4. **Next time:** I'd add English translations for common Hindi search terms.
 
 ### Bhavesh explains embeddings and RAG
 
