@@ -140,24 +140,12 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ### Raj explains the GAN
 
-> **Draft: rewrite in your own words.** Raj still has to do this without notes.
-
-A GAN is a game between a forger and an inspector. The forger, our generator, takes 100 random numbers and draws a
-kolam. The inspector, the discriminator, gets real kolams and forged ones and has to say which is which. After every
-round both learn from their mistakes.
-
-The forger never sees a real kolam. All he gets is the inspector's verdict, but a detailed one: through the gradient
-he learns which pixels gave him away. So the inspector is really his teacher, and that is why the inspector must not
-be too good. If she is always sure, her answer is "wrong, wrong, wrong", and nobody can learn from that.
-
-In normal training the loss goes down and we are happy. Here the two losses pull against each other. The loss can't
-tell us whether the drawings are good. We have to look at them, or better, check them against rules.
-
-The famous trap is mode collapse. The forger finds one kolam that gets past the inspector and draws it again and again.
-Every single picture is fine, but ask for a thousand and you get the same one a thousand times. Ours did
-that: after four epochs nearly every drawing was a correct kolam, and it was always the same one. Bhavesh then showed the
-inspector how much the drawings of a batch differ, and every drawing with its quarter turns. That helped, but not
-completely: of 1,000 drawings only 25 were correct and different.
+1. **Problem:** We wanted to create new kolam patterns with closed loops and symmetry.
+2. **How it works:** Bhavesh's GAN has two parts. One draws patterns and the other tries to tell them apart
+   from real examples. The first part learns from that feedback.
+3. **What I learned:** The GAN often repeated itself. Out of 1,000 attempts, it made only 25 different valid
+   designs.
+4. **Next time:** I'd count how many designs are both correct and different in each training run.
 
 ### Bhavesh explains the VAE
 

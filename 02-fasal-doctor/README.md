@@ -142,24 +142,12 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ### Raj explains the CNN from scratch
 
-> **Draft: rewrite in your own words.** Raj still has to do this without notes.
-
-A photo is a grid of numbers. The CNN slides a small window, 3 x 3 pixels, over the whole grid and asks one
-question everywhere, for example "is there a dark dot here?" That question is a filter, and the nine numbers in it
-are learned, not written by us. The answers make a new picture that shows where the pattern was found. Because the
-same filter goes everywhere, a spot is found in any corner of the leaf.
-
-After two rounds of filters, pooling keeps only the strongest answer in each 2 x 2 square. The picture shrinks, so
-the next filters see a bigger piece of the leaf: first edges, then spots, then patterns of many spots. We do this
-four times, until only 8 x 8 squares are left, but with 256 different patterns in each. Then we take the average of
-each pattern, and one last layer turns the 256 averages into 19 scores.
-
-Batch norm sits between the steps. It pulls the numbers back to a normal size after every layer, so that the next
-layer doesn't have to keep adjusting. Dropout hides some of the 256 averages during training, so that the network
-can't lean on only one of them.
-
-It starts with random filters, so everything it knows comes from our photos. That is also its weakness: it has only
-ever seen leaves on a plain table, and in a real field it is nearly lost.
+1. **Problem:** We wanted to spot possible plant diseases from leaf photos.
+2. **How it works:** Bhavesh trained a CNN from scratch. It learned to spot edges and patches on leaves. It
+   used those patterns to choose one of 19 labels.
+3. **What I learned:** Accuracy dropped from 96.15% in the lab to 17.5% on field photos. Real farm conditions
+   mattered.
+4. **Next time:** I'd collect photos from several farms and keep some farms for testing only.
 
 ### Bhavesh explains transfer learning and Grad-CAM
 

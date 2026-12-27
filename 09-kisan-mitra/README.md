@@ -286,7 +286,18 @@ and neither exists yet.
 Each of us explains the part the **other** person built, in our own words and without notes. If it
 doesn't make sense yet, we go through the code together and write it again.
 
-- **Raj explains the answer engine and the Telegram bot:** TODO
+### Raj explains the answer engine and the Telegram bot
+
+1. **Problem:** We built a Telegram prototype so farmers could ask about government schemes in Hindi or send a
+   leaf photo.
+2. **How it works:** Bhavesh's bot sends the farmer's message to our server. The answer engine checks whether
+   it can safely help. For scheme questions, it finds relevant information and includes the source in its
+   reply.
+3. **What I learned:** The engine passed all 10 safety tests, but messages did not reach the server during our
+   Telegram trial. We paused the farmer pilot.
+4. **Next time:** I'd check the connection when the bot starts and test a real text and voice message before
+   inviting farmers.
+
 - **Bhavesh explains the speech models and the API:** TODO
 - **What surprised us:** TODO
 

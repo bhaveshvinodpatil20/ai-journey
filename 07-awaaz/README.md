@@ -149,25 +149,12 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ### Raj explains LoRA
 
-> **Draft: rewrite in your own words.** Raj still has to do this without notes.
-
-Bhavesh wanted Whisper small to learn Hindi. The obvious way is to change all of its 242 million numbers, but our laptop has no room
-for that, and with two thousand clips the model would learn the clips instead of the language.
-
-So he froze the whole model. Nothing in it changes. Next to some of its big tables of numbers he put two thin ones. A big table
-has 768 rows and 768 columns, about 590,000 numbers. The thin ones are 768 by 32 and 32 by 768, together 49,000. If you multiply
-the two, you get a full-size table again, and that is added to the big one. So a small add-on can still touch every place of the
-big table. What it can't do is change each place freely: it only has 32 directions to push in. That is the "low rank" in the name.
-
-Why is that enough? Whisper already knows how to listen and how to write. It even heard our Hindi correctly, only the spelling
-was wrong. It needs a push in the right direction, not a new education. In all, 3.5 million numbers are trained, 1.4%.
-
-One of the two thin tables starts with only zeros. So at the first step the add-on does nothing, and the model is exactly the old
-Whisper. Then it moves away from there bit by bit.
-
-At the end there are two ways to use it. Keep the add-on as its own 14 MB file and clip it onto Whisper. Or add it into the big
-tables once and for all, which is called merging. Then it is a normal Whisper again, just as fast, and nobody needs to know how it was
-trained. The app uses that one.
+1. **Problem:** We wanted to turn spoken Hindi into written Hindi on a laptop with limited memory.
+2. **How it works:** Bhavesh kept Whisper's original settings fixed. He used LoRA to train small additions to
+   the model. Only about 1.4% of the model's parameters needed training.
+3. **What I learned:** On the Hindi test set, the word error rate fell from 80.6% to 26.1%. We still need to
+   test everyday voice notes.
+4. **Next time:** I'd test recordings with different accents and background noise.
 
 ### Bhavesh explains Whisper's encoder-decoder
 
