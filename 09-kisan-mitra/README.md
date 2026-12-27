@@ -308,7 +308,9 @@ doesn't make sense yet, we go through the code together and write it again.
    longer. We still need feedback from farmers.
 4. **Next time:** I'd make the bot tell users when the server is offline so they don't keep waiting.
 
-- **What surprised us:** TODO
+### What surprised us
+
+TODO
 
 ## Deployment report
 

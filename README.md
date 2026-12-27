@@ -91,19 +91,19 @@ With an NVIDIA GPU, install the CUDA build of PyTorch first:
 - **Review.** Every change goes through a pull request, with an approval from the other person and green checks.
 - **Teach-back.** Each of us explains the part that the other one built, in our own words.
 
-**Teach-backs still open:** the texts in these projects are drafts until both of us have rewritten our part without notes.
+**Teach-backs:** both of us have now written our part in every project.
 
 | Project | Raj | Bhavesh |
 |---|---|---|
-| [01 Akshar](01-akshar/README.md#teach-back) | draft | draft |
-| [02 Fasal Doctor](02-fasal-doctor/README.md#teach-back) | draft | draft |
-| [03 Kolam Kala](03-kolam-kala/README.md#teach-back) | draft | draft |
-| [04 Sadak Suraksha](04-sadak-suraksha/README.md#teach-back) | draft | draft |
-| [05 Bhasha Bodh](05-bhasha-bodh/README.md#teach-back) | draft | draft |
-| [06 Samvidhan Saathi](06-samvidhan-saathi/README.md#teach-back) | draft | draft |
-| [07 Awaaz](07-awaaz/README.md#teach-back) | draft | draft |
-| [08 Dabbawala DQN](08-dabbawala-dqn/README.md#teach-back) | draft | draft |
-| [09 Kisan Mitra](09-kisan-mitra/README.md#teach-back) | not written | not written |
+| [01 Akshar](01-akshar/README.md#teach-back) | written | written |
+| [02 Fasal Doctor](02-fasal-doctor/README.md#teach-back) | written | written |
+| [03 Kolam Kala](03-kolam-kala/README.md#teach-back) | written | written |
+| [04 Sadak Suraksha](04-sadak-suraksha/README.md#teach-back) | written | written |
+| [05 Bhasha Bodh](05-bhasha-bodh/README.md#teach-back) | written | written |
+| [06 Samvidhan Saathi](06-samvidhan-saathi/README.md#teach-back) | written | written |
+| [07 Awaaz](07-awaaz/README.md#teach-back) | written | written |
+| [08 Dabbawala DQN](08-dabbawala-dqn/README.md#teach-back) | written | written |
+| [09 Kisan Mitra](09-kisan-mitra/README.md#teach-back) | written | written |
 
 The rules are in [CONTRIBUTING.md](CONTRIBUTING.md). Our models, datasets and demos live in
 the [ai-journey-india](https://huggingface.co/ai-journey-india) organisation on Hugging Face.
