@@ -9,6 +9,29 @@ tags:
   - generative-art
   - india
   - ai-journey
+model-index:
+  - name: kolam-kala-dcgan
+    results:
+      - task:
+          type: unconditional-image-generation
+          name: Image generation
+        dataset:
+          name: "1,000 random samples checked against the drawing rules"
+          type: generated-kolams
+          split: generated
+        metrics:
+          - type: "valid_share"
+            value: 0.140
+            name: "Drawings that follow every rule"
+          - type: "valid_and_different"
+            value: 25
+            name: "Valid and different, of 1,000"
+          - type: "valid_different_new"
+            value: 20
+            name: "Valid, different and new, of 1,000"
+          - type: "kid_x1000"
+            value: 188.1
+            name: "KID x 1000 (lower is better)"
 ---
 
 # Kolam Kala: a DCGAN
@@ -26,7 +49,7 @@ in the [demo](https://huggingface.co/spaces/ai-journey-india/kolam-kala).
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | The generator of the DCGAN paper ([Radford, Metz and Chintala, 2015](https://arxiv.org/abs/1511.06434)): five transposed convolutions with batch norm |
 | Size | 4.4 MB, 1,099,201 parameters |
 | Input | 100 random numbers from a standard normal distribution |

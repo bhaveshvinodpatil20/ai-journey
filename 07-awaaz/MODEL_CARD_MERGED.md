@@ -17,6 +17,23 @@ tags:
   - hindi
   - india
   - ai-journey
+model-index:
+  - name: awaaz-whisper-small-hi
+    results:
+      - task:
+          type: automatic-speech-recognition
+          name: Speech recognition
+        dataset:
+          name: "FLEURS, hi_in, test split (our Hindi normaliser)"
+          type: google/fleurs
+          split: test
+        metrics:
+          - type: "wer"
+            value: 0.261
+            name: "Word error rate"
+          - type: "cer"
+            value: 0.092
+            name: "Character error rate"
 ---
 
 # Awaaz: Whisper small for Hindi
@@ -34,7 +51,7 @@ Hindi with LoRA, with the LoRA weights already added in, so it loads like any ot
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | Whisper small: an encoder that listens and a decoder that writes, 12 layers each. LoRA with rank 32 and alpha 64 next to the query and value matrices of every attention layer |
 | Size | 242 million parameters, 484 MB in fp16 |
 | Input | Up to 30 seconds of speech, 16 kHz, one channel |
