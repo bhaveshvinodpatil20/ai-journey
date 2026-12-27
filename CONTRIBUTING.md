@@ -28,12 +28,6 @@ A baseline with several steps counts as one track: every step goes in the evalua
 meets the challenger. **Stretch goals** start only when the rest of the project is finished. The capstone
 split is in [its README](09-kisan-mitra/README.md).
 
-### Teach-back
-
-Every project README has a **Teach-back** section. Each of us explains the part the *other* person
-built, in our own words and without notes. If the explanation has holes, we go through the code
-together and write it again. A project isn't finished until both teach-backs are in.
-
 ## What every project has
 
 - a **baseline vs challenger** comparison, with one notebook for each model
@@ -41,8 +35,7 @@ together and write it again. A project isn't finished until both teach-backs are
 - the models on the **Hugging Face Hub**, each with a **model card**
 - a **demo** in `app/`, public on Hugging Face Spaces: a static page if the model fits in a browser, otherwise a Gradio
   app ([where each demo runs](docs/deploy-options.md))
-- a **README** with the data, the licences, the results and what we learned
-- a **teach-back** from each of us
+- a **README** in the shared structure: highlights, how it works, results, limitations, data and licences, how to run it, team
 
 Decisions that would be hard to undo get a short record in [`docs/adr`](docs/adr).
 
@@ -59,8 +52,7 @@ built before we decided this and keeps what it has.
    that we can roll back.
 4. **Guard:** keep a golden set in `tests/golden/`, and run it against every version we ship.
 5. **Measure:** check quality, speed and size against the criteria, and test it with real users.
-6. **Report:** write the deployment report, including what we missed, and the customer conversation: the
-   two-minute explanation for a client who isn't technical.
+6. **Report:** write the deployment report, including what we missed.
 
 ## Branches, commits and pull requests
 
@@ -108,7 +100,7 @@ hf repos tag create ai-journey-india/MODEL v0.1.0
 ```
 
 **Demos:** small models run in the visitor's browser, on a free static Space in the organisation.
-[04 Sadak Suraksha](04-sadak-suraksha/README.md#run-it) shows how. Models that are too large for that get a Gradio Space with
+[04 Sadak Suraksha](04-sadak-suraksha/README.md#run-locally) shows how. Models that are too large for that get a Gradio Space with
 a shared GPU on Raj's or Bhavesh's account. [docs/deploy-options.md](docs/deploy-options.md) has the list, the limits and the reasons.
 
 ## Data and licences
@@ -153,17 +145,3 @@ Measured on our laptop (RTX 3050 Ti, 4 GB) with fp16 training at 224 px:
 | EfficientNet-B0 | 64 | 32 |
 
 Batches near the limit were no faster than small ones, so there is no reason to push it.
-
-## Summary report
-
-Every task ends with a summary report, posted on its pull request or issue:
-
-```markdown
-## SUMMARY REPORT
-**Task:** what we set out to do
-**Done:** what changed, with links to the pull request, model and demo
-**Numbers:** the results table (for the capstone: against the success criteria)
-**Checks:** what we ran, and what we did not
-**Problems:** what broke or is still open
-**Next:** the next step, and who takes it
-```
