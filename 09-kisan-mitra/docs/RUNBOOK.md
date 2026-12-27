@@ -1,6 +1,6 @@
 # Runbook: Kisan Mitra
 
-**Draft of 2026-12-26.** Short on purpose, for use under stress. All commands run in `09-kisan-mitra`, with the virtual
+**Version of 2026-12-26.** Short on purpose, for use under stress. All commands run in `09-kisan-mitra`, with the virtual
 environment active.
 
 ## At a glance
