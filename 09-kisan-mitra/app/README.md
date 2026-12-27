@@ -18,6 +18,9 @@ models:
   - cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
 ---
 
+> **Prototype v0.1.** No farmer has tested it yet, and it has only been measured on questions that we wrote ourselves.
+> Development continues at [github.com/kisan-mitra-ai/kisan-mitra](https://github.com/kisan-mitra-ai/kisan-mitra).
+
 Ask a question about a government scheme for farmers aloud in Hindi, and hear the answer in Hindi. The answer names the
 section of the official page that it comes from.
 
