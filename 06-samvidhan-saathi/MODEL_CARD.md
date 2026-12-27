@@ -13,6 +13,43 @@ tags:
   - legal
 datasets:
   - GSMS-B/constitution-of-india-json
+model-index:
+  - name: samvidhan-saathi-index
+    results:
+      - task:
+          type: question-answering
+          name: Retrieval of the right Article
+        dataset:
+          name: "40 English questions written by the authors; the index with BM25, merged and reranked"
+          type: samvidhan-qa-en
+          split: test
+        metrics:
+          - type: "recall_at_1"
+            value: 0.78
+            name: "Recall@1"
+          - type: "recall_at_5"
+            value: 0.93
+            name: "Recall@5"
+          - type: "mrr"
+            value: 0.83
+            name: "MRR"
+      - task:
+          type: question-answering
+          name: Retrieval of the right Article
+        dataset:
+          name: "15 Hindi questions written by the authors; the index with BM25, merged and reranked"
+          type: samvidhan-qa-hi
+          split: test
+        metrics:
+          - type: "recall_at_1"
+            value: 0.67
+            name: "Recall@1"
+          - type: "recall_at_5"
+            value: 0.73
+            name: "Recall@5"
+          - type: "mrr"
+            value: 0.70
+            name: "MRR"
 ---
 
 # Samvidhan Saathi: search index for the Constitution of India

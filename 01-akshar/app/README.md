@@ -1,5 +1,6 @@
 ---
 title: Akshar
+emoji: ✍️
 colorFrom: yellow
 colorTo: green
 sdk: gradio
@@ -8,8 +9,10 @@ python_version: "3.12"
 app_file: app/app.py
 pinned: false
 license: mit
+short_description: Reads one handwritten Devanagari letter or digit
 models:
   - ai-journey-india/akshar-cnn
+thumbnail: https://huggingface.co/spaces/ai-journey-india/README/resolve/main/assets/akshar.png
 ---
 
 Draw or photograph one handwritten Devanagari consonant or digit and see the three most likely readings.
@@ -17,7 +20,7 @@ Draw or photograph one handwritten Devanagari consonant or digit and see the thr
 This Gradio app runs on your own computer. The public demo is the static page in `web/`, because a
 Gradio Space needs a paid plan. The settings above are for the day we have one.
 
-Built by Raj and Bhavesh Patil as part of
+Built by [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) as part of
 [ai-journey](https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/01-akshar).
 
 - Model: [akshar-cnn](https://huggingface.co/ai-journey-india/akshar-cnn), 99.5% accurate on 13,800 test

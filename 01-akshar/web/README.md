@@ -1,5 +1,6 @@
 ---
 title: Akshar
+emoji: ✍️
 colorFrom: yellow
 colorTo: green
 sdk: static
@@ -9,6 +10,7 @@ license: mit
 short_description: Reads one handwritten Devanagari letter or digit
 models:
   - ai-journey-india/akshar-cnn
+thumbnail: https://huggingface.co/spaces/ai-journey-india/README/resolve/main/assets/akshar.png
 ---
 
 Draw or photograph one handwritten Devanagari consonant or digit and see the three most likely readings.
@@ -21,5 +23,5 @@ Draw or photograph one handwritten Devanagari consonant or digit and see the thr
 - **Training data:** UCI Devanagari Handwritten Character Dataset by Shailesh Acharya and Prashnna
   Gyawali (2015), CC BY 4.0. The example pictures come from it too.
 
-Built by Raj and Bhavesh Patil as part of
+Built by [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) as part of
 [ai-journey](https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/01-akshar).
