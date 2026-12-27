@@ -1,0 +1,6 @@
+# Only for building the handbook. Also needs an installed Edge or Chrome.
+numpy
+pillow
+playwright==1.65.3
+pypdfium2==5.15.2
+qrcode==8.2
