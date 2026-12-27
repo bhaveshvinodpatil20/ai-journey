@@ -1,14 +1,70 @@
 # 07 · Awaaz: Hindi speech to text
 
-Speak Hindi and read it in Devanagari.
+> Speak Hindi and read it in Devanagari: Whisper, fine-tuned with LoRA on a 4 GB laptop GPU.
 
-**Status:** published, `v0.1.0` · **Demo:** [try it](https://huggingface.co/spaces/Bhavesh2039/awaaz) · **Models:** [Whisper small for Hindi](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi) · [only the LoRA adapter](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi-lora)
+[![Live demo: Hugging Face Space](https://img.shields.io/badge/Live_demo-Hugging_Face_Space-2ea44f?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/Bhavesh2039/awaaz)
+[![Model: Whisper small, Hindi](https://img.shields.io/badge/Model-Whisper_small,_Hindi-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi)
+[![Model: LoRA adapter](https://img.shields.io/badge/Model-LoRA_adapter-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/awaaz-whisper-small-hi-lora)
+[![CI](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](../LICENSE)
+[![Weights: Apache-2.0](https://img.shields.io/badge/Weights-Apache--2.0-lightgrey)](#data-and-licence)
 
-**Baseline and demo app:** Raj · **Challenger, evaluation and README:** Bhavesh
+**▶ [Try the live demo](https://huggingface.co/spaces/Bhavesh2039/awaaz)** · version `v0.1.0`, published · part of [ai-journey](../README.md)
+
+[![Awaaz: a short Hindi recording written down in Devanagari](screenshot.png)](https://huggingface.co/spaces/Bhavesh2039/awaaz)
+
+*The live demo on a short clip of a synthetic voice.*
+
+## Highlights
+
+- **Word error rate from 0.806 to 0.261** on 418 test clips, with 6.7 hours of Hindi and 27 minutes of training on a laptop.
+- **Only 1.4% extra weights:** the LoRA adapter is 14 MB, next to a 484 MB model.
+- **A fair ruler for Hindi.** Whisper's usual normaliser replaces every matra with a space, so we wrote one that keeps them.
 
 > **The main lesson:** a little of the right data beats a lot of the wrong. Whisper has heard 680,000 hours of speech, but only 12
 > of them were Hindi written down as Hindi. Its small versions hear Hindi and write it in Latin letters. With 6.7 more hours and
 > 1.4% extra weights, trained in 27 minutes on a laptop, the word error rate falls from 0.81 to 0.26.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Recording<br/>up to 30 s"] --> S["Map of sounds<br/>over time"]
+    S --> W["Whisper small<br/>frozen"]
+    L["LoRA adapter, 14 MB<br/>trained on FLEURS Hindi"] --> W
+    W --> T["Text in Devanagari"]
+    T --> N["Normaliser that keeps<br/>every matra"]
+    N --> M["WER and CER"]
+```
+
+<details>
+<summary><b>Two models, one evaluation: baseline against challenger</b></summary>
+
+| | Baseline | Challenger |
+|---|---|---|
+| **Owner** | Raj | Bhavesh |
+| **Idea** | Whisper tiny and base, exactly as they are | Whisper small, fine-tuned on Hindi with LoRA |
+| **Notebook** | [01_whisper_baseline.ipynb](notebooks/01_whisper_baseline.ipynb) | [02_whisper_lora.ipynb](notebooks/02_whisper_lora.ipynb) |
+
+</details>
+
+<details>
+<summary><b>Counting mistakes in Hindi: why we wrote our own normaliser</b></summary>
+
+Whisper's own normaliser, which most people use for WER, replaces every vowel sign (matra) with a space. Then two different words
+can look the same, and one word becomes several:
+
+| Said | Written | Whisper's normaliser sees | WER, Whisper's | WER, ours |
+|---|---|---|---|---|
+| मेरी किताब | मेरा कातिब | म र क त ब, both times | 0.00 | 1.00 |
+| ज़मीन सूखी है। | जमीन सूखी है | an extra piece for the nukta | 0.33 | 0.00 |
+| १२ बजे आना | 12 बजे आना | different digits | 0.33 | 0.00 |
+
+Ours, [`src/normalize_hi.py`](src/normalize_hi.py), keeps every matra. It makes five things alike: punctuation and the danda (।),
+digits (१२ and 12, 1,000 and 1000), the optional nukta (ज़ and ज, but not ड़ and ड, which are different letters), spaces, and
+capital letters. So **our numbers can't be compared with papers** that use Whisper's.
+
+</details>
 
 ## Results
 
@@ -24,6 +80,9 @@ All on the same clips, with the same normaliser, on the same laptop (RTX 3050 Ti
 
 WER counts wrong, missing and extra words for each word that was said, CER the same with characters. Lower is better. Above 1
 means more mistakes than words. In brackets: where 95% of the scores fall when the 418 clips are drawn again at random.
+
+<details>
+<summary><b>How to read this, which one ships and why, and where it goes wrong</b></summary>
 
 | | Weights | Size in fp16 | Real-time factor, laptop GPU | On the Space (ZeroGPU) |
 |---|---|---|---|---|
@@ -58,22 +117,20 @@ without LoRA. The app also offers Whisper base, to show the difference.
 - **English translation** (Whisper's second task) didn't suffer much from learning only Hindi: chrF 0.33 against 0.35. But it was
   never good, and 3 in 100 end in a loop. The app calls it rough, and tries again when it sees a loop.
 
-## Counting mistakes in Hindi
+</details>
 
-Whisper's own normaliser, which most people use for WER, replaces every vowel sign (matra) with a space. Then two different words
-can look the same, and one word becomes several:
+## Limitations
 
-| Said | Written | Whisper's normaliser sees | WER, Whisper's | WER, ours |
-|---|---|---|---|---|
-| मेरी किताब | मेरा कातिब | म र क त ब, both times | 0.00 | 1.00 |
-| ज़मीन सूखी है। | जमीन सूखी है | an extra piece for the nukta | 0.33 | 0.00 |
-| १२ बजे आना | 12 बजे आना | different digits | 0.33 | 0.00 |
+- **Tested on read-aloud sentences only.** Our own voice notes are not recorded yet.
+- **Only 6 of 418 clips have no mistake at all.** Names (37% written exactly right) and English words (40%) are the hardest.
+- **Noise hurts:** WER goes from 0.23 to 0.55 when the noise is as loud as the voice.
+- **It can invent** a sentence that nobody said, so check the text before you use it.
+- **Our numbers can't be compared with papers** that use Whisper's normaliser.
 
-Ours, [`src/normalize_hi.py`](src/normalize_hi.py), keeps every matra. It makes five things alike: punctuation and the danda (।),
-digits (१२ and 12, 1,000 and 1000), the optional nukta (ज़ and ज, but not ड़ and ड, which are different letters), spaces, and
-capital letters. So **our numbers can't be compared with papers** that use Whisper's.
+## Lessons learned
 
-## What we learned
+<details>
+<summary><b>What we learned, and what we would do next</b></summary>
 
 - **Look at the output, not only at the score.** A WER of 1.9 says "useless". Reading the text says "it heard every word and wrote it
   in English letters".
@@ -89,24 +146,18 @@ capital letters. So **our numbers can't be compared with papers** that use Whisp
 **What we would do next:** record our voice notes and score them; add more hours with everyday speech and farm words
 ([IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices)); train with noise mixed in.
 
-## Baseline vs Challenger
+</details>
 
-| | Baseline | Challenger |
-|---|---|---|
-| **Owner** | Raj | Bhavesh |
-| **Idea** | Whisper tiny and base, exactly as they are | Whisper small, fine-tuned on Hindi with LoRA |
-| **Also does** | demo app | evaluation and this README |
-| **Notebook** | [01_whisper_baseline.ipynb](notebooks/01_whisper_baseline.ipynb) | [02_whisper_lora.ipynb](notebooks/02_whisper_lora.ipynb) |
-
-Lessons behind it: 16 RNNs · 17 Generative networks · 18 Transformers.
-
-## Data
+## Data and licence
 
 | Dataset | Licence | Used for | Rows used |
 |---|---|---|---|
 | [google/fleurs](https://huggingface.co/datasets/google/fleurs), `hi_in`, revision `70bb2e84` | CC BY 4.0 (checked 2026-12-23) | Training, choosing, test | the official splits: 2,115 of 2,120 for training (5 are longer than 30 s), 239 dev, 418 test |
 | [Our voice notes](tests/voice_notes/README.md), **recorded by us** | the recordings are private | Test only | 24 sentences planned, **none recorded yet** |
 | [`data/word_groups.csv`](data/word_groups.csv), picked by us from the FLEURS test | MIT, like our code | Error analysis | 125 names, 141 English words |
+
+<details>
+<summary><b>How we prepared and checked the data</b></summary>
 
 Several people read each sentence of FLEURS, but no sentence is in two splits (a test checks train and dev against test). Whisper
 itself is Apache-2.0.
@@ -116,7 +167,11 @@ the average scores are public. [How to record them, and how to check them](tests
 
 Raw files go in `data/raw/`, which git ignores.
 
-## Run it
+</details>
+
+The code is under the [MIT License](../LICENSE). The published weights are under Apache-2.0.
+
+## Run locally
 
 From this folder, with the virtual environment active:
 
@@ -126,6 +181,9 @@ pytest                             # fast tests, no weights or data needed
 python -m src.voice_notes          # which voice notes are ready, and what is wrong with the others
 python app/app.py                  # demo at http://localhost:7860, with the models from the Hub
 ```
+
+<details>
+<summary><b>More on running it and publishing a new version</b></summary>
 
 Set `MODEL_DIR` to a folder that `02_whisper_lora.ipynb` saved to try your own model in the app. WAV, FLAC, MP3 and OGG work as they
 are; other formats, such as M4A, need [ffmpeg](https://ffmpeg.org).
@@ -142,25 +200,35 @@ The same for the adapter, with `-lora` and `MODEL_CARD_LORA.md`. Then change the
 **The demo goes up by itself** when a change to `app/` is merged:
 [how](../docs/deploy-options.md#07-goes-up-by-itself).
 
-## Teach-back
+</details>
 
-Each of us explains the part the **other** person built, in our own words and without notes. If it
-doesn't make sense yet, we go through the code together and write it again.
+## Project structure
 
-### Raj explains LoRA
+```text
+07-awaaz/
+├── app/                      # the demo, a Gradio app
+├── data/                     # splits, labels and small tables
+├── notebooks/                # baseline, challenger and shared evaluation
+├── src/                      # model code shared by the notebooks and the app
+├── tests/                    # fast tests
+├── MODEL_CARD_LORA.md        # model card on the Hub
+├── MODEL_CARD_MERGED.md      # model card on the Hub
+├── README.md                 # this page
+├── requirements.txt          # pinned dependencies
+└── screenshot.png            # the picture above
+```
 
-1. **Problem:** We wanted to turn spoken Hindi into written Hindi on a laptop with limited memory.
-2. **How it works:** Bhavesh kept Whisper's original settings fixed. He used LoRA to train small additions to
-   the model. Only about 1.4% of the model's parameters needed training.
-3. **What I learned:** On the Hindi test set, the word error rate fell from 80.6% to 26.1%. We still need to
-   test everyday voice notes.
-4. **Next time:** I'd test recordings with different accents and background noise.
+## Team
 
-### Bhavesh explains Whisper's encoder-decoder
+| Part | Built by |
+|---|---|
+| Baseline and demo | [Raj Patil](https://github.com/rajpatil1390) |
+| Challenger, evaluation and write-up | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 
-1. **Problem:** We wanted to turn spoken Hindi into written Hindi on a laptop with limited memory.
-2. **How it works:** Raj's Whisper model turns audio into a map of sounds over time. It looks for speech
-   patterns in that map. It uses those patterns and the text so far to predict what comes next.
-3. **What I learned:** Sometimes the model wrote Hindi in English letters. Our test counted that as an error
-   even when the spoken word was right.
-4. **Next time:** I'd check the words and the writing system separately.
+Built as a pair: one shared notebook compares both models, and every change is reviewed by the other person in a pull request. [How we work](../CONTRIBUTING.md).
+
+## Credits
+
+- **Dataset:** [FLEURS](https://huggingface.co/datasets/google/fleurs) by Google, CC BY 4.0.
+- **Base model:** [Whisper small](https://huggingface.co/openai/whisper-small) by OpenAI, Apache-2.0.
+- **Curriculum:** Microsoft's [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) (MIT). Lessons behind this project: 16 RNNs · 17 Generative networks · 18 Transformers.

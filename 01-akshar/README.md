@@ -1,12 +1,56 @@
 # 01 · Akshar: handwritten Devanagari characters
 
-Reads one handwritten Devanagari consonant or digit and shows the three most likely answers.
+> Reads one handwritten Devanagari consonant or digit and shows the three most likely answers, inside the browser.
 
-**Status:** published, `v0.1.0` · **Demo:** [try it](https://huggingface.co/spaces/ai-journey-india/akshar) · **Models:** [CNN](https://huggingface.co/ai-journey-india/akshar-cnn), [MLP](https://huggingface.co/ai-journey-india/akshar-mlp-numpy)
+[![Live demo: Hugging Face Space](https://img.shields.io/badge/Live_demo-Hugging_Face_Space-2ea44f?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/ai-journey-india/akshar)
+[![Model: CNN](https://img.shields.io/badge/Model-CNN-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/akshar-cnn)
+[![Model: MLP in NumPy](https://img.shields.io/badge/Model-MLP_in_NumPy-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/akshar-mlp-numpy)
+[![CI](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](../LICENSE)
+[![Weights: MIT](https://img.shields.io/badge/Weights-MIT-lightgrey)](#data-and-licence)
 
-**Baseline and demo app:** Raj · **Challenger, evaluation and README:** Bhavesh
+**▶ [Try the live demo](https://huggingface.co/spaces/ai-journey-india/akshar)** · version `v0.1.0`, published · part of [ai-journey](../README.md)
 
-## Customer brief
+[![Akshar: a drawn letter bha, read as bha with over 99% confidence](screenshot.png)](https://huggingface.co/spaces/ai-journey-india/akshar)
+
+*The live demo reading a handwritten भ. The example image is from the UCI set (CC BY 4.0).*
+
+## Highlights
+
+- **99.48% accurate on 13,800 test images,** and macro-F1 0.9948 over all 46 classes. That is 72 mistakes, against 663 by the baseline.
+- **The baseline is written by hand:** forward pass, backpropagation and SGD in NumPy, with gradients checked numerically. It reaches 95.20%.
+- **It says when it is unsure.** Below 95% confidence the demo asks for a check by eye, which catches 59 of the 72 mistakes.
+
+## How it works
+
+```mermaid
+flowchart LR
+    I["Drawing or photo<br/>of one letter"] --> P["Preprocess<br/>crop, centre, scale"]
+    P --> C["CNN, 292,814 weights<br/>1.18 MB"]
+    C --> T["Three most likely letters"]
+    T --> Q{"At least 95% sure?"}
+    Q -->|yes| S["Show the answer"]
+    Q -->|no| E["Ask for a check by eye"]
+```
+
+<details>
+<summary><b>Two models, one evaluation: baseline against challenger</b></summary>
+
+| | Baseline | Challenger |
+|---|---|---|
+| **Owner** | Raj | Bhavesh |
+| **Idea** | an MLP written from scratch in NumPy: our own forward pass, backpropagation and SGD | a small CNN in PyTorch, with augmentation |
+| **Notebook** | [01_mlp_from_scratch.ipynb](notebooks/01_mlp_from_scratch.ipynb) | [02_cnn_pytorch.ipynb](notebooks/02_cnn_pytorch.ipynb) |
+
+Both models meet in one shared notebook, [03_evaluation.ipynb](notebooks/03_evaluation.ipynb): same test
+split, same metric, same machine.
+
+The baseline uses no PyTorch and no autograd, as in lessons 03 and 04. Its gradients are checked numerically before training.
+
+</details>
+
+<details>
+<summary><b>Customer brief</b></summary>
 
 | | |
 |---|---|
@@ -16,7 +60,10 @@ Reads one handwritten Devanagari consonant or digit and shows the three most lik
 | **Constraints** | Hindi first; a low-end Android phone with 2-3 GB of RAM; weak or patchy internet; no children's names or photos may be stored |
 | **Not in scope** | Vowels and matras (the dataset has none), whole words or sentences, giving marks, judging how neat a letter is |
 
-## Success criteria
+</details>
+
+<details>
+<summary><b>Success criteria, agreed before training</b></summary>
 
 Agreed and committed **before** the first training run. If a target changes later, we say why in the
 pull request.
@@ -32,58 +79,7 @@ pull request.
 | Phone | draw a letter in the Space on a phone-sized screen (375 px) and read the top 3 | works |
 | Usefulness | people who finish the task without help | 4 of 5 |
 
-## Baseline vs Challenger
-
-| | Baseline | Challenger |
-|---|---|---|
-| **Owner** | Raj | Bhavesh |
-| **Idea** | an MLP written from scratch in NumPy: our own forward pass, backpropagation and SGD | a small CNN in PyTorch, with augmentation |
-| **Also does** | demo app | evaluation and this README |
-| **Notebook** | [01_mlp_from_scratch.ipynb](notebooks/01_mlp_from_scratch.ipynb) | [02_cnn_pytorch.ipynb](notebooks/02_cnn_pytorch.ipynb) |
-
-Both models meet in one shared notebook, [03_evaluation.ipynb](notebooks/03_evaluation.ipynb): same test
-split, same metric, same machine.
-
-The baseline uses no PyTorch and no autograd, as in lessons 03 and 04. Its gradients are checked numerically before training.
-
-Lessons behind it: 03 Perceptron · 04 Own framework · 05 Frameworks · 07 ConvNets.
-
-## Data
-
-The UCI set by Shailesh Acharya and Prashnna Gyawali (2015, [doi:10.24432/C5XS53](https://doi.org/10.24432/C5XS53)) has 92,000 grayscale images: 36 consonants and 10 digits, but **no vowels**. Say so in the model card. Download it from UCI: the copies on the Hub are tagged `other` or have no licence. CC BY 4.0 asks us to credit the authors.
-
-| Dataset | Licence | Used for | Rows used |
-|---|---|---|---|
-| [UCI Devanagari Handwritten Character Dataset](https://archive.ics.uci.edu/dataset/389/devanagari+handwritten+character+dataset) | CC BY 4.0 (on its UCI page, checked 2026-12-16) | Training and test | 91,987 of 92,000 |
-
-`python -m src.data` downloads the images to `data/raw/`, which git ignores. The split is fixed and
-committed in [`data/splits.csv.gz`](data/splits.csv.gz), so both models see exactly the same images:
-
-| Split | Images | Per class | Where it comes from |
-|---|---|---|---|
-| Train | 68,987 | 1,487 to 1,500 | the authors' training set |
-| Validation | 9,200 | 200 | drawn from the authors' training set, class by class, seed 42 |
-| Test | 13,800 | 300 | the authors' own test set, untouched |
-| Left out | 13 | 0 to 13 | training images that are exact copies of a validation or test image |
-
-The set does not say who wrote which image, so the same person may appear in both training and test.
-
-## Run it
-
-From this folder, with the virtual environment active:
-
-```powershell
-pip install -e .. -r requirements.txt
-python -m src.data                 # download the dataset (80 MB), only needed for the notebooks
-pytest                             # fast tests, no weights needed
-$env:MODEL_REPO = "ai-journey-india/akshar-cnn"
-$env:MODEL_VERSION = "v0.1.0"
-python app/app.py                  # Gradio app at http://localhost:7860
-uvicorn api.main:app --reload      # API docs at http://localhost:8000/docs
-```
-
-The public demo is the static page in [`web/`](web). It runs the same CNN inside the browser. Docker, the
-Space and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
+</details>
 
 ## Results
 
@@ -106,34 +102,8 @@ Both models on the same 13,800 test images, measured in
 It is 6 ms slower, which nobody will notice. The MLP has to learn each stroke again for every position;
 the CNN slides one small filter over the whole picture.
 
-## Teach-back
-
-Each of us explains the part the **other** person built, in our own words and without notes. If it
-doesn't make sense yet, we go through the code together and write it again.
-
-### Raj explains the CNN
-
-1. **Problem:** We wanted a computer to read a handwritten Devanagari letter or digit.
-2. **How it works:** Bhavesh's CNN looks for small strokes in the image. It combines them into curves and
-   loops. Then it picks the best match from 46 options.
-3. **What I learned:** The CNN scored 99.48%, but the same writers may appear in training and testing.
-4. **Next time:** I'd test it on handwriting from new people.
-
-### Bhavesh explains backpropagation
-
-1. **Problem:** We wanted a computer to read a handwritten Devanagari letter or digit.
-2. **How it works:** Raj's model turns each image into a list of numbers. It guesses the character and
-   measures the error. It uses that error to adjust what it has learned.
-3. **What I learned:** The model scored 95.2% overall but only 89.3% on its hardest class.
-4. **Next time:** I'd add more examples of letters the model mixes up.
-
-### What we did not expect
-
-- The gradient check first reported a gap of 0.06 although the gradients were right. One nudge had pushed
-  a hidden unit across the corner of ReLU, where the slope is not defined. The check now skips those.
-- Some of the CNN's "mistakes" look like wrong labels in the dataset: three त्र images look like ब.
-
-## Deployment report
+<details>
+<summary><b>Deployment report: the result against each criterion</b></summary>
 
 The criteria are the ones we committed before training. None was changed.
 
@@ -167,28 +137,105 @@ The criteria are the ones we committed before training. None was changed.
 - **Next steps:** try it on a cheap Android phone; watch five people use it, a teacher among them;
   collect about 200 phone photos, with consent, as a second test set; then add the vowels.
 
-## Customer conversation
+</details>
 
-How we would explain this to a client who isn't technical, in about two minutes.
+## Limitations
 
-> You told us that checking handwriting takes hours every week. This tool helps with one small part of
-> that. You show it one letter, drawn on the screen or photographed up close, and it tells you which
-> letter it sees, with its second and third guess.
->
-> How good is it? We tested it on almost fourteen thousand letters it had never seen. It read about 199
-> out of every 200 correctly. But those were clean scans. Your photos will have shadows, ruled lines and
-> faint pencil, so please expect more mistakes. We don't know yet how many more, and we would like to
-> find out together with you.
->
-> Its mistakes are the ones you would expect: ब and व, or ध and घ. When it is unsure, it says "please
-> check this one by eye". Now and then it is wrong and sounds sure. So you always have the last word.
->
-> There are things it can't do. It knows the consonants and the digits, but no vowels, no matras and no
-> whole words. It can't tell you whether a letter is neat. And please don't use it to give marks: a child
-> should never lose a point because a computer misread a letter.
->
-> We take privacy seriously. The work happens on your own phone. The picture is never sent to us, and we
-> keep nothing. Still, photograph only the letter, never a face or a name.
->
-> What we need from you: twenty minutes to watch you try it, and, if the parents agree, some photos of
-> real practice sheets. That is what will make it better.
+- **Clean scans only.** It has never been measured on phone photos of children's sheets. Expect a lower score in a classroom.
+- **The same writers may be in both training and test:** the dataset does not say who wrote which image.
+- **No vowels, matras or words.** It answers anyway when it sees one.
+- **13 of the 72 mistakes look certain** and are wrong, so it must not be used to give marks.
+- **No teacher has tried it,** and we don't know how fast it is on a low-end Android phone.
+
+## Lessons learned
+
+<details>
+<summary><b>What we did not expect</b></summary>
+
+- The gradient check first reported a gap of 0.06 although the gradients were right. One nudge had pushed
+  a hidden unit across the corner of ReLU, where the slope is not defined. The check now skips those.
+- Some of the CNN's "mistakes" look like wrong labels in the dataset: three त्र images look like ब.
+
+</details>
+
+## Data and licence
+
+The UCI set by Shailesh Acharya and Prashnna Gyawali (2015, [doi:10.24432/C5XS53](https://doi.org/10.24432/C5XS53)) has 92,000 grayscale images: 36 consonants and 10 digits, but **no vowels**. Say so in the model card. Download it from UCI: the copies on the Hub are tagged `other` or have no licence. CC BY 4.0 asks us to credit the authors.
+
+| Dataset | Licence | Used for | Rows used |
+|---|---|---|---|
+| [UCI Devanagari Handwritten Character Dataset](https://archive.ics.uci.edu/dataset/389/devanagari+handwritten+character+dataset) | CC BY 4.0 (on its UCI page, checked 2026-12-16) | Training and test | 91,987 of 92,000 |
+
+<details>
+<summary><b>How we prepared and checked the data</b></summary>
+
+`python -m src.data` downloads the images to `data/raw/`, which git ignores. The split is fixed and
+committed in [`data/splits.csv.gz`](data/splits.csv.gz), so both models see exactly the same images:
+
+| Split | Images | Per class | Where it comes from |
+|---|---|---|---|
+| Train | 68,987 | 1,487 to 1,500 | the authors' training set |
+| Validation | 9,200 | 200 | drawn from the authors' training set, class by class, seed 42 |
+| Test | 13,800 | 300 | the authors' own test set, untouched |
+| Left out | 13 | 0 to 13 | training images that are exact copies of a validation or test image |
+
+The set does not say who wrote which image, so the same person may appear in both training and test.
+
+</details>
+
+The code is under the [MIT License](../LICENSE). The published weights are under MIT.
+
+## Run locally
+
+From this folder, with the virtual environment active:
+
+```powershell
+pip install -e .. -r requirements.txt
+python -m src.data                 # download the dataset (80 MB), only needed for the notebooks
+pytest                             # fast tests, no weights needed
+$env:MODEL_REPO = "ai-journey-india/akshar-cnn"
+$env:MODEL_VERSION = "v0.1.0"
+python app/app.py                  # Gradio app at http://localhost:7860
+uvicorn api.main:app --reload      # API docs at http://localhost:8000/docs
+```
+
+<details>
+<summary><b>More on running it and publishing a new version</b></summary>
+
+The public demo is the static page in [`web/`](web). It runs the same CNN inside the browser. Docker, the
+Space and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+</details>
+
+## Project structure
+
+```text
+01-akshar/
+├── api/                      # FastAPI service and Dockerfile
+├── app/                      # the same demo as a local Gradio app
+├── data/                     # splits, labels and small tables
+├── notebooks/                # baseline, challenger and shared evaluation
+├── src/                      # model code shared by the notebooks and the app
+├── tests/                    # fast tests
+├── web/                      # the public demo, a static page
+├── DEPLOYMENT.md             # API, Docker, Space and rollback
+├── MODEL_CARD.md             # model card on the Hub
+├── MODEL_CARD_MLP.md         # model card on the Hub
+├── README.md                 # this page
+├── requirements.txt          # pinned dependencies
+└── screenshot.png            # the picture above
+```
+
+## Team
+
+| Part | Built by |
+|---|---|
+| Baseline and demo | [Raj Patil](https://github.com/rajpatil1390) |
+| Challenger, evaluation and write-up | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
+
+Built as a pair: one shared notebook compares both models, and every change is reviewed by the other person in a pull request. [How we work](../CONTRIBUTING.md).
+
+## Credits
+
+- **Dataset:** UCI Devanagari Handwritten Character Dataset by Shailesh Acharya and Prashnna Gyawali (2015), CC BY 4.0.
+- **Curriculum:** Microsoft's [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) (MIT). Lessons behind this project: 03 Perceptron · 04 Own framework · 05 Frameworks · 07 ConvNets.

@@ -1,13 +1,54 @@
 # 05 · Bhasha Bodh: what a Hindi sentence asks for
 
-Type a request in Hindi or Hinglish, and it names what you want: an alarm, the weather, a song, or one of 57 other things.
+> Type a request in Hindi or Hinglish, and it names what you want: an alarm, the weather, a song, or one of 57 other things.
 
-**Status:** published, `v0.1.0` · **Demo:** [try it](https://huggingface.co/spaces/ai-journey-india/bhasha-bodh) · **Models:** [bi-GRU](https://huggingface.co/ai-journey-india/bhasha-bodh-gru), [MuRIL](https://huggingface.co/ai-journey-india/bhasha-bodh-muril)
+[![Live demo: Hugging Face Space](https://img.shields.io/badge/Live_demo-Hugging_Face_Space-2ea44f?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/ai-journey-india/bhasha-bodh)
+[![Model: MuRIL](https://img.shields.io/badge/Model-MuRIL-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/bhasha-bodh-muril)
+[![Model: bi-GRU](https://img.shields.io/badge/Model-bi--GRU-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/bhasha-bodh-gru)
+[![CI](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](../LICENSE)
+[![Weights: Apache-2.0 and MIT](https://img.shields.io/badge/Weights-Apache--2.0_and_MIT-lightgrey)](#data-and-licence)
 
-**Baseline and demo page:** Raj · **Challenger, evaluation and README:** Bhavesh
+**▶ [Try the live demo](https://huggingface.co/spaces/ai-journey-india/bhasha-bodh)** · version `v0.1.0`, published · part of [ai-journey](../README.md)
+
+[![Bhasha Bodh: a Hindi request for a Lata Mangeshkar song, read as play music](screenshot.png)](https://huggingface.co/spaces/ai-journey-india/bhasha-bodh)
+
+*The live demo: "play a song by Lata Mangeshkar", answered by the 1 MB model in the browser.*
+
+## Highlights
+
+- **0.217 to 0.850 on Hinglish:** the accuracy of word counting and of fine-tuned MuRIL on the same requests in Latin letters.
+- **Honest about simple methods:** on Hindi, TF-IDF reaches 0.834 accuracy, close to MuRIL's 0.870 at a thirtieth of the size.
+- **1.0 MB in the browser, 0.3 ms per sentence:** the GRU answers at once, and MuRIL is offered next to it with its size.
 
 > **The main lesson:** on Hindi, simply counting words is almost as good as a model 30 times as large. Write the same requests in
 > Latin letters, and the counting falls from 81% to 22%. MuRIL still gets 85%, because it had read both scripts before.
+
+## How it works
+
+```mermaid
+flowchart LR
+    T["Request in Hindi<br/>or Hinglish"] --> N["Same spelling rules<br/>for every model"]
+    N --> G["bi-GRU, 1.0 MB<br/>reads Devanagari"]
+    N --> M["MuRIL, 142.8 MB<br/>reads both scripts"]
+    G --> I["60 intents"]
+    M --> I
+    I --> O["Three most likely requests<br/>English and Hindi"]
+```
+
+<details>
+<summary><b>Two models, one evaluation: baseline against challenger</b></summary>
+
+| | Baseline | Challenger |
+|---|---|---|
+| **Owner** | Raj | Bhavesh |
+| **Idea** | three steps: count words with TF-IDF, then word vectors with a map of them, then a small GRU that reads them in order | MuRIL, a BERT that has read 17 languages, fine-tuned on our 60 intents |
+| **Notebook** | [01_baselines.ipynb](notebooks/01_baselines.ipynb) | [02_muril.ipynb](notebooks/02_muril.ipynb), [03_slots_ner.ipynb](notebooks/03_slots_ner.ipynb) |
+
+All models meet in one shared notebook, [04_evaluation.ipynb](notebooks/04_evaluation.ipynb): same sentences, same metrics, same
+machine. All of them get the sentences in the same spelling.
+
+</details>
 
 ## Results
 
@@ -28,6 +69,9 @@ All models on the same sentences, measured in [04_evaluation.ipynb](notebooks/04
 | CPU time with ONNX, p95 | - | - | **0.3 ms** | 9.6 ms |
 | In a browser on the same laptop, median and p95 | - | - | **0.2 and 0.3 ms** | 178 and 206 ms |
 
+<details>
+<summary><b>How to read this, which one ships and why, and where it goes wrong</b></summary>
+
 **Hindi test:** the 2,974 official test sentences of MASSIVE. **Ours:** 120 sentences [written by us](tests/README.md), each one in
 both scripts. **macro-F1** is the average over all intents, so a rare one counts as much as a common one. In brackets: where 95% of
 the scores fall when we draw the test sentences again at random. The size of the two logistic regressions is that of the saved
@@ -45,7 +89,20 @@ second model as large as MuRIL.
 calendar. Then `calendar_set` with `calendar_query`, and `play_radio` with `play_music`. For 8% of the Hindi test, TF-IDF, the GRU and
 MuRIL are all wrong. Some of those labels are odd: "आज कितनी तारीख है" (what is the date today) is labelled `calendar_query`.
 
-## What we learned
+</details>
+
+## Limitations
+
+- **The Hinglish test is small and ours:** 120 sentences that we wrote ourselves.
+- **133 test sentences (4%) also stand word for word in the training.** We keep the official split and also give the scores without them.
+- **No answer for "none of these".** It always names one of 60 requests to a voice assistant.
+- **The small model can't read Hinglish** (0.267), and the page says so.
+- **Rare requests are hard:** F1 on the 10 rarest is 0.668 with MuRIL and 0.543 with TF-IDF.
+
+## Lessons learned
+
+<details>
+<summary><b>What we learned, and what we would do next</b></summary>
 
 - **The domain shift again, and this time we can see its cause.** In [02](../02-fasal-doctor/README.md) the photos changed from the lab
   to the field, in [04](../04-sadak-suraksha/README.md) from other countries to India. Here only the letters change. The same 120
@@ -73,26 +130,17 @@ can take over the method and the starting point, MuRIL, but not this model. Farm
 schemes. None of those is among the 60, only the weather is. It needs a list of **its own farm intents**, examples for each in both scripts, and an
 intent for "I don't know, ask a person".
 
-## Baseline vs Challenger
+</details>
 
-| | Baseline | Challenger |
-|---|---|---|
-| **Owner** | Raj | Bhavesh |
-| **Idea** | three steps: count words with TF-IDF, then word vectors with a map of them, then a small GRU that reads them in order | MuRIL, a BERT that has read 17 languages, fine-tuned on our 60 intents |
-| **Also does** | demo page | evaluation and this README |
-| **Notebook** | [01_baselines.ipynb](notebooks/01_baselines.ipynb) | [02_muril.ipynb](notebooks/02_muril.ipynb), [03_slots_ner.ipynb](notebooks/03_slots_ner.ipynb) |
-
-All models meet in one shared notebook, [04_evaluation.ipynb](notebooks/04_evaluation.ipynb): same sentences, same metrics, same
-machine. All of them get the sentences in the same spelling.
-
-Lessons behind it: 13 Text representation · 14 Embeddings · 16 RNNs · 18 Transformers · 19 Named entity recognition.
-
-## Data
+## Data and licence
 
 | Dataset | Licence | Used for | Sentences used |
 |---|---|---|---|
 | [AmazonScience/massive](https://huggingface.co/datasets/AmazonScience/massive), `hi-IN`, by FitzGerald and others at Amazon (2022), [arXiv:2204.08582](https://arxiv.org/abs/2204.08582) | CC BY 4.0 (checked 2026-12-21) | Training and test | all 16,521 |
 | [`tests/hinglish_test.csv`](tests/hinglish_test.csv), **written by us** | MIT, like our code | Test only | 120, each in two scripts |
+
+<details>
+<summary><b>How we prepared and checked the data</b></summary>
 
 Requests to a voice assistant, translated from English and adapted to India, with **60 intents** and 55 kinds of slot. We use
 the official split: 11,514 sentences for training, 2,033 for our choices (dev) and 2,974 for the test. The counts match the
@@ -128,7 +176,11 @@ Hindi test is the average of 59 intents.
 **Our Hinglish test:** two sentences for each intent, such as "kal subah 6 baje alarm laga do", and each one again in
 Devanagari. Nobody trained on them or chose anything with them. More in [tests/README.md](tests/README.md).
 
-## Run it
+</details>
+
+The code is under the [MIT License](../LICENSE). The published weights are under Apache-2.0 and MIT.
+
+## Run locally
 
 From this folder, with the virtual environment active:
 
@@ -138,6 +190,9 @@ pytest                             # fast tests, no weights or data needed
 python -m src.data                 # how often each intent occurs. Downloads MASSIVE, about 1 MB
 python -m http.server -d app 8000  # the demo at http://localhost:8000
 ```
+
+<details>
+<summary><b>More on running it and publishing a new version</b></summary>
 
 Everything trains on a laptop GPU with 4 GB: the GRU in about a minute, MuRIL in 14, the slots in 6.
 
@@ -154,24 +209,35 @@ hf upload ai-journey-india/bhasha-bodh app . --repo-type space
 Set the version tag *after* all uploads, and then in `VERSION` at the top of `app/app.js` and in `src/weights.py`. To roll back, set those
 two to the last good tag.
 
-## Teach-back
+</details>
 
-Each of us explains the part the **other** person built, in our own words and without notes. If it
-doesn't make sense yet, we go through the code together and write it again.
+## Project structure
 
-### Raj explains MuRIL and the transformer
+```text
+05-bhasha-bodh/
+├── app/                      # the public demo, a static page
+├── data/                     # splits, labels and small tables
+├── notebooks/                # baseline, challenger and shared evaluation
+├── src/                      # model code shared by the notebooks and the app
+├── tests/                    # fast tests
+├── MODEL_CARD_GRU.md         # model card on the Hub
+├── MODEL_CARD_MURIL.md       # model card on the Hub
+├── README.md                 # this page
+├── requirements.txt          # pinned dependencies
+└── screenshot.png            # the picture above
+```
 
-1. **Problem:** We wanted to understand commands written in Hindi or Hinglish.
-2. **How it works:** Bhavesh's MuRIL breaks a command into small pieces. It uses nearby words to understand
-   what the user means. For example, "light band karo" (turn off the light) and "awaaz band karo" (turn off
-   the sound) ask for different actions.
-3. **What I learned:** On the same 120 commands, accuracy was 93.3% in Devanagari and 85% in Hinglish.
-4. **Next time:** I'd test different ways people spell the same Hindi words in English letters.
+## Team
 
-### Bhavesh explains embeddings and the GRU
+| Part | Built by |
+|---|---|
+| Baselines and demo | [Raj Patil](https://github.com/rajpatil1390) |
+| Challenger, evaluation and write-up | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 
-1. **Problem:** We wanted to understand commands written in Hindi or Hinglish.
-2. **How it works:** Raj's model turns words into numbers. It reads the command in both directions to
-   understand the context. It then picks one of 60 actions.
-3. **What I learned:** The model was only 1 MB, but it got just 26.7% of the Hinglish commands right.
-4. **Next time:** I'd train it on more Hinglish commands and test its speed on a phone.
+Built as a pair: one shared notebook compares both models, and every change is reviewed by the other person in a pull request. [How we work](../CONTRIBUTING.md).
+
+## Credits
+
+- **Dataset:** MASSIVE by FitzGerald and others at Amazon (2022), CC BY 4.0.
+- **Base model:** [MuRIL](https://huggingface.co/google/muril-base-cased) by Google, Apache-2.0.
+- **Curriculum:** Microsoft's [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) (MIT). Lessons behind this project: 13 Text representation · 14 Embeddings · 16 RNNs · 18 Transformers · 19 Named entity recognition.
