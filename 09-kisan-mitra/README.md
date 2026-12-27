@@ -298,7 +298,16 @@ doesn't make sense yet, we go through the code together and write it again.
 4. **Next time:** I'd check the connection when the bot starts and test a real text and voice message before
    inviting farmers.
 
-- **Bhavesh explains the speech models and the API:** TODO
+### Bhavesh explains the speech models and the API
+
+1. **Problem:** We built a Telegram prototype so farmers could ask about government schemes in Hindi or send a
+   leaf photo.
+2. **How it works:** Raj's server receives a voice note from the bot. Whisper turns the Hindi speech into
+   text. Once the answer is ready, Kokoro reads it aloud and the server sends back both text and audio.
+3. **What I learned:** Half of the 16 sample voice tests took about 6.3 seconds or less, but some took much
+   longer. We still need feedback from farmers.
+4. **Next time:** I'd make the bot tell users when the server is offline so they don't keep waiting.
+
 - **What surprised us:** TODO
 
 ## Deployment report

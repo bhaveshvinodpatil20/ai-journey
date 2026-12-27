@@ -158,24 +158,9 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ### Bhavesh explains Whisper's encoder-decoder
 
-> **Draft: rewrite in your own words.** Bhavesh still has to do this without notes.
-
-Raj's notebook uses Whisper as it comes. It has two halves: one listens, one writes.
-
-Before the first half gets anything, the sound becomes a picture. Time goes from left to right, pitch from low to high, and bright
-means loud. It is always 30 seconds wide; a short clip is filled up with silence.
-
-The encoder is the half that listens. It looks at the picture and turns it into 1,500 lists of numbers, one for every 20
-milliseconds. Each one describes not only its own moment but also what is around it, because every moment may look at all the
-others. That is self-attention. It helps, since a क sounds different before an ई than before an ऊ.
-
-The decoder is the half that writes. It writes one token, a piece of a word, then reads what it has so far and writes the next. At
-every step it also looks back at the encoder's 1,500 lists and picks out the moments it needs now. That is cross-attention, the
-bridge between the halves. A bit like someone taking dictation, with one ear on the speaker and one eye on their own sentence.
-
-Its first tokens are not text but orders: start, this is Hindi, write it down, no times. Swap "write it down" for "translate", and
-the same model writes English.
-
-This also explains its strange mistakes. The decoder is a small language model, so it always continues with something that looks
-likely. If it didn't understand the sound, it doesn't leave a gap; it makes something up. And if it once writes the same words twice,
-a third time looks even more likely, and it is stuck in a loop: "the meaning of the meaning of the meaning".
+1. **Problem:** We wanted to turn spoken Hindi into written Hindi on a laptop with limited memory.
+2. **How it works:** Raj's Whisper model turns audio into a map of sounds over time. It looks for speech
+   patterns in that map. It uses those patterns and the text so far to predict what comes next.
+3. **What I learned:** Sometimes the model wrote Hindi in English letters. Our test counted that as an error
+   even when the spoken word was right.
+4. **Next time:** I'd check the words and the writing system separately.
