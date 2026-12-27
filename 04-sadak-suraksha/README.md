@@ -194,29 +194,12 @@ doesn't make sense yet, we go through the code together and write it again.
 
 ### Raj explains SSD and its anchors
 
-> **Draft: rewrite in your own words.** Raj still has to do this without notes.
-
-Imagine a form with 3,234 questions, and for every photo you must fill in all of them. Question 1 reads: "Look at this
-small square in the top left corner. Is there a pothole in it? A crack? Or just road? And if there is something, how
-should I move the square so that it fits?" Question 2 asks the same about a flat box at the same place, and so on over
-the whole photo. Those fixed boxes are the anchors.
-
-That is how a network with a fixed number of outputs can find two potholes or none. The answer is "just road" nearly
-every time. Six grids share the work: the fine one, 20 x 20 cells, looks after small things, the coarse ones after large
-things.
-
-For training we need to know which question a real pothole belongs to. We measure the IoU: the area that both boxes
-share, divided by the area that they cover together. From 0.5 on, an anchor is responsible. If no anchor fits, the best
-one has to do. So the shape of the anchors matters. The ones from torchvision were made for people and cars, and most of
-our cracks fitted none of them. Bhavesh made them smaller and added very flat ones.
-
-Nearly all questions have the answer "just road". If all of them counted, the network would learn to always say that. So
-for each anchor with damage only the three most confusing road anchors count. On a road without damage that would be
-three times zero, and Bhavesh had to fix that too.
-
-At the end several anchors point at the same pothole. Non-maximum suppression keeps the surest box and deletes the others
-that overlap it by more than half. That is a rule, not something the network learned, and it can go wrong when two
-potholes lie close together.
+1. **Problem:** We wanted to mark potholes and cracks in road photos.
+2. **How it works:** Bhavesh's SSDLite starts with boxes of different sizes. It moves each box to fit the
+   damage and adds a label. It removes weaker boxes that mark the same spot.
+3. **What I learned:** In our browser test, SSDLite took about 0.1 seconds per image and the other model took
+   1.4 seconds.
+4. **Next time:** I'd check how often it misses small cracks on Indian roads.
 
 ### Bhavesh explains DETR
 
