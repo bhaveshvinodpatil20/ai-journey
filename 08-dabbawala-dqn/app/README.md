@@ -1,5 +1,6 @@
 ---
 title: Dabbawala DQN
+emoji: 🍱
 colorFrom: yellow
 colorTo: green
 sdk: static
@@ -9,6 +10,7 @@ license: mit
 short_description: A dabbawala learns in which order to deliver tiffins
 models:
   - ai-journey-india/dabbawala-dqn
+thumbnail: https://huggingface.co/spaces/ai-journey-india/README/resolve/main/assets/dabbawala-dqn.png
 ---
 
 A dabbawala has to fetch 3 to 8 tiffins at their homes and bring them to their offices before lunch, while traffic jams drive
@@ -24,5 +26,5 @@ All three play the same day, so the table under the map compares them fairly. Bu
 - **A simulation, not a route planner.** The city, the jams and the potholes are made up.
 - **Runs on your device.** The page downloads the network once and does all the work in the browser. Nothing is uploaded.
 
-Built by Raj and Bhavesh Patil as part of
+Built by [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) as part of
 [ai-journey](https://github.com/bhaveshvinodpatil20/ai-journey/tree/main/08-dabbawala-dqn).

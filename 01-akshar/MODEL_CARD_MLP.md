@@ -2,6 +2,7 @@
 license: mit
 language:
   - hi
+library_name: numpy
 pipeline_tag: image-classification
 tags:
   - handwriting
@@ -10,6 +11,26 @@ tags:
   - from-scratch
   - india
   - ai-journey
+metrics:
+  - accuracy
+  - f1
+model-index:
+  - name: akshar-mlp-numpy
+    results:
+      - task:
+          type: image-classification
+          name: Image classification
+        dataset:
+          name: "UCI Devanagari Handwritten Character Dataset, test split"
+          type: uci-devanagari-handwritten
+          split: test
+        metrics:
+          - type: "accuracy"
+            value: 0.9520
+            name: "Accuracy"
+          - type: "f1"
+            value: 0.9520
+            name: "Macro-F1"
 ---
 
 # Akshar MLP, written from scratch in NumPy
@@ -25,7 +46,7 @@ It is the baseline of our project, made for learning. For real use, take the mor
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | 1024 pixels, one hidden layer of 512 with ReLU, 46 outputs with softmax |
 | Size | 2.19 MB, 548,398 parameters |
 | Input | One 32 x 32 grey image as 1024 numbers, 0 = paper, 1 = ink, the letter centred with its longest side at 28 pixels |

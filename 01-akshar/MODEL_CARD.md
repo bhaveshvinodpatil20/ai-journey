@@ -9,6 +9,26 @@ tags:
   - devanagari
   - india
   - ai-journey
+metrics:
+  - accuracy
+  - f1
+model-index:
+  - name: akshar-cnn
+    results:
+      - task:
+          type: image-classification
+          name: Image classification
+        dataset:
+          name: "UCI Devanagari Handwritten Character Dataset, test split"
+          type: uci-devanagari-handwritten
+          split: test
+        metrics:
+          - type: "accuracy"
+            value: 0.9948
+            name: "Accuracy"
+          - type: "f1"
+            value: 0.9948
+            name: "Macro-F1"
 ---
 
 # Akshar CNN
@@ -24,7 +44,7 @@ It is the challenger of our project. The baseline it was compared with is
 | | |
 |---|---|
 | Version | `v0.1.0` |
-| Built by | Raj and Bhavesh Patil |
+| Built by | [Raj Patil](https://github.com/rajpatil1390) and [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
 | Architecture | Three blocks of two 3x3 convolutions (32, 64, 128 filters) with batch norm, then average pooling and one linear layer |
 | Size | 1.18 MB, 292,814 parameters |
 | Input | One 32 x 32 grey image, 0 = paper, 1 = ink, the letter centred with its longest side at 28 pixels |
