@@ -1,17 +1,57 @@
 # 06 · Samvidhan Saathi: questions about the Constitution
 
-Ask a question about the Constitution of India, in English or Hindi, and get the answer with the Article it comes from, quoted.
+> Ask a question about the Constitution of India, in English or Hindi, and get the answer with the Article it comes from, quoted.
 
-**Status:** published, `v0.1.0` · **Demo:** [try it](https://huggingface.co/spaces/rajpatil1390/samvidhan-saathi) · **Search index and model card:** [samvidhan-saathi-index](https://huggingface.co/ai-journey-india/samvidhan-saathi-index)
+[![Live demo: Hugging Face Space](https://img.shields.io/badge/Live_demo-Hugging_Face_Space-2ea44f?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/rajpatil1390/samvidhan-saathi)
+[![Model: Search index](https://img.shields.io/badge/Model-Search_index-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/samvidhan-saathi-index)
+[![CI](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](../LICENSE)
+[![Index: CC BY 4.0](https://img.shields.io/badge/Index-CC_BY_4.0-lightgrey)](#data-and-licence)
 
-**Baseline and demo app:** Bhavesh · **Challenger, evaluation and README:** Raj
+**▶ [Try the live demo](https://huggingface.co/spaces/rajpatil1390/samvidhan-saathi)** · version `v0.1.0`, published · part of [ai-journey](../README.md)
 
-**Educational tool, not legal advice.**
+[![Samvidhan Saathi: a question about the right to education, answered with links to Article 21A and others](screenshot.png)](https://huggingface.co/spaces/rajpatil1390/samvidhan-saathi)
+
+*The live demo: every claim links to the Article it comes from, quoted below the answer.*
+
+## Highlights
+
+- **Hindi search from 0.00 to 0.73:** keywords find no right Article for a Hindi question. Embeddings with a reranker put one in the first five for 11 of 15.
+- **Refuses what it can't know:** 5 of 5 off-topic questions refused, and all 55 answers cite only Articles that the model was given.
+- **Source text checked word for word.** 506 Articles were compared with the official PDF. A quarter of the ready-made copy differed.
 
 > **The main lesson:** finding the right Article is most of the work. With a small reranker, a right Article is among the
 > first five for 93% of our English questions and 73% of the Hindi ones, and a model of 4 billion weights then cites one in
 > 85% and 67% of its answers. Keyword search is nearly as good in English and useless in Hindi. Both fail on words the
 > Constitution doesn't use, such as "Lok Sabha", and the model sometimes cites the Article next to the right one.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Q["Question<br/>English or Hindi"] --> B["BM25<br/>keywords"]
+    Q --> E["e5 embeddings<br/>meaning"]
+    B --> F["Merge both lists"]
+    E --> F
+    F --> R["Reranker"]
+    R --> L["Qwen3.5-4B answers only<br/>from the Articles found"]
+    L --> A["Answer with [Art. N]<br/>and the quoted text"]
+    L --> N["Or a refusal"]
+```
+
+<details>
+<summary><b>Two models, one evaluation: baseline against challenger</b></summary>
+
+| | Baseline | Challenger |
+|---|---|---|
+| **Owner** | Bhavesh | Raj |
+| **Idea** | BM25 keyword search over an inverted index, which quotes the best-matching Article word for word. No language model | multilingual-e5-small embeddings, merged with BM25, and a small instruct model, Qwen3.5-4B, that may only answer from the Articles found and must cite them |
+| **Notebook** | [01_bm25.ipynb](notebooks/01_bm25.ipynb) | [02_rag.ipynb](notebooks/02_rag.ipynb) |
+
+Both meet in one shared notebook, [03_evaluation.ipynb](notebooks/03_evaluation.ipynb): the same 60 questions, the same
+laptop.
+
+</details>
 
 ## Results
 
@@ -47,6 +87,9 @@ that the reranker goes in only if it adds 5 points of Recall@5 in both languages
 10 Hindi, drawn at random): yes, partly or no. No language model judges anything. The sheet is
 [`data/faithfulness.csv`](data/faithfulness.csv), and the last cells of the evaluation notebook count it once it is filled in.
 
+<details>
+<summary><b>How to read this, which one ships and why, and where it goes wrong</b></summary>
+
 **Time and size**
 
 | | Quote only | RAG on our laptop (4-bit, RTX 3050 Ti) | RAG on the Space (bfloat16, ZeroGPU) |
@@ -73,7 +116,21 @@ make anything up, and takes over when the day's GPU time runs out.
 - One Hindi refusal named Article 239A, which it hadn't been given and which is wrong. And with the Preamble's amendment
   note in front of it, it still refused to say which amendment added "socialist" and "secular".
 
-## What we learned
+</details>
+
+## Limitations
+
+- **An educational tool, not legal advice.**
+- **A small test:** 60 questions that we wrote ourselves, 15 of them in Hindi. There, the reranker's gain is one question.
+- **Everyday words are missing.** "Lok Sabha" and "President's rule" are not in the Constitution's English, so the search misses them.
+- **It sometimes cites the Article next to the right one,** and once named an Article it hadn't been given.
+- **Our hand check of 30 answers is still open,** so we have no number for how well each claim is backed by its source.
+- **The Schedules are not in the index.**
+
+## Lessons learned
+
+<details>
+<summary><b>What we learned, and what we would do next</b></summary>
 
 - **Check the data before indexing it.** A quarter of the Articles in the Hub copy differed from the official text, and the
   copy was made from an edition four months older. Reading the official PDF well took more work than BM25: font sizes to tell footnotes from text, and
@@ -99,27 +156,18 @@ make anything up, and takes over when the day's GPU time runs out.
 **What we would do next:** finish the hand check of faithfulness; add everyday names to the chunks; add the Schedules; ask
 people who didn't build it to write the questions; and try a larger model for better Hindi.
 
-## Baseline vs Challenger
+</details>
 
-| | Baseline | Challenger |
-|---|---|---|
-| **Owner** | Bhavesh | Raj |
-| **Idea** | BM25 keyword search over an inverted index, which quotes the best-matching Article word for word. No language model | multilingual-e5-small embeddings, merged with BM25, and a small instruct model, Qwen3.5-4B, that may only answer from the Articles found and must cite them |
-| **Also does** | demo app | evaluation and this README |
-| **Notebook** | [01_bm25.ipynb](notebooks/01_bm25.ipynb) | [02_rag.ipynb](notebooks/02_rag.ipynb) |
-
-Both meet in one shared notebook, [03_evaluation.ipynb](notebooks/03_evaluation.ipynb): the same 60 questions, the same
-laptop.
-
-Lessons behind it: 14 Embeddings · 18 Transformers · 20 Language models, and the extra X4 on comparing embeddings.
-
-## Data
+## Data and licence
 
 | Source | Licence | Used for | Rows used |
 |---|---|---|---|
 | [The Constitution of India](https://www.legislative.gov.in/constitution-of-india/), official English PDF of the Legislative Department, *as on 10 September 2026*, up to the Constitution (One Hundred and Sixth Amendment) Act, 2023 | see below | The text of every Article, and its amendment notes | 506 Articles and the Preamble |
 | [GSMS-B/constitution-of-india-json](https://huggingface.co/datasets/GSMS-B/constitution-of-india-json), revision `89ddd020` | CC BY 4.0 (checked 2026-12-22) | The list of Articles, their titles and Parts | 506 Articles |
 | [`tests/qa_eval.csv`](tests/qa_eval.csv), **written by us** | MIT, like our code | Evaluation only | 60 questions |
+
+<details>
+<summary><b>How we prepared and checked the data</b></summary>
 
 **Publishing the text.** Under the Copyright Act, 1957, s. 52(1)(q)(ii), reproducing or publishing an Act of a Legislature
 is not an infringement if it comes together with a commentary or other original matter
@@ -169,7 +217,11 @@ The Schedules are not in the index.
 
 Raw files go in `data/raw/`, which git ignores.
 
-## Run it
+</details>
+
+The code is under the [MIT License](../LICENSE). The published index is under CC BY 4.0.
+
+## Run locally
 
 From this folder, with the virtual environment active:
 
@@ -179,6 +231,9 @@ pytest                             # fast tests, no weights or data needed
 python -m src.constitution         # download both texts, check every Article, write the chunks
 python app/app.py                  # demo at http://localhost:7860, with the index from the Hub
 ```
+
+<details>
+<summary><b>More on running it and publishing a new version</b></summary>
 
 `python app/app.py` loads the search index from the Hub. Set `INDEX_DIR` to a folder that `02_rag.ipynb` saved to use your
 own. *Explain* needs an NVIDIA GPU: on a laptop the model runs in 4-bit, about 3 GB.
@@ -200,27 +255,34 @@ hf upload rajpatil1390/samvidhan-saathi src src --repo-type space --include "*.p
 hf upload rajpatil1390/samvidhan-saathi ../src/common common --repo-type space --include "*.py"
 ```
 
-## Teach-back
+</details>
 
-Each of us explains the part the **other** person built, in our own words and without notes. If it
-doesn't make sense yet, we go through the code together and write it again.
+## Project structure
 
-### Raj explains BM25 and the inverted index
+```text
+06-samvidhan-saathi/
+├── app/                      # the demo, a Gradio app
+├── data/                     # splits, labels and small tables
+├── notebooks/                # baseline, challenger and shared evaluation
+├── src/                      # model code shared by the notebooks and the app
+├── tests/                    # fast tests
+├── MODEL_CARD.md             # model card on the Hub
+├── README.md                 # this page
+├── requirements.txt          # pinned dependencies
+└── screenshot.png            # the picture above
+```
 
-1. **Problem:** We wanted people to find the right Article of the Indian Constitution using Hindi or English
-   questions.
-2. **How it works:** Bhavesh's search tool lists where each word appears. It gives more weight to uncommon
-   words that match the question. It shows the original text of the best match.
-3. **What I learned:** Searching English text by keywords found the right Article in the top five for 36 of 40
-   English questions and none of 15 Hindi questions.
-4. **Next time:** I'd add English translations for common Hindi search terms.
+## Team
 
-### Bhavesh explains embeddings and RAG
+| Part | Built by |
+|---|---|
+| Baseline and demo | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
+| Challenger, evaluation and write-up | [Raj Patil](https://github.com/rajpatil1390) |
 
-1. **Problem:** We wanted people to find the right Article of the Indian Constitution using Hindi or English
-   questions.
-2. **How it works:** Raj's system searches by both keywords and meaning. It ranks the passages it finds. It
-   uses the best passages to write an answer and cite the Article.
-3. **What I learned:** For 15 Hindi questions, the right Article appeared in the top five 11 times, but the
-   answer cited it correctly only 10 times.
-4. **Next time:** I'd check each answer against the original Article.
+Built as a pair: one shared notebook compares both models, and every change is reviewed by the other person in a pull request. [How we work](../CONTRIBUTING.md).
+
+## Credits
+
+- **Text:** the Constitution of India, Legislative Department, Government of India; list of Articles from [GSMS-B/constitution-of-india-json](https://huggingface.co/datasets/GSMS-B/constitution-of-india-json), CC BY 4.0.
+- **Models used:** multilingual-e5-small, a multilingual MiniLM reranker and Qwen3.5-4B.
+- **Curriculum:** Microsoft's [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) (MIT). Lessons behind this project: 14 Embeddings · 18 Transformers · 20 Language models, and the extra X4 on comparing embeddings.

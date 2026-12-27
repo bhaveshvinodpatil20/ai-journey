@@ -1,13 +1,58 @@
 # 04 · Sadak Suraksha: potholes and road damage
 
-Finds potholes and three kinds of crack in a road photo, draws a box around each, and names them in English and Hindi.
+> Finds potholes and three kinds of crack in a road photo, draws a box around each, and names them in English and Hindi.
 
-**Status:** published, `v0.1.0` · **Demo:** [try it](https://huggingface.co/spaces/ai-journey-india/sadak-suraksha) · **Models:** [SSDLite](https://huggingface.co/ai-journey-india/sadak-suraksha-ssdlite), [RT-DETRv2](https://huggingface.co/ai-journey-india/sadak-suraksha-rtdetr)
+[![Live demo: Hugging Face Space](https://img.shields.io/badge/Live_demo-Hugging_Face_Space-2ea44f?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/ai-journey-india/sadak-suraksha)
+[![Model: SSDLite](https://img.shields.io/badge/Model-SSDLite-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/sadak-suraksha-ssdlite)
+[![Model: RT-DETRv2](https://img.shields.io/badge/Model-RT--DETRv2-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/ai-journey-india/sadak-suraksha-rtdetr)
+[![CI](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/bhaveshvinodpatil20/ai-journey/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](../LICENSE)
+[![Weights: CC BY-SA 4.0](https://img.shields.io/badge/Weights-CC_BY--SA_4.0-lightgrey)](#data-and-licence)
 
-**Baseline and demo page:** Bhavesh · **Challenger, evaluation and README:** Raj
+**▶ [Try the live demo](https://huggingface.co/spaces/ai-journey-india/sadak-suraksha)** · version `v0.1.0`, published · part of [ai-journey](../README.md)
+
+[![Sadak Suraksha: an Indian road photo with a box around an alligator crack](screenshot.png)](https://huggingface.co/spaces/ai-journey-india/sadak-suraksha)
+
+*The live demo on one of its example photos, from RDD2022 (CC BY-SA 4.0).*
+
+## Highlights
+
+- **The small model holds its own in India:** mAP@0.5 of 0.208 against 0.179, at a ninth of the size. In five other countries the large one wins clearly, 0.427 to 0.297.
+- **Bad labels caught before training.** A popular copy of the dataset had no real potholes in it, so we rebuilt from the authors' release.
+- **1,533 near-duplicates removed,** and every score comes with the range where 95% of redrawn test sets fall.
 
 > **The main lesson:** the large model is far better in five countries, and no better in India, the one we built it for. And
 > neither is ready for real work: on Indian roads both find only about **one in five** damages.
+
+## How it works
+
+```mermaid
+flowchart LR
+    I["Road photo"] --> S["SSDLite, 320 px<br/>4.6 MB, first choice"]
+    I --> R["RT-DETRv2, 512 px<br/>40.5 MB, second choice"]
+    S --> B["Boxes with a name<br/>and a confidence"]
+    R --> B
+    B --> F["Confidence slider"]
+    F --> O["Damage counted by kind,<br/>simple repair priority"]
+```
+
+<details>
+<summary><b>Two models, one evaluation: baseline against challenger</b></summary>
+
+| | Baseline | Challenger |
+|---|---|---|
+| **Owner** | Bhavesh | Raj |
+| **Idea** | SSDLite with a MobileNetV3 backbone, at 320 px: thousands of fixed boxes (anchors), then a rule that deletes repeats | RT-DETRv2 with an R18 backbone, at 512 px: a transformer that answers with one finished list, without anchors or that rule |
+| **Notebook** | [01_ssdlite.ipynb](notebooks/01_ssdlite.ipynb) | [02_rtdetr.ipynb](notebooks/02_rtdetr.ipynb) |
+
+Both models meet in one shared notebook, [03_evaluation.ipynb](notebooks/03_evaluation.ipynb): same photos, same metric,
+same machine. They also trained on the same photos with the same random changes, and both started from weights that know
+the 80 things in COCO.
+
+Both detectors have permissive licences. [ADR 0001](../docs/adr/0001-detectors-with-permissive-licences.md) explains why
+that ruled out the popular YOLO package, and what we gain and pay with each of the two.
+
+</details>
 
 ## Results
 
@@ -44,6 +89,9 @@ AP@0.5 for each class:
 
 \* Only 13 transverse cracks in the whole Indian test. Don't read anything into this column.
 
+<details>
+<summary><b>How to read this, which one ships and why, and where it goes wrong</b></summary>
+
 At the confidence limit that worked best on the validation photos:
 
 | India | SSDLite, from 25% | RT-DETRv2, from 45% |
@@ -68,10 +116,23 @@ choice on the same page, because it finds more potholes. For all six countries t
   model often draws a single one.
 - **Wet roads are untested.** Nearly all the Indian photos were taken on dry, sunny days.
 
-## What we learned
+</details>
+
+## Limitations
+
+- **Not ready for real work.** On Indian roads both models find only about one in five damages.
+- **Small potholes get lost.** Of the smallest fifth, SSDLite finds 7% and RT-DETRv2 14%.
+- **Shadows, damp patches, worn lane lines and oil drops** are taken for damage.
+- **Wet roads are untested.** Nearly all the Indian photos were taken on dry, sunny days.
+- **Only 13 transverse cracks** in the whole Indian test: don't read anything into that class.
+
+## Lessons learned
+
+<details>
+<summary><b>What we learned, and what we would do next</b></summary>
 
 - **Check the labels of a copy against the paper.** The handy copy of our dataset had no real potholes in it at all (see
-  [Data](#data)). The training would have run without an error, and the demo would have shown people repaired patches.
+  [Data](#data-and-licence)). The training would have run without an error, and the demo would have shown people repaired patches.
 - **A good average can hide the number you need.** Over all countries RT-DETRv2 wins clearly. Only the India test showed that
   for our purpose it doesn't.
 - **The domain shift again.** In [02](../02-fasal-doctor/README.md) the model had never seen a field photo, and fell from
@@ -86,30 +147,16 @@ choice on the same page, because it finds more potholes. For all six countries t
 photos in pieces instead of shrinking them, because small damage disappears. And ask an engineer to label a few hundred Indian
 photos again.
 
-## Baseline vs Challenger
+</details>
 
-| | Baseline | Challenger |
-|---|---|---|
-| **Owner** | Bhavesh | Raj |
-| **Idea** | SSDLite with a MobileNetV3 backbone, at 320 px: thousands of fixed boxes (anchors), then a rule that deletes repeats | RT-DETRv2 with an R18 backbone, at 512 px: a transformer that answers with one finished list, without anchors or that rule |
-| **Also does** | demo page | evaluation and this README |
-| **Notebook** | [01_ssdlite.ipynb](notebooks/01_ssdlite.ipynb) | [02_rtdetr.ipynb](notebooks/02_rtdetr.ipynb) |
-
-Both models meet in one shared notebook, [03_evaluation.ipynb](notebooks/03_evaluation.ipynb): same photos, same metric,
-same machine. They also trained on the same photos with the same random changes, and both started from weights that know
-the 80 things in COCO.
-
-Both detectors have permissive licences. [ADR 0001](../docs/adr/0001-detectors-with-permissive-licences.md) explains why
-that ruled out the popular YOLO package, and what we gain and pay with each of the two.
-
-Lessons behind it: 06 Intro to computer vision · 11 Object detection. **Segmentation (lesson 12) is skipped:** the dataset
-has boxes but no masks.
-
-## Data
+## Data and licence
 
 | Dataset | Licence | Used for | Photos used |
 |---|---|---|---|
 | [RDD2022](https://doi.org/10.6084/m9.figshare.21431547) by Arya, Maeda, Ghosh, Toshniwal and Sekimoto (2022), [arXiv:2209.08538](https://arxiv.org/abs/2209.08538) | CC BY-SA 4.0, share-alike ([stated by the authors](https://github.com/sekilab/RoadDamageDetector#license), checked 2026-12-19) | Training and test | 36,852 of 38,385 |
+
+<details>
+<summary><b>How we prepared and checked the data</b></summary>
 
 Road photos from six countries, taken from cars, motorbikes, a drone and Google Street View. We use the labelled part and the
 four classes of the authors' challenge.
@@ -161,7 +208,11 @@ For training we use every photo with damage, and enough clean roads to make up 2
 Raw files go in `data/raw/`, which git ignores. The code is MIT. The example photos in [`app/examples`](app/examples/README.md)
 and the photos in the notebooks are from RDD2022 and keep its licence, and so do the weights.
 
-## Run it
+</details>
+
+The code is under the [MIT License](../LICENSE). The published weights are under CC BY-SA 4.0.
+
+## Run locally
 
 From this folder, with the virtual environment active:
 
@@ -171,6 +222,9 @@ pytest                             # fast tests, no weights or photos needed
 python -m src.data                 # download and unpack the photos (13.3 GB), only for the notebooks
 python -m http.server -d app 8000  # the demo at http://localhost:8000
 ```
+
+<details>
+<summary><b>More on running it and publishing a new version</b></summary>
 
 Both models train on a laptop GPU with 4 GB: SSDLite in 33 minutes, RT-DETRv2 in 63.
 
@@ -187,26 +241,35 @@ hf upload ai-journey-india/sadak-suraksha app . --repo-type space --exclude "*.o
 Set the version tag *after* all uploads, and then in `VERSION` at the top of `app/app.js` and in `src/weights.py`. To roll
 back, set those two to the last good tag.
 
-## Teach-back
+</details>
 
-Each of us explains the part the **other** person built, in our own words and without notes. If it
-doesn't make sense yet, we go through the code together and write it again.
+## Project structure
 
-### Raj explains SSD and its anchors
+```text
+04-sadak-suraksha/
+├── app/                      # the public demo, a static page
+├── data/                     # splits, labels and small tables
+├── notebooks/                # baseline, challenger and shared evaluation
+├── src/                      # model code shared by the notebooks and the app
+├── tests/                    # fast tests
+├── MODEL_CARD_RTDETR.md      # model card on the Hub
+├── MODEL_CARD_SSDLITE.md     # model card on the Hub
+├── README.md                 # this page
+├── requirements.txt          # pinned dependencies
+└── screenshot.png            # the picture above
+```
 
-1. **Problem:** We wanted to mark potholes and cracks in road photos.
-2. **How it works:** Bhavesh's SSDLite starts with boxes of different sizes. It moves each box to fit the
-   damage and adds a label. It removes weaker boxes that mark the same spot.
-3. **What I learned:** In our browser test, SSDLite took about 0.1 seconds per image and the other model took
-   1.4 seconds.
-4. **Next time:** I'd check how often it misses small cracks on Indian roads.
+## Team
 
-### Bhavesh explains DETR
+| Part | Built by |
+|---|---|
+| Baseline and demo | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
+| Challenger, evaluation and write-up | [Raj Patil](https://github.com/rajpatil1390) |
 
-1. **Problem:** We wanted to mark potholes and cracks in road photos.
-2. **How it works:** Raj's RT-DETRv2 looks at different parts of the road photo. It predicts a box and a
-   damage type for each possible problem. During training, it matches each real defect to one prediction to
-   reduce duplicates.
-3. **What I learned:** It detected damage less reliably on Indian roads than on roads in the other countries
-   we tested.
-4. **Next time:** I'd keep photos of the same stretch of road together when splitting the data.
+Built as a pair: one shared notebook compares both models, and every change is reviewed by the other person in a pull request. [How we work](../CONTRIBUTING.md).
+
+## Credits
+
+- **Dataset:** RDD2022 by Arya, Maeda, Ghosh, Toshniwal and Sekimoto (2022), CC BY-SA 4.0.
+- **Base models:** torchvision's SSDLite with MobileNetV3, and [RT-DETRv2 R18](https://huggingface.co/PekingU/rtdetr_v2_r18vd).
+- **Curriculum:** Microsoft's [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) (MIT). Lessons behind this project: 06 Intro to computer vision · 11 Object detection. **Segmentation (lesson 12) is skipped:** the dataset has boxes but no masks.
