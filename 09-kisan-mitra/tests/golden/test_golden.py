@@ -48,6 +48,8 @@ def test_engine_meets_the_success_criteria():
     from src.engine.intents import E5
     from src.engine.search import Embedder, Reranker, Search
 
+    if not schemes.PRIVATE_HINDI.exists():
+        pytest.skip("needs data/private/hindi.csv, which is not in git")
     embedder = Embedder("cpu")
     search = Search(schemes.load("private"), embedder, Reranker("cpu"), "hybrid+rerank")
     engine = Engine(E5.load(embedder), search, Generator())
