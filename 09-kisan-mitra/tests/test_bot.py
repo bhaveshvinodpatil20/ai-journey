@@ -77,11 +77,13 @@ def test_start_says_what_is_stored_and_how_to_delete(talk):
 
 def test_a_text_question_gets_text_and_a_voice_note(talk):
     talk.say(text="/start")
+    talk.wait("sendMessage")  # the bot handles messages side by side, so the answer could overtake
     talk.say(text="केसीसी क्या है?")
     voice = talk.wait("sendVoice")[0]
     assert voice["voice"] == b"OggS-voice" and "1:0123456789abcdef" in voice["reply_markup"]
     assert talk.gateway.calls == [("ask", 777001, "text", "केसीसी क्या है?")]
     sent = [m["text"] for m in talk.wait("sendMessage", 2)]
+    assert sent[0] == texts.consent()
     assert "जवाब [KCC, 34]" in sent[1] and "rbi.org.in" in sent[1]
 
 
